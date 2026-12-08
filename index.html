@@ -231,7 +231,7 @@
   }
   @media (max-width:900px){
     .app{grid-template-columns:66px 1fr}
-    .side .nav-item span,.side .nav-item .chev,.iara-card .txt,.iara-card .chat-ico{display:none}
+    .side .nav-item span,.side .nav-item .chev,.side .nav-item .ext-ico,.iara-card .txt,.iara-card .chat-ico{display:none}
     .side .logo{font-size:19px;letter-spacing:-1.5px}
     .side-logo{justify-content:center;padding:0}
     .nav-item{justify-content:center;padding:10px 4px}
@@ -581,14 +581,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 15V9"/><path d="M12 17V5"/><path d="M17 13v-6"/></svg>
         <span>Ritual Argos</span>
       </button>
-      <button class="nav-item" data-nav="Meu Argos">
+      <a class="nav-item" href="https://login.argos.ia.br/dashboard" target="_blank" rel="noopener noreferrer" style="text-decoration:none" aria-label="Argos (abre em nova guia)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8 21.2 21h-5.1L12 12.4 7.9 21H2.8Z"/></svg>
+        <span>Argos</span>
+        <svg class="ext-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:.55;flex-shrink:0"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      </a>
+      <a class="nav-item" href="https://www.meuargos.com.br/" target="_blank" rel="noopener noreferrer" style="text-decoration:none" aria-label="Meu Argos (abre em nova guia)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Meu Argos</span>
-      </button>
-      <button class="nav-item" data-nav="Painel de Riscos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        <span>Painel de Riscos</span>
-      </button>
+        <svg class="ext-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:.55;flex-shrink:0"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      </a>
       <button class="nav-item" data-group="grpTrib" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-11"/><path d="M14 18v-6"/><path d="M18 18V8"/></svg>
         <span>Inteligência Tributária</span>
