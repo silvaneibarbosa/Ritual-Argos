@@ -40,9 +40,40 @@
   .nav-item .chev{margin-left:auto;width:14px;height:14px;transition:transform .2s;opacity:.7}
   .nav-item.open .chev{transform:rotate(180deg)}
   .nav-sub{overflow:hidden;max-height:0;transition:max-height .25s ease;margin-left:29px}
-  .nav-sub.open{max-height:220px}
-  .nav-sub button{display:block;width:100%;text-align:left;padding:6px 10px;font-size:12.5px;color:#9fb8be;border-radius:6px;transition:.15s}
+  .nav-sub.open{max-height:1200px}
+  .nav-sub button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:6px 10px;font-size:12.5px;color:#9fb8be;border-radius:6px;transition:.15s;position:relative}
   .nav-sub button:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .nav-sub button.active{color:#fff;font-weight:600;background:rgba(11,122,116,.32)}
+  .nav-sub button.active::before{content:"";position:absolute;left:-8px;top:7px;bottom:7px;width:2px;border-radius:2px;background:var(--amber)}
+  /* 3º nível (Automação Empresarial) */
+  .nav-sub .sub-group{color:#c8d8dc;font-weight:600}
+  .nav-sub .sub-group .chev{margin-left:auto;width:12px;height:12px;transition:transform .2s;opacity:.7;flex-shrink:0}
+  .nav-sub .sub-group.open .chev{transform:rotate(180deg)}
+  .nav-sub3{overflow:hidden;max-height:0;transition:max-height .25s ease;margin:0 0 2px 10px;border-left:1px solid rgba(255,255,255,.12)}
+  .nav-sub3.open{max-height:400px}
+  .nav-sub3 button{font-size:12px;padding:5px 10px;color:#8fa9b0;white-space:normal;line-height:1.3}
+  /* Bloqueio por plano */
+  .nav-lock{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.2px;padding:2px 6px;border-radius:999px;background:rgba(251,154,30,.16);color:var(--amber);flex-shrink:0}
+  .nav-item.locked,.nav-sub button.locked{opacity:.62}
+  .nav-item.locked .ext-ico{display:none}
+  /* Retrair / expandir menu */
+  .nav-row{position:relative}
+  .nav-row>.nav-item{padding-right:40px}
+  .side-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#9fb8be;transition:.15s}
+  .side-toggle:hover{background:rgba(255,255,255,.1);color:#fff}
+  .side-toggle svg{width:16px;height:16px;transition:transform .2s}
+  .app{transition:grid-template-columns .22s ease}
+  .app.collapsed{grid-template-columns:66px 1fr}
+  .app.collapsed .side .nav-item span,.app.collapsed .side .nav-item .chev,.app.collapsed .side .nav-item .ext-ico,.app.collapsed .side .nav-lock,.app.collapsed .iara-card .txt,.app.collapsed .iara-card .chat-ico{display:none}
+  .app.collapsed .side .logo{font-size:19px;letter-spacing:-1.5px}
+  .app.collapsed .side-logo{justify-content:center;padding:0}
+  .app.collapsed .nav-item{justify-content:center;padding:10px 4px}
+  .app.collapsed .nav-row>.nav-item{padding-right:4px}
+  .app.collapsed .nav-sub{display:none}
+  .app.collapsed .iara-card{justify-content:center;padding:11px 4px}
+  .app.collapsed .nav-row{display:flex;flex-direction:column;gap:2px}
+  .app.collapsed .side-toggle{position:static;transform:none;width:100%;height:24px}
+  .app.collapsed .side-toggle svg{transform:rotate(180deg)}
   .iara-card{margin:12px;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 13px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);text-align:left;width:calc(100% - 24px);transition:.15s}
   .iara-card:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}
   .iara-star{color:var(--amber);flex-shrink:0}
@@ -235,6 +266,8 @@
     .side .logo{font-size:19px;letter-spacing:-1.5px}
     .side-logo{justify-content:center;padding:0}
     .nav-item{justify-content:center;padding:10px 4px}
+    .nav-row>.nav-item{padding-right:4px}
+    .side-toggle,.nav-sub,.side .nav-lock{display:none!important}
     .iara-card{justify-content:center;padding:11px 4px}
     .greet-msg{border-left:none;padding-left:0}
     .updated{margin-left:0}
@@ -577,16 +610,21 @@
   <aside class="side" aria-label="Menu institucional Argos">
     <div class="side-logo"><div class="logo">Argos<span class="dot">.</span></div></div>
     <nav class="nav" id="sideNav">
-      <button class="nav-item active" data-nav="Ritual Argos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 15V9"/><path d="M12 17V5"/><path d="M17 13v-6"/></svg>
-        <span>Ritual Argos</span>
-      </button>
+      <div class="nav-row">
+        <button class="nav-item active" data-nav="Ritual Argos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 15V9"/><path d="M12 17V5"/><path d="M17 13v-6"/></svg>
+          <span>Ritual Argos</span>
+        </button>
+        <button class="side-toggle" id="sideToggle" aria-label="Retrair menu" aria-expanded="true" title="Retrair menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+        </button>
+      </div>
       <a class="nav-item" href="https://login.argos.ia.br/dashboard" target="_blank" rel="noopener noreferrer" style="text-decoration:none" aria-label="Argos (abre em nova guia)">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8 21.2 21h-5.1L12 12.4 7.9 21H2.8Z"/></svg>
         <span>Argos</span>
         <svg class="ext-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:.55;flex-shrink:0"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
       </a>
-      <a class="nav-item" href="https://www.meuargos.com.br/" target="_blank" rel="noopener noreferrer" style="text-decoration:none" aria-label="Meu Argos (abre em nova guia)">
+      <a class="nav-item" id="navMeuArgos" data-min-plan="insight" data-label="Meu Argos" href="https://www.meuargos.com.br/" target="_blank" rel="noopener noreferrer" style="text-decoration:none" aria-label="Meu Argos (abre em nova guia)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Meu Argos</span>
         <svg class="ext-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:.55;flex-shrink:0"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
@@ -597,9 +635,9 @@
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="nav-sub" id="grpTrib">
+        <button data-open="intel" data-min-plan="insight" data-label="Inteligência Fiscal"><span>Inteligência Fiscal</span></button>
+        <button data-nav="Apuração do Simples Nacional">Apuração do Simples Nacional</button>
         <button data-nav="Apuração Assistida">Apuração Assistida</button>
-        <button data-nav="Auditoria e Inteligência">Auditoria e Inteligência</button>
-        <button data-nav="Análise Simples Nacional">Análise Simples Nacional</button>
         <button data-nav="Calculadora da Reforma">Calculadora da Reforma</button>
       </div>
       <button class="nav-item" data-group="grpEmp" aria-expanded="false">
@@ -608,9 +646,9 @@
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="nav-sub" id="grpEmp">
-        <button data-nav="Margem por produto">Margem por produto</button>
-        <button data-nav="Concentração de clientes">Concentração de clientes</button>
-        <button data-nav="Distribuição de lucros">Distribuição de lucros</button>
+        <button data-open="docs" data-label="Análise de Documentos"><span>Análise de Documentos</span></button>
+        <button data-open="dna" data-min-plan="insight" data-label="DNA Fiscal"><span>DNA Fiscal</span></button>
+        <button data-open="impacto" data-min-plan="insight" data-label="Impacto Econômico"><span>Impacto Econômico</span></button>
       </div>
       <button class="nav-item" data-group="grpAut" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 2.8a1 1 0 0 1 1.6 0l.5 1 1.9.3a1 1 0 0 1 .6 1.7l-1.4 1.3.3 1.9a1 1 0 0 1-1.5 1.1L12.2 9.1l-1.6 1a1 1 0 0 1-1.5-1.1l.3-1.9-1.4-1.3a1 1 0 0 1 .6-1.7l1.9-.3Z"/><circle cx="12" cy="14" r="3.2"/><path d="M12 17.2V21"/><path d="m8.6 17.6-2.9 2"/><path d="m15.4 17.6 2.9 2"/></svg>
@@ -618,22 +656,42 @@
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="nav-sub" id="grpAut">
-        <button data-nav="Conciliação bancária">Conciliação bancária</button>
-        <button data-nav="Importação de XMLs">Importação de XMLs</button>
-        <button data-nav="Envio de documentos">Envio de documentos</button>
+        <button class="sub-group" data-subgroup="grpPgdas" aria-expanded="false"><span>PGDAS-D</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-sub3" id="grpPgdas">
+            <button data-nav="PGDAS-D · Gerar DAS">Gerar DAS</button>
+            <button data-nav="PGDAS-D · Consultar declarações transmitidas">Consultar declarações transmitidas</button>
+            <button data-nav="PGDAS-D · Consultar última declaração/recibo">Consultar última declaração/recibo</button>
+            <button data-nav="PGDAS-D · Consultar declaração/recibo">Consultar declaração/recibo</button>
+            <button data-nav="PGDAS-D · Consultar Extrato do DAS">Consultar Extrato do DAS</button>
+        </div>
+        <button class="sub-group" data-subgroup="grpDctf" aria-expanded="false"><span>DCTFWeb</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-sub3" id="grpDctf">
+            <button data-nav="DCTFWeb · Gerar guia de pagamento (DARF)">Gerar guia de pagamento (DARF)</button>
+            <button data-nav="DCTFWeb · Consultar declaração completa">Consultar declaração completa</button>
+            <button data-nav="DCTFWeb · Consultar recibo de transmissão">Consultar recibo de transmissão</button>
+        </div>
+        <button class="sub-group" data-subgroup="grpParc" aria-expanded="false"><span>PARCSN — Parcelamento</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-sub3" id="grpParc">
+            <button data-nav="PARCSN — Parcelamento · Consultar pedidos de parcelamento">Consultar pedidos de parcelamento</button>
+            <button data-nav="PARCSN — Parcelamento · Consultar parcelamento específico">Consultar parcelamento específico</button>
+            <button data-nav="PARCSN — Parcelamento · Consultar parcelas disponíveis">Consultar parcelas disponíveis</button>
+            <button data-nav="PARCSN — Parcelamento · Consultar detalhes de pagamento">Consultar detalhes de pagamento</button>
+            <button data-nav="PARCSN — Parcelamento · Emitir DAS de parcela">Emitir DAS de parcela</button>
+        </div>
       </div>
       <button class="nav-item" data-nav="Relatórios">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
         <span>Relatórios</span>
       </button>
-      <button class="nav-item" data-nav="Empresas">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
-        <span>Empresas</span>
-      </button>
-      <button class="nav-item" data-nav="Configurações">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 2.8a1 1 0 0 1 1.6 0l.5 1 1.9.3a1 1 0 0 1 .6 1.7l-1.4 1.3.3 1.9a1 1 0 0 1-1.5 1.1l-1.9-1-1.9 1a1 1 0 0 1-1.5-1.1l.3-1.9L8 5.8a1 1 0 0 1 .6-1.7l1.9-.3Z"/><circle cx="12" cy="14" r="3.2"/><path d="M12 17.2V21"/><path d="m8.6 17.6-2.9 2"/><path d="m15.4 17.6 2.9 2"/></svg>
+      <button class="nav-item" data-group="grpCfg" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         <span>Configurações</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
+      <div class="nav-sub" id="grpCfg">
+        <button data-nav="Credenciais SERPRO">Credenciais SERPRO</button>
+        <button data-nav="Credenciais da Apuração Assistida">Credenciais da Apuração Assistida</button>
+      </div>
     </nav>
     <button class="iara-card" id="iaraOpen" aria-label="Abrir a Iara, assistente de inteligência">
       <svg class="iara-star" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.8L21 10.7l-7.1 1.9L12 19.4l-1.9-6.8L3 10.7l7.1-1.9Z"/><path d="M19 15.5l.8 2.7 2.7.8-2.7.8-.8 2.7-.8-2.7-2.7-.8 2.7-.8Z"/></svg>
@@ -1689,7 +1747,7 @@ function openKpi(act){
   if (act === "empresas"){
     openDrawer({icon:ICO.building, bg:"#e2f2f0", title:"Empresas monitoradas", sub:"120 empresas da carteira com documentos no período. Toque em uma empresa para ver suas pendências.",
       html: COMPANIES.map(c=>companyRow(c, `${fmt(c.docs)} documentos analisados · regularidade de ${c.regularidade}%`)).join("") +
-      `<div class="empty-note" style="margin-top:14px">E outras 112 empresas seguem a mesma regra de monitoramento — a lista completa está em <b>Empresas</b>, no menu lateral.</div>`});
+      `<div class="empty-note" style="margin-top:14px">E outras 112 empresas seguem a mesma regra de monitoramento — a lista completa está no painel <b>Análise de Documentos</b> (menu Inteligência Empresarial).</div>`});
   }
   else if (act === "novas"){
     const items = [
@@ -1858,6 +1916,7 @@ function setPlan(p){
   PLAN = p;
   renderGreeting(); renderKpis(); renderDims(); renderPriorities(); renderEvo(); renderJourney();
   refreshQuickNav();
+  try{ refreshSideLocks(); }catch(e){}
   try{ if(impInited) renderImpactPanel(); }catch(e){}
   try{ if(intInited) renderIntelPanelBody(); }catch(e){}
   try{ if(dnaInited) renderDnaPanel(); }catch(e){}
@@ -1882,13 +1941,38 @@ $("#bellBtn").addEventListener("click", ()=>{
 });
 $("#helpBtn").addEventListener("click", ()=> toggleIara(true));
 $("#userBtn").addEventListener("click", ()=> toast("Conta do contador — o plano atual da demonstração é " + $("#planSelect").selectedOptions[0].text + "."));
+const APP = document.querySelector(".app");
+const PLAN_RANK = {essential:0, insight:1, prime:2};
+const navLocked = el => el.dataset.minPlan && PLAN_RANK[PLAN] < PLAN_RANK[el.dataset.minPlan];
+function setCollapsed(c){
+  APP.classList.toggle("collapsed", c);
+  const t = $("#sideToggle");
+  t.setAttribute("aria-expanded", !c);
+  t.setAttribute("aria-label", c ? "Expandir menu" : "Retrair menu");
+  t.title = c ? "Expandir menu" : "Retrair menu";
+  document.querySelectorAll("#sideNav .nav-item").forEach(n=>{
+    const lbl = n.querySelector("span") ? n.querySelector("span").textContent : "";
+    if (c) n.title = lbl; else n.removeAttribute("title");
+  });
+  try{ localStorage.setItem("ritualSideCollapsed", c ? "1" : "0"); }catch(e){}
+}
+$("#sideToggle").addEventListener("click", ()=> setCollapsed(!APP.classList.contains("collapsed")));
+try{ if (localStorage.getItem("ritualSideCollapsed")==="1") setCollapsed(true); }catch(e){}
+
+function openGroup(btn, open){
+  const sub = document.getElementById(btn.dataset.group || btn.dataset.subgroup);
+  sub.classList.toggle("open", open);
+  btn.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open);
+}
 document.querySelectorAll("[data-group]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
-    const sub = document.getElementById(btn.dataset.group);
-    const open = sub.classList.toggle("open");
-    btn.classList.toggle("open", open);
-    btn.setAttribute("aria-expanded", open);
+    if (APP.classList.contains("collapsed")){ setCollapsed(false); openGroup(btn, true); return; }
+    openGroup(btn, !document.getElementById(btn.dataset.group).classList.contains("open"));
   });
+});
+document.querySelectorAll("[data-subgroup]").forEach(btn=>{
+  btn.addEventListener("click", ()=> openGroup(btn, !document.getElementById(btn.dataset.subgroup).classList.contains("open")));
 });
 document.querySelectorAll("[data-nav]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
@@ -1896,6 +1980,44 @@ document.querySelectorAll("[data-nav]").forEach(btn=>{
     toast(`“${btn.dataset.nav}” faz parte do menu institucional Argos — neste protótipo, a tela ativa é o Ritual Argos.`);
   });
 });
+const lockMsg = el => `“${el.dataset.label}” está disponível nos planos Insight e Prime.`;
+document.querySelectorAll("[data-open]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    if (navLocked(btn)){ toast(lockMsg(btn)); return; }
+    const k = btn.dataset.open;
+    k==="docs" ? openDocsPanel() : k==="dna" ? openDnaPanel() : k==="intel" ? openIntelPanel() : openImpactPanel();
+  });
+});
+$("#navMeuArgos").addEventListener("click", e=>{
+  if (navLocked(e.currentTarget)){ e.preventDefault(); toast(lockMsg(e.currentTarget)); }
+});
+/* Bloqueio visual por plano (a restrição real fica no backend) */
+function refreshSideLocks(){
+  document.querySelectorAll("#sideNav [data-min-plan]").forEach(el=>{
+    const locked = navLocked(el);
+    el.classList.toggle("locked", locked);
+    el.setAttribute("aria-disabled", locked);
+    let tag = el.querySelector(".nav-lock");
+    if (locked && !tag){ tag=document.createElement("span"); tag.className="nav-lock"; tag.textContent="Insight+"; const ext=el.querySelector(".ext-ico"); ext ? el.insertBefore(tag, ext) : el.appendChild(tag); }
+    if (!locked && tag) tag.remove();
+  });
+}
+/* Item ativo do menu acompanha a tela aberta */
+const VIEW_NAV = {viewDash:"rit", viewDocs:"docs", viewDocCompany:"docs", viewDna:"dna", viewIntel:"intel", viewIntelDetail:"intel", viewImpact:"impacto", viewImpactDetail:"impacto"};
+function syncSideActive(viewId){
+  const key = VIEW_NAV[viewId];
+  document.querySelectorAll("#sideNav .active").forEach(a=>a.classList.remove("active"));
+  if (!key) return;
+  if (key==="rit"){ document.querySelector('#sideNav [data-nav="Ritual Argos"]').classList.add("active"); return; }
+  const item = document.querySelector(`#sideNav [data-open="${key}"]`);
+  if (!item) return;
+  item.classList.add("active");
+  const grp = item.closest(".nav-sub");
+  const head = document.querySelector(`[data-group="${grp.id}"]`);
+  head.classList.add("active");
+  openGroup(head, true);
+}
+refreshSideLocks();
 
 /* ---------- Iara ---------- */
 let iaraStarted = false;
@@ -2059,6 +2181,7 @@ let docInited=false;
 
 function showView(id){
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id===id));
+  try{ syncSideActive(id); }catch(e){}
   window.scrollTo({top:0});
 }
 function refreshQuickNav(){
