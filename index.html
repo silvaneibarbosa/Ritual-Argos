@@ -1216,7 +1216,11 @@
   .cx-api b{font-size:12.5px}
   .cx-api code{font-size:10.5px;color:#05323b;background:#eef3f4;border-radius:5px;padding:1px 5px;align-self:flex-start}
   .cx-api small{color:var(--muted);font-size:11px;line-height:1.4}
-  .cx-quota{display:flex;gap:3px;margin-top:2px}
+  .cx-quota{display:flex;gap:3px}
+  .cx-qrow{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-size:11px;color:var(--muted)}
+  .cx-api.lim{background:#fdf5f8;border-color:#f3c6d4}
+  .cx-api.lim .cx-qrow span{color:#b0164a;font-weight:700}
+  .cx-api .sn-btn{margin-top:auto;padding:6px 10px;font-size:11.5px;white-space:normal}
   .cx-quota i{width:14px;height:5px;border-radius:3px;background:#dfe7ea}
   .cx-quota i.u{background:#D6225A}
   .cx-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:36px 20px;color:var(--ink2)}
@@ -7989,7 +7993,7 @@ function renderCredAA(){
   <div class="cx-kpi dark"><small>Empresas do regime regular</small><b>${fmt(list.length)}</b><span>Lucro Real e Lucro Presumido</span></div>
   <div class="cx-kpi"><small>Com credencial</small><b style="color:#025159">${fmt(n)}</b><span>sincronização habilitada</span></div>
   <div class="cx-kpi"><small>Sem credencial</small><b style="color:#D6225A">${fmt(list.length-n)}</b><span>apuração assistida indisponível no Argos</span></div>
-  <div class="cx-kpi"><small>Limite por credencial</small><b>4 / dia</b><span>solicitações por API</span></div>
+  <div class="cx-kpi"><small>Limite por credencial</small><b>4 / dia</b><span>consultas por serviço (API v2.0)</span></div>
  </div>
  <div class="cx-gw">
   <section class="panel sn-card"><div class="panel-head"><h2>Como gerar a credencial</h2></div>
@@ -8094,22 +8098,41 @@ function openAA(empId){
  if(empId) AA.emp=empId; if(!AA.emp) AA.emp=(list.find(c=>crAA(c.id)&&c.idx<8)||list.find(c=>crAA(c.id))||list[0]).id;
  e.value=AA.emp;p.value=AA.per; showView('viewAA'); renderAA();
 }
+/* ---------- Limite da API (v2.0): 4 solicitações de consulta por dia, por credencial e por serviço ---------- */
+const AA_LIM=4;
+const aaDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const aaSync=c=>(AA_DB.sync=AA_DB.sync||{})[c.id]||(AA_DB.sync[c.id]={});
+function aaUsed(c,svc){const cr=crAA(c.id);if(!cr)return 0;return (((AA_DB.quota||{})[cr.clientId]||{})[aaDay()]||{})[svc]||0}
+function aaUse(c,svc){const cr=crAA(c.id);AA_DB.quota=AA_DB.quota||{};const q=AA_DB.quota[cr.clientId]=AA_DB.quota[cr.clientId]||{};Object.keys(q).forEach(d=>{if(d!==aaDay())delete q[d]});const t=q[aaDay()]=q[aaDay()]||{};t[svc]=(t[svc]||0)+1}
+const aaLeft=(c,svc)=>Math.max(0,AA_LIM-aaUsed(c,svc));
+const aaMins=ts=>Math.round((Date.now()-ts)/6e4);
+const aaAgo=ts=>{const m=aaMins(ts);return m<1?'agora':m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`:fmtDT(ts)};
+function aaSvcState(c,a){
+ const s=aaSync(c)[a.k],left=aaLeft(c,a.k);
+ if(s&&s.status==='proc') return {st:'proc',s,left};
+ if(!left) return {st:'lim',s,left};
+ return {st:'ok',s,left};
+}
 function aaSyncCard(c,k){
- const st=aaRec(c,k),today=new Date().toISOString().slice(0,10);
- return `<div class="cx-sync">${AA_API.map(a=>{const s=st.sync[a.k];const used=(st.sync['q'+a.k]||{})[today]||0;
-  return `<div class="cx-api"><b>${a.n}</b><code>${a.svc}</code>${s?(s.status==='proc'?`<small>Tíquete ${s.ticket}<br><span style="color:#9a5a00;font-weight:700">Processando…</span></small>`:`<small>Concluída em ${fmtDT(s.done)}<br>${fmt(s.n)} registro(s) · tíquete ${s.ticket}</small>`):'<small>Nunca sincronizado neste período</small>'}
-   <div class="cx-quota" title="${used} de 4 solicitações hoje">${[0,1,2,3].map(i=>`<i class="${i<used?'u':''}"></i>`).join('')}</div></div>`}).join('')}</div>`;
+ return `<div class="cx-sync">${AA_API.map(a=>{const x=aaSvcState(c,a),s=x.s,used=AA_LIM-x.left;
+  return `<div class="cx-api ${x.st==='lim'?'lim':''}"><b>${a.n}</b><code>${a.svc}</code>
+   ${s?(s.status==='proc'?`<small>Tíquete ${s.ticket} · solicitado ${aaAgo(s.req)}<br><span style="color:#9a5a00;font-weight:700">Processando na Receita (até 4 h)</span></small>`:`<small>Última consulta concluída ${aaAgo(s.done)}<br>${fmt(s.n)} registro(s) alterado(s) · tíquete ${s.ticket}</small>`):'<small>Nunca sincronizado com esta credencial</small>'}
+   <div class="cx-qrow"><div class="cx-quota" aria-label="${used} de ${AA_LIM} solicitações usadas hoje">${Array.from({length:AA_LIM},(_,i)=>`<i class="${i<used?'u':''}"></i>`).join('')}</div><span>${x.left?`${x.left} de ${AA_LIM} restante${x.left>1?'s':''} hoje`:'Limite do dia atingido'}</span></div>
+   ${x.st==='proc'?`<button class="sn-btn" data-aa="poll:${a.k}" title="Consultar situação da solicitação — não consome o limite diário">Consultar situação</button>`
+    :x.st==='lim'?`<button class="sn-btn" disabled title="Liberado às 00h00">🔒 Liberado às 00h00</button>`
+    :`<button class="sn-btn" data-aa="svc:${a.k}">Sincronizar ${a.n.toLowerCase()}</button>`}</div>`}).join('')}</div>`;
 }
 function renderAA(){
  const c=DOC_ALL.find(x=>x.id===AA.emp),k=AA.per,cr=crAA(c.id),pz=aaPrazos(k);
  $('#aaCtx').innerHTML=`<b>${c.regime}</b> · CNPJ matriz ${c.cnpj}<br>Apresentação até <b>${snDt(pz.apres)}</b> · ajustes até <b>${snDt(pz.ajuste)}</b>`;
  if(!cr){$('#aaBody').innerHTML=`<section class="panel"><div class="cx-empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#D6225A" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>Credencial da Apuração Assistida não informada</h3><p>Para sincronizar débitos, créditos, pagamentos e recolhimentos da CBS desta empresa, informe o identificador e a chave de acesso gerados no portal da Receita Federal pelo contribuinte ou pelo procurador (CNPJ matriz).</p><button class="sn-btn pri lg" data-aa="cred:${c.id}">Informar credencial</button></div></section>`;return}
- const st=aaRec(c,k),synced=AA_API.some(a=>st.sync[a.k]&&st.sync[a.k].status==='done');
+ const st=aaRec(c,k),SY=aaSync(c),synced=AA_API.some(a=>SY[a.k]&&SY[a.k].done);
+ const elig=AA_API.filter(a=>aaSvcState(c,a).st==='ok'),proc=AA_API.filter(a=>aaSvcState(c,a).st==='proc');
  const D=aaData(c,k),test=k.startsWith('2026');
  const pc=st.pcont.slice(-1)[0];
- const syncPanel=`<section class="panel sn-card" aria-label="Sincronização"><div class="panel-head"><div><h2>Sincronização com a Receita</h2><p class="sn-sub" style="margin:2px 0 0">Credencial ${cr.clientId} · ${cr.ambiente==='beta'?'Produção (beta)':'Produção restrita'} · consultas incrementais</p></div><div class="sp"><button class="sn-btn pri" data-aa="sync" ${AA.busy?'disabled':''}>${AA.busy?'<span class="sn-spin"></span> Aguardando a Receita…':'Sincronizar agora'}</button></div></div>${aaSyncCard(c,k)}
-  <p class="sn-note">Cada API aceita até 4 solicitações por dia por credencial. A Receita devolve um tíquete, processa em até 4 horas e avisa pelo webhook; o arquivo JSON fica disponível por 48 horas.</p></section>`;
- if(!synced){$('#aaBody').innerHTML=syncPanel+`<section class="panel"><div class="cx-empty"><h3>Nenhum dado sincronizado para ${snPerLbl(k)}</h3><p>Clique em “Sincronizar agora” para solicitar à Receita os débitos, créditos, pagamentos e recolhimentos do período.</p></div></section>`;return}
+ const syncPanel=`<section class="panel sn-card" aria-label="Sincronização"><div class="panel-head"><div><h2>Sincronização com a Receita</h2><p class="sn-sub" style="margin:2px 0 0">Credencial ${cr.clientId} · ${cr.ambiente==='beta'?'Produção (beta)':'Produção restrita'} · consultas incrementais</p></div><div class="sp"><button class="sn-btn pri" data-aa="sync" ${elig.length?'':'disabled'} title="${elig.length?'Solicita os serviços com limite disponível e sem processamento em andamento':'Nenhum serviço disponível agora'}">${proc.length&&!elig.length?'<span class="sn-spin"></span> Aguardando a Receita…':elig.length===AA_API.length?'Sincronizar tudo':elig.length?`Sincronizar disponíveis (${elig.length})`:'Limite do dia atingido'}</button></div></div>${aaSyncCard(c,k)}
+  <p class="sn-note">Limite da API (versão 2.0): <b>4 solicitações de consulta por dia, por credencial e por serviço</b>, compartilhado com qualquer outro sistema que use a mesma credencial. Cada consulta é incremental — traz só o que mudou desde a anterior. Consultar a situação de um tíquete não consome o limite.</p></section>`;
+ if(!synced){$('#aaBody').innerHTML=syncPanel+`<section class="panel"><div class="cx-empty"><h3>Nenhum dado sincronizado para ${snPerLbl(k)}</h3><p>Use “Sincronizar tudo” ou sincronize cada serviço. Cada solicitação consome 1 das 4 consultas diárias do serviço para esta credencial.</p></div></section>`;return}
  const fil=AA.tab==='deb'?D.deb:D.cred,sits=[...new Set(fil.map(x=>x.situacao))],rows=fil.filter(x=>AA.sit==='all'||x.situacao===AA.sit);
  const pzN=Date.now()<pz.apres.getTime()?'apres':Date.now()<=pz.ajuste.getTime()+864e5?'ajuste':'fim';
  const radCand=D.cred.filter(x=>x.situacao==='CONDICIONADO');
@@ -8122,8 +8145,8 @@ function renderAA(){
   <div class="cx-kpi"><small>Débitos já extintos</small><b>${brl2(D.tExt)}</b><span>split payment, RAD e pagamentos</span></div>
   <div class="cx-kpi dark"><small>Saldo apurado pela Receita</small><b>${brl2(Math.abs(D.saldo))}</b><span>${D.saldo>0?'a pagar (PCONT)':'saldo credor para o próximo período'}</span></div>
  </div>
+ <div style="margin-bottom:16px">${syncPanel}</div>
  <div class="cx-g2">
-  ${syncPanel}
   <section class="panel sn-card" aria-label="Prazos e ações"><div class="panel-head"><h2>Prazos e ações do período</h2></div>
    <div class="cx-timeline">
     <div class="cx-tl done"><b>${snPerLbl(k)}</b><small>Operações do período</small></div>
@@ -8136,13 +8159,13 @@ function renderAA(){
     <div class="sn-st ${radCand.length?'pend':'ok'}"><h4>Recolhimento como adquirente (RAD)</h4><p>${radCand.length?`${radCand.length} crédito(s) condicionado(s) — ${brl2(D.tCond)}. Recolher a CBS do fornecedor libera o crédito.`:'Nenhum crédito condicionado aguardando RAD.'}</p><div class="acts">${radCand.length?`<button class="sn-btn amb" data-aa="tab:cred|CONDICIONADO">Selecionar créditos</button>`:''}${(st.rad||[]).length?`<span class="sn-pill ok">${st.rad.length} DARF RAD gerado(s)</span>`:''}</div></div>
    </div>
    <p class="sn-note">Ajustes positivos e negativos são feitos no portal da Receita até o prazo. Sem manifestação, o saldo apresentado passa a ser considerado correto.</p></section>
- </div>
- <div class="cx-g2">
+  <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
   <section class="panel sn-card" aria-label="Débitos por situação"><div class="panel-head"><h2>Débitos por situação</h2></div>
    <div class="cx-bars">${barsDeb.map(([s,v,col])=>`<div class="cx-bar"><span>${AA_SIT[s]?AA_SIT[s][1]:s}</span><span class="sn-track"><i style="width:${v/mxD*100}%;background:${col}"></i></span><span class="v">${brl2(v)}</span></div>`).join('')}</div>
    <p class="sn-note">Origem: documentos fiscais emitidos no período e registrados na Receita.</p></section>
   <section class="panel sn-card" aria-label="Conferência com o Argos"><div class="panel-head"><h2>Conferência com os XMLs do Argos</h2></div>
    ${aaConcil(c,k,D)}</section>
+  </div>
  </div>
  <section class="panel" aria-label="Registros">
   <div class="cx-tabs">${[['deb','Débitos ('+D.deb.length+')'],['cred','Créditos ('+D.cred.length+')'],['pag','Pagamentos e recolhimentos ('+D.pag.length+')']].map(([t,l])=>`<button class="${AA.tab===t?'on':''}" data-aa="tab:${t}|all">${l}</button>`).join('')}</div>
@@ -8178,22 +8201,42 @@ function aaDarf(c,k,tipo,valor,ref){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-aa]');if(!b||b.disabled)return;const [a,p]=b.dataset.aa.split(':');const c=DOC_ALL.find(x=>x.id===AA.emp),k=AA.per;
  if(a==='cred'){openCred('aa');setTimeout(()=>crDrawerAA(p),50)}
- else if(a==='sync'){const st=aaRec(c,k),today=new Date().toISOString().slice(0,10);
-  if(AA_API.some(x=>((st.sync['q'+x.k]||{})[today]||0)>=4)){toast('Limite de 4 solicitações por dia atingido para esta credencial.');return}
-  AA_API.forEach(x=>{const q=st.sync['q'+x.k]=st.sync['q'+x.k]||{};q[today]=(q[today]||0)+1;st.sync[x.k]={ticket:'TQ'+String(snHash(x.k+c.id+Date.now())).slice(0,8),status:'proc',req:Date.now()}});
-  AA.busy=true;renderAA();
-  setTimeout(()=>{const D=aaData(c,k);AA_API.forEach(x=>{const s=st.sync[x.k];s.status='done';s.done=Date.now();s.n=x.k==='deb'?D.deb.length:x.k==='cred'?D.cred.length:x.k==='pag'?D.pag.length:(st.rad||[]).length});AA.busy=false;aaSave();renderAA();toast('Apuração assistida sincronizada: arquivos JSON processados.')},1600)}
+ else if(a==='sync'||a==='svc'){const list=a==='svc'?AA_API.filter(x=>x.k===p):AA_API.filter(x=>aaSvcState(c,x).st==='ok');aaConfirm(c,list)}
+ else if(a==='syncok'){closeDrawer();aaStart(c,p.split(','))}
+ else if(a==='poll'){const s0=aaSync(c)[p];toast(s0&&s0.status==='proc'?`Tíquete ${s0.ticket}: em processamento na Receita. A consulta de situação não consome o limite diário.`:'Solicitação concluída.')}
  else if(a==='tab'){const [t,s]=p.split('|');AA.tab=t;AA.sit=s||'all';renderAA();if(s&&s!=='all')setTimeout(()=>{const el=document.querySelector('#aaBody .cx-tabs');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},60)}
  else if(a==='pcont'){const D=aaData(c,k);const r=aaDarf(c,k,'PCONT',D.saldo);aaRec(c,k).pcont.push(r);aaSave();renderAA();toast('DARF PCONT gerado (simulação).')}
  else if(a==='rad'){const D=aaData(c,k),x=D.cred.find(y=>y.chave===p);const r=aaDarf(c,k,'RAD',x.valorCBS,x.chave);aaRec(c,k).rad.push(r);aaSave();renderAA();toast('DARF RAD gerado — o crédito passa a ser apropriado após o pagamento (simulação).')}
  else if(a==='intel'){intF.empresa=c.id;intF.periodo=AA_VEM[k]||'dez26';openIntelPanel()}
 });
+function aaConfirm(c,list){
+ if(!list.length){toast('Nenhum serviço com limite disponível agora — o limite diário é liberado às 00h00.');return}
+ const busy=list.filter(x=>aaSvcState(c,x).st==='proc');if(busy.length){toast('Já há uma solicitação em processamento para '+busy.map(x=>x.n.toLowerCase()).join(', ')+'.');return}
+ const lim=list.filter(x=>!aaLeft(c,x.k));if(lim.length){toast('Limite de 4 consultas diárias atingido para '+lim.map(x=>x.n.toLowerCase()).join(', ')+'. Liberado às 00h00.');return}
+ const SY=aaSync(c),recent=list.filter(x=>SY[x.k]&&SY[x.k].done&&aaMins(SY[x.k].done)<60),last=list.filter(x=>aaLeft(c,x.k)===1);
+ if(!recent.length&&!last.length){aaStart(c,list.map(x=>x.k));return}
+ openDrawer({icon:'<span style="color:#fff">'+SICO.shield+'</span>',bg:'#FB9A1E',title:'Confirmar sincronização',sub:`${c.name} · credencial ${crAA(c.id).clientId}`,
+  html:`<p class="sn-sub">Cada serviço aceita ${AA_LIM} consultas por dia nesta credencial. Esta sincronização vai usar:</p>
+  <table class="pg-table"><thead><tr><th>Serviço</th><th>Última consulta</th><th class="n">Restarão hoje</th></tr></thead><tbody>${list.map(x=>`<tr><td><b>${x.n}</b></td><td>${SY[x.k]&&SY[x.k].done?aaAgo(SY[x.k].done):'—'}</td><td class="n"><b style="color:${aaLeft(c,x.k)===1?'#b0164a':'inherit'}">${aaLeft(c,x.k)-1} de ${AA_LIM}</b></td></tr>`).join('')}</tbody></table>
+  ${recent.length?`<div class="sn-alert w" style="margin-top:12px">${recent.map(x=>x.n).join(', ')} ${recent.length>1?'foram sincronizados':'foi sincronizado'} há menos de 1 hora. Como a consulta é incremental, a nova solicitação tende a trazer poucas alterações.</div>`:''}
+  ${last.length?`<div class="sn-alert r">É a <b>última consulta do dia</b> para ${last.map(x=>x.n.toLowerCase()).join(', ')}. Depois dela, novas consultas só a partir das 00h00 — inclusive por outros sistemas que usem a mesma credencial.</div>`:''}
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="sn-btn pri lg" data-aa="syncok:${list.map(x=>x.k).join(',')}">Sincronizar ${list.length===1?list[0].n.toLowerCase():list.length+' serviços'}</button><button class="sn-btn lg" data-sn="close">Cancelar</button></div>`});
+}
+function aaStart(c,keys){
+ const SY=aaSync(c);
+ keys.forEach(k=>{aaUse(c,k);SY[k]={...(SY[k]||{}),ticket:'TQ'+String(snHash(k+c.id+Date.now())).slice(0,8),status:'proc',req:Date.now()}});
+ aaSave();renderAA();toast(`${keys.length} solicitação(ões) enviada(s). A Receita devolveu os tíquetes e avisará pelo webhook ao concluir.`);
+ setTimeout(()=>{const D=aaData(c,AA.per),st=aaRec(c,AA.per);keys.forEach(k=>{const s0=SY[k];s0.status='done';s0.done=Date.now();s0.n=k==='deb'?D.deb.length:k==='cred'?D.cred.length:k==='pag'?D.pag.length:(st.rad||[]).length});aaSave();if(AA.emp===c.id&&$('#viewAA').classList.contains('on'))renderAA();toast('Webhook recebido: arquivos JSON processados.')},2200);
+}
 /* Demonstração: períodos de Out e Nov já sincronizados para as empresas com credencial */
 function aaSeed(){
- if(AA_DB.seeded) return; crSeed();
- Object.keys(CRED.aa).forEach(id=>{const c=DOC_ALL.find(x=>x.id===id);['2026-10','2026-11'].forEach(k=>{const st=aaRec(c,k),D=aaData(c,k),t=new Date(+snMk(k,1).slice(0,4),+snMk(k,1).slice(5)-1,16,7,30).getTime();
-  AA_API.forEach(x=>st.sync[x.k]={ticket:'TQ'+String(snHash(x.k+id+k)).slice(0,8),status:'done',req:t-3*36e5,done:t,n:x.k==='deb'?D.deb.length:x.k==='cred'?D.cred.length:0});});});
- AA_DB.seeded=1; aaSave();
+ if(AA_DB.seeded===2) return; crSeed();
+ Object.keys(CRED.aa).forEach(id=>{const c=DOC_ALL.find(x=>x.id===id),D=aaData(c,'2026-11'),t=Date.now()-(5+c.idx%9)*36e5;
+  const SY=aaSync(c);AA_API.forEach(x=>SY[x.k]={ticket:'TQ'+String(snHash(x.k+id)).slice(0,8),status:'done',req:t-2*36e5,done:t,n:x.k==='deb'?D.deb.length:x.k==='cred'?D.cred.length:0});});
+ /* demonstração do limite: uma credencial com consultas já usadas hoje */
+ const ids=Object.keys(CRED.aa),c0=DOC_ALL.find(x=>x.id===ids[0]);
+ if(c0){['deb','deb','deb','cred','cred','cred','cred','pag'].forEach(k=>aaUse(c0,k));}
+ AA_DB.seeded=2; aaSave();
 }
 
 /* ================= CALCULADORA DA REFORMA ================= */
@@ -8665,7 +8708,7 @@ function rxRefPages(){
   const sum=f=>rows.reduce((s,r)=>s+r.D[f],0);
   const tDeb=sum("tDeb"),tDev=sum("tDev"),tExt=sum("tExt"),tSus=sum("tSus"),tApr=sum("tApr"),tCond=sum("tCond"),saldo=rows.reduce((s,r)=>s+Math.max(0,r.D.saldo),0);
   const nCond=rows.reduce((s,r)=>s+r.D.cred.filter(x=>x.situacao==="CONDICIONADO").length,0);
-  const pz=aaPrazos(k), synced=rows.filter(r=>AA_API.some(a=>r.st.sync[a.k]&&r.st.sync[a.k].status==="done")).length;
+  const pz=aaPrazos(k), synced=rows.filter(r=>AA_API.some(a=>aaSync(r.c)[a.k]&&aaSync(r.c)[a.k].done)).length;
   if (!rows.length) return [`${rxCover("Apuração Assistida da CBS e RAD","Débitos, créditos e quitações da CBS apurados pela Receita a partir dos documentos fiscais.")}${rxIdBlock("ref")}<div class="rx-empty">${c?"A empresa ainda não tem credencial da Apuração Assistida informada.":"Nenhuma empresa da carteira tem credencial da Apuração Assistida informada."} Informe as chaves em Configurações › Credenciais da Apuração Assistida.</div>`];
   pages.push(`${rxCover("Apuração Assistida da CBS e RAD","Débitos, créditos, pagamentos e recolhimentos da CBS que a Receita Federal apura a partir dos documentos fiscais, sincronizados pela API e conferidos com os XMLs do Argos. 2026 é ano de teste: valores informativos e compensáveis com PIS/Cofins.")}
     ${rxIdBlock("ref")}
