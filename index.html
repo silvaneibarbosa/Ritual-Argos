@@ -1217,6 +1217,10 @@
   .cx-api code{font-size:10.5px;color:#05323b;background:#eef3f4;border-radius:5px;padding:1px 5px;align-self:flex-start}
   .cx-api small{color:var(--muted);font-size:11px;line-height:1.4}
   .cx-quota{display:flex;gap:3px}
+  .aa-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .aa-chip{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:#e6f2f1;color:#05323b}
+  .aa-chip.lim{background:#fdecf1;color:#b0164a}
+  .aa-chip.proc{background:#fff1dc;color:#9a5a00}
   .cx-qrow{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-size:11px;color:var(--muted)}
   .cx-api.lim{background:#fdf5f8;border-color:#f3c6d4}
   .cx-api.lim .cx-qrow span{color:#b0164a;font-weight:700}
@@ -1251,6 +1255,28 @@
   .cx-tl small{color:var(--muted);font-size:11.5px}
   @media (max-width:1180px){ .cx-g3,.cx-gw{grid-template-columns:1fr} .cx-g4,.cx-sync{grid-template-columns:1fr 1fr} }
   @media (max-width:760px){ .cx-g2,.cx-form,.cx-g4,.cx-sync,.cx-timeline{grid-template-columns:1fr} }
+
+  .imp-actbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
+  .imp-actbar .btn-primary,.imp-actbar .btn-ghost{width:auto;padding:9px 14px;font-size:12.5px}
+  .imp-sum{border-left:4px solid #0d7a52}.imp-sum.ex{border-left-color:#D6225A}
+  .imp-what{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+  .imp-box{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;border:1px solid}
+  .imp-box.ok{background:#f2faf6;border-color:#cde9df}.imp-box.no{background:#fdf5f8;border-color:#f3c6d4}
+  .imp-box small{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .imp-box b{font-size:15px;font-variant-numeric:tabular-nums}.imp-box span{font-size:12px;color:var(--ink2)}
+  .imp-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .imp-act{display:flex;gap:11px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdfd}
+  .imp-act .no{width:26px;height:26px;border-radius:8px;background:#00202D;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none}
+  .imp-act b{font-size:13px}.imp-act p{font-size:12px;color:var(--ink2);line-height:1.5;margin:3px 0 6px}
+  .imp-act .who{font-size:11px;font-weight:700;color:#9a5a00;background:#fff1dc;border-radius:999px;padding:2px 9px}
+  @media (max-width:1000px){.imp-acts{grid-template-columns:1fr}}
+
+  .imp-docs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .imp-doc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdfd}
+  .imp-doc h4{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+  .imp-doc.e h4{color:#025159}.imp-doc.s h4{color:#b0164a}
+  .imp-doc .mini-table td{padding:5px 2px;font-size:11.5px}
+  .drawer.drawer-wide{width:min(760px,96vw)}
 </style>
 </head>
 <body>
@@ -1856,7 +1882,6 @@
             <option value="compras">Economia em compras</option>
             <option value="creditos">Créditos tributários</option>
             <option value="margens">Revisão de margens</option>
-            <option value="outras">Outras oportunidades</option>
           </select></div>
         <div class="fld"><label for="fImpSegmento">Segmento</label>
           <select id="fImpSegmento">
@@ -2180,11 +2205,11 @@ const PRIORITIES = [
    score:{Criticidade:10, Impacto:9, Prazo:9, Evidência:8, Responsabilidade:7},
    steps:["Conferir os 14 XMLs com CFOP divergente e o crédito de ICMS correspondente.","Confirmar com o cliente se houve erro de cadastro ou de operação.","Registrar a correção e o status na jornada antes do fechamento."]},
   {id:"p2", company:"Empresa Beta", full:"Empresa Beta Indústria S.A.", cnpj:"98.765.432/0001-11", dim:"impacto",
-   desc:"Produtos com margem indicativa negativa e custos +18,5%",
+   desc:"Produtos vendidos com margem indicativa negativa (NF-e de entrada × saída)",
    enc:"Analisar custos e política de preços", nivel:"Alta", cor:"#f58a0a", badge:"b-alta",
-   prazo:"Revisão esta semana", resp:"Sócio-contador", evidencia:"32 itens com margem negativa",
+   prazo:"Revisão esta semana", resp:"Sócio-contador", evidencia:"NF-e de entrada × saída por produto",
    score:{Criticidade:7, Impacto:10, Prazo:6, Evidência:9, Responsabilidade:8},
-   steps:["Listar os 32 itens com margem indicativa negativa por produto.","Cruzar custo de aquisição, tributos e preço de venda atuais.","Levar proposta de ajuste de preços à reunião com o cliente."]},
+   steps:["Abrir no Impacto Econômico os produtos com margem indicativa negativa e a memória de cálculo de cada um.","Cruzar custo de aquisição, tributos e preço de venda atuais.","Levar proposta de ajuste de preços à reunião com o cliente."]},
   {id:"p3", company:"Empresa Gama", full:"Empresa Gama Distribuidora Ltda.", cnpj:"45.678.901/0001-22", dim:"docs",
    desc:"Quebra na sequência de notas fiscais (4 falhas nas buscas)",
    enc:"Verificar XMLs faltantes e SEFAZ", nivel:"Alta", cor:"#f58a0a", badge:"b-alta",
@@ -2272,7 +2297,7 @@ function renderKpis(){
     {icon:ICO.building, num:"120", lbl:"Empresas monitoradas",      sub:"no Ritual Argos",                                        act:"empresas"},
     {icon:ICO.bell,     num:"32",  lbl:"Novas ocorrências",         sub:"desde o último acesso (ontem 18h42)",                      act:"novas"},
     {icon:ICO.shield,   num:"8",   lbl:"Atenção imediata",          sub:"criticidade máxima",                                       act:"atencao"},
-    {icon:ICO.bulb,     num:"16",  lbl:"Oportunidades",             sub: PLAN==="prime" ? "XMLs, Apuração Assistida e RAD" : "identificadas nos XMLs", act:"oportunidades"}
+    {icon:ICO.bulb,     get num(){return String(IMPK().opoN)},  lbl:"Oportunidades",             sub: PLAN==="prime" ? "XMLs, Apuração Assistida e RAD" : "identificadas nos XMLs", act:"oportunidades"}
   ];
   wrap.innerHTML = items.map(k =>
     `<button class="kpi" data-act="${k.act}" aria-label="${k.lbl}: ${k.num}. Ver detalhes">
@@ -2296,7 +2321,7 @@ const DIMS = {
            grad:"#5b21b6", waveC:"#c026d3", chart:()=>`<svg width="112" height="52" viewBox="0 0 118 52" aria-hidden="true"><defs><linearGradient id="gDNA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e879f9" stop-opacity=".75"/><stop offset="1" stop-color="#e879f9" stop-opacity=".05"/></linearGradient></defs><path d="M4 44 C26 44 34 18 56 26 C78 34 84 12 112 8 L112 52 L4 52 Z" fill="url(#gDNA)"/><path d="M4 44 C26 44 34 18 56 26 C78 34 84 12 112 8" fill="none" stroke="#f0abfc" stroke-width="2.4" stroke-linecap="round"/><circle cx="112" cy="8" r="3.6" fill="#fff"/></svg>`},
   intel:  {title:"Inteligência<br>Fiscal",    icon:ICO.brainCard,cls:"dim-intel",  big:"8",  cap:"Riscos críticos",                 cap2:"25 alertas ativos",
            grad:"#8e1155", waveC:"#ec2a7a", chart:()=>`<svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="24" fill="none" stroke="rgba(255,120,180,.28)" stroke-width="9"/><circle cx="31" cy="31" r="24" fill="none" stroke="#ff5da2" stroke-width="9" stroke-linecap="round" stroke-dasharray="113 151" transform="rotate(118 31 31)"/></svg>`},
-  impacto:{title:"Impacto<br>Econômico",     icon:ICO.coinsCard,cls:"dim-impact", big:"7",  cap:"Empresas com margens a revisar",  cap2:"R$ 209 mil em potencial",
+  impacto:{title:"Impacto<br>Econômico",     icon:ICO.coinsCard,cls:"dim-impact", get big(){return String(IMPK().opoN)},  cap:"Oportunidades a validar",  get cap2(){return impMil(IMPK().opo)+" em potencial"},
            grad:"#9a5a00", waveC:"#f5a300", chart:()=>barsSVG([16,26,20,38,48],"#ffd166")}
 };
 function dimCard(key, wide){
@@ -2479,7 +2504,8 @@ function renderJourney(){
 }
 
 /* ---------- Drawer genérico ---------- */
-function openDrawer({icon, bg, title, sub, html}){
+function openDrawer({icon, bg, title, sub, html, wide}){
+  { const dw=$("#drawerIcon").closest(".drawer"); if(dw) dw.classList.toggle("drawer-wide",!!wide); }
   $("#drawerIcon").innerHTML = icon;
   $("#drawerIcon").style.background = bg;
   $("#drawerTitle").textContent = title;
@@ -2538,14 +2564,9 @@ function openKpi(act){
     const first = $("#drawerBody .prio"); if(first) first.addEventListener("click", ()=>openPriority(first.dataset.pid));
   }
   else if (act === "oportunidades"){
-    const opps = [
-      ["Empresa Alfa Comércio Ltda.","Créditos de ICMS não aproveitados","R$ 48.500"],
-      ["Empresa Beta Indústria S.A.","Renegociação de compras e revisão de custos","R$ 42.800"],
-      ["Empresa Gama Distribuidora Ltda.","Margens a revisar por produto","R$ 31.600"],
-      ["Empresa Delta Serviços Eireli","Revisão de classificação fiscal (NCM/CST)","R$ 28.200"],
-      ["Empresa Épsilon Transportes Ltda.","Ajustes de carga tributária em CT-e","R$ 18.000"]
-    ];
-    openDrawer({icon:ICO.bulb, bg:"#e2f2f0", title:"Oportunidades identificadas", sub:`16 oportunidades na carteira${PLAN==="prime"?" — com Apuração Assistida, RAD e Split Payment":" — a partir dos XMLs importados"}. Potencial econômico estimado: R$ 209 mil.`,
+    const K=IMPK();
+    const opps = K.cos.map(x=>[x.name, x.occ.map(o=>o.title).filter((t,k,a)=>a.indexOf(t)===k).join(" · "), brl2(x.v)]);
+    openDrawer({icon:ICO.bulb, bg:"#e2f2f0", title:"Oportunidades identificadas", sub:`${K.opoN} oportunidades na carteira${PLAN==="prime"?" — com Apuração Assistida, RAD e Split Payment":" — a partir dos XMLs importados"}. Potencial econômico estimado: ${impMil(K.opo)}.`,
       html: opps.map(o=>`<div class="d-item"><span class="info"><span class="co">${o[0]}</span><span class="de">${o[1]}</span></span><span class="badge b-baixa">${o[2]}</span></div>`).join("") +
       `<div class="empty-note" style="margin-top:14px">Valores <b>indicativos</b>, sujeitos à validação do contador. O detalhamento por empresa está no painel de <b>Impacto Econômico</b>.</div>`});
   }
@@ -2611,10 +2632,8 @@ function openDimension(key){
       stats:[["25","Alertas ativos"],["8","Prioridade máxima"],["120","Empresas monitoradas"]],
       rows: PRIORITIES.map(prioRow).join("")},
     impacto:{bg:"linear-gradient(135deg,#4a2400,#d98a00)", sub:"Custos, margens, preços e tributos com foco em oportunidades de resultado.",
-      stats:[["R$ 209 mil","Potencial identificado"],["R$ 185 mil","Exposição estimada"],["7","Margens a revisar"]],
-      rows: [["Empresa Alfa Comércio","Revisar créditos e apuração","R$ 56.400"],["Empresa Beta Indústria","Renegociar compras","R$ 42.800"],
-             ["Empresa Gama Distribuidora","Avaliar margem de venda","R$ 31.600"],["Empresa Delta Serviços","Revisar classificação fiscal","R$ 28.200"],
-             ["Empresa Épsilon Transportes","Analisar carga tributária","R$ 18.000"]]
+      stats:[[impMil(IMPK().opo),"Potencial identificado"],[impMil(IMPK().exp),"Exposição estimada"],[String(IMPK().margEmp),"Empresas com margens a revisar"]],
+      rows: IMPK().cos.map(x=>[x.name.replace(/ (Ltda|S\.A|Eireli|ME)\.?$/,""),x.top.action,brl2(x.v)])
         .map(r=>`<div class="d-item"><span class="info"><span class="co">${r[0]}</span><span class="de">${r[1]}</span></span><span class="badge b-baixa">${r[2]}</span></div>`).join("")}
   }[key];
   openDrawer({
@@ -2989,18 +3008,18 @@ function reportContent(id){
   };
   if (id==="exec") return {
     accent:"#025159",
-    headline:`Das <b>120 empresas</b>, <b>8 pedem ação imediata</b>. Há <b>R$ 209 mil em oportunidades estimadas</b> e, separadamente, <b>R$ 185 mil em exposição a investigar</b> — dois números de natureza diferente, que não se compensam.`
+    headline:`Das <b>120 empresas</b>, <b>8 pedem ação imediata</b>. Há <b>${impMil(IMPK().opo)} em oportunidades estimadas</b> e, separadamente, <b>${impMil(IMPK().exp)} em exposição a investigar</b> — dois números de natureza diferente, que não se compensam.`
       + (isPrime?` Na Reforma, <b>${pf.nIssues} divergências de CBS</b> entre XMLs e Apuração Assistida pedem conferência.`:""),
     contexto:[`Este é o retrato da carteira em uma página, reunindo as quatro dimensões do Ritual: a qualidade dos documentos, o perfil fiscal das empresas, os riscos tributários e o impacto econômico.`,
       `Serve para decidir <b>onde colocar a energia da equipe</b> nos próximos dias e para conversar com sócios sobre o estado da carteira.`],
     stats:[{v:"120",k:"empresas monitoradas no Ritual",nat:"doc"},{v:"8",k:"empresas em situação crítica",nat:"ind",c:"#c22020"},
-           {v:"R$ 209 mil",k:"em oportunidades identificadas",nat:"opo",c:"#0d7a52"},{v:"R$ 185 mil",k:"em exposição a investigar",nat:"est",c:"#b45f00"}],
+           {v:impMil(IMPK().opo),k:"em oportunidades identificadas",nat:"opo",c:"#0d7a52"},{v:impMil(IMPK().exp),k:"em exposição a investigar",nat:"est",c:"#b45f00"}],
     chart:hBars(riskRows,{title:"Empresas por nível de risco tributário", sub:"Quantidade de empresas · últimos 3 meses · total de 120", max:60,
       note:"“Não analisada” significa sem dados suficientes no período — não significa sem risco."}),
     mean:[`<b>Documentos:</b> 92% de regularidade. A base está boa, com 4 quebras de sequência a esclarecer.`,
       `<b>Perfil fiscal:</b> três mudanças de padrão no trimestre (vendas com ST, CST 60 em compras e concentração em um NCM) — descrevem a carteira, não são erros em si.`,
       `<b>Riscos:</b> 25 empresas em nível crítico ou alto. O caso mais urgente é a Empresa Alfa, com R$ 48.500 de crédito de ICMS em jogo.`,
-      `<b>Dinheiro:</b> quase metade das oportunidades está em créditos tributários (R$ 96 mil), que só viram dinheiro depois de validados.`]
+      `<b>Dinheiro:</b> ${impMil(IMPK().creditos)} das oportunidades estão em créditos tributários, que só viram dinheiro depois de validados.`]
       .concat(isPrime?[`<b>Reforma (Prime):</b> ${pf.nIssues} divergências de CBS somam ${brl(pf.diff)}; ${brl(pf.st.condicionado)} em créditos aguardam quitação via RAD; o Split Payment retém cerca de ${brl(pf.retido)} por mês (estimativa).`]:[]),
     steps:PRIORITIES.slice(0,3).map(p=>({t:`${p.company}: ${p.enc}`, d:p.desc+".", quem:p.resp, prazo:p.prazo})),
     limits:["Oportunidades e exposições são estimativas de trabalho, sujeitas à validação profissional.","6 empresas não tiveram dados suficientes para análise no período."],
@@ -3032,11 +3051,11 @@ function reportContent(id){
     contexto:["A Inteligência Fiscal cruza os documentos com as regras tributárias para encontrar <b>situações que podem virar autuação, perda de crédito ou imposto pago a mais</b>.",
       "Cada situação é um <b>indício</b>: precisa de validação profissional antes de virar conclusão. Este relatório diz o que tratar primeiro e por quê."],
     stats:[{v:"25",k:"empresas com risco crítico ou alto",nat:"ind",c:"#a3124f"},{v:"8",k:"empresas em situação crítica",nat:"ind",c:"#c22020"},
-           {v:"27",k:"novas ocorrências tributárias no período",nat:"doc"},{v:"R$ 185 mil",k:"exposição estimada (sem multas)",nat:"est",c:"#b45f00"}]
+           {v:"27",k:"novas ocorrências tributárias no período",nat:"doc"},{v:impMil(IMPK().exp),k:"exposição estimada (sem multas)",nat:"est",c:"#b45f00"}]
       .concat(isPrime?[]:[]),
     chart:hBars(riskRows,{title:"Empresas por nível de risco", sub:"Quantidade de empresas · últimos 3 meses · total de 120", max:60, note:"O nível combina criticidade, impacto, prazo, evidência e responsabilidade."}),
     mean:["<b>Crítico</b> não quer dizer “erro confirmado”: quer dizer que, se o indício se confirmar, o efeito é grande e o prazo é curto.",
-      "<b>A exposição de R$ 185 mil é um teto de trabalho</b>, não uma multa. Ela não deve ser somada às oportunidades.",
+      `<b>A exposição de ${impMil(IMPK().exp)} é um teto de trabalho</b>, não uma multa. Ela não deve ser somada às oportunidades.`,
       "<b>A Alfa concentra o maior risco imediato:</b> 14 notas com CFOP incompatível com o crédito aproveitado."]
       .concat(isPrime?[`<b>CBS na Reforma (Prime):</b> ${pf.nIssues} divergências entre o Argos e a Apuração Assistida, somando ${brl(pf.diff)} — entram na mesma fila de alertas.`]:[]),
     steps:PRIORITIES.filter(p=>p.nivel!=="Moderada").map(p=>({t:`${p.company}: ${p.enc}`, d:p.steps[0], quem:p.resp, prazo:p.prazo})),
@@ -3044,27 +3063,27 @@ function reportContent(id){
     gloss:[["Indício","Sinal encontrado nos dados que sugere um problema, mas que precisa de conferência."],["Crédito de ICMS","Imposto pago nas compras que a empresa pode abater do imposto das vendas, se a operação permitir."],["Exposição estimada","Quanto pode ser questionado se o indício se confirmar."]],
     drill:{lbl:"Abrir Inteligência Fiscal", fn:()=>openIntelPanel()}
   };
-  if (id==="imp") return {
+  if (id==="imp") { const K=IMPK(), top=K.cos[0], mg=K.negBy.slice().sort((a,b)=>b.o.valor-a.o.valor)[0], mgC=DOC_ALL[mg.o.companyIdx].name.replace(/^Empresa /,"").split(" ")[0], crTop=IMP_OCC.filter(o=>o.categoria==="creditos").sort((a,b)=>b.valor-a.valor)[0], crC=DOC_ALL[crTop.companyIdx].name.replace(/^Empresa /,"").split(" ")[0]; return {
     accent:"#9a5a00",
-    headline:"Há <b>R$ 209 mil em oportunidades estimadas</b>, quase metade em <b>créditos tributários (R$ 96 mil)</b> que só viram dinheiro depois de validados. À parte, <b>R$ 185 mil de exposição</b> precisam ser investigados.",
+    headline:`Há <b>${impMil(K.opo)} em oportunidades estimadas</b>, sendo <b>${impMil(K.creditos)} em créditos tributários</b> que só viram dinheiro depois de validados. À parte, <b>${impMil(K.exp)} de exposição</b> precisam ser investigados.`,
     contexto:["O Impacto Econômico traduz o que está nos documentos em <b>consequência para o negócio</b>: compras mais caras do que deveriam, créditos não aproveitados, margens apertadas.",
       "É a conversa que o empresário entende: quanto dinheiro está em jogo e o que fazer com ele."],
-    stats:[{v:"R$ 209 mil",k:"em oportunidades no recorte",nat:"opo",c:"#0d7a52"},{v:"R$ 96 mil",k:"em créditos tributários a validar",nat:"opo"},
-           {v:"R$ 185 mil",k:"em exposição a investigar",nat:"est",c:"#b45f00"},{v:"32",k:"itens da Beta com margem indicativa negativa",nat:"ind"}],
-    chart:waterfall([{n:"Compras",v:24,c:"#FB9A1E"},{n:"Créditos",v:96,c:"#d98a00"},{n:"Margens",v:45,c:"#EB5B1B"},{n:"Outras",v:44,c:"#f2c27a"}],
+    stats:[{v:impMil(K.opo),k:"em oportunidades no recorte",nat:"opo",c:"#0d7a52"},{v:impMil(K.creditos),k:"em créditos tributários a validar",nat:"opo"},
+           {v:impMil(K.exp),k:"em exposição a investigar",nat:"est",c:"#b45f00"},{v:String(K.negItems),k:"produtos com margem indicativa negativa",nat:"ind"}],
+    chart:waterfall([{n:"Compras",v:Math.round(K.compras/1000),c:"#FB9A1E"},{n:"Créditos",v:Math.round(K.creditos/1000),c:"#d98a00"},{n:"Margens",v:Math.round(K.margens/1000),c:"#EB5B1B"}],
       {title:"Composição das oportunidades estimadas", sub:"R$ mil · últimas 12 semanas · componentes somáveis", fmt:v=>"R$ "+v+" mil",
-       note:"A exposição de R$ 185 mil não entra nesta soma: é de outra natureza e nunca é compensada automaticamente."}),
+       note:`A exposição de ${impMil(K.exp)} não entra nesta soma: é de outra natureza e nunca é compensada automaticamente.`}),
     mean:["<b>Créditos são a maior fatia</b>, mas também a mais incerta: dependem de validação da operação e do documento.",
       "<b>Margens indicativas não são lucro:</b> são calculadas a partir das notas (custo de compra, tributos e preço de venda) e servem para levantar a pergunta certa ao empresário.",
-      "<b>A Beta é o caso mais claro:</b> custos subiram 18,5% e 32 itens passaram a ter margem indicativa negativa."]
+      `<b>A ${mgC} é o caso mais claro de margem:</b> ${mg.n} produtos vendidos abaixo do preço de equilíbrio, comprovados lado a lado pela NF-e de entrada e pela NF-e de saída.`]
       .concat(isPrime?[`<b>Split Payment (Prime):</b> com o mix atual de meios de pagamento, cerca de ${brl(pf.retido)} por mês ficam retidos na liquidação das vendas — ${String(pf.dias).replace(".",",")} dias de compras (estimativa).`]:[]),
-    steps:[{t:"Validar os créditos da Alfa",d:"R$ 56,4 mil em créditos dependem da conferência das operações.",quem:"Contador responsável",prazo:"Esta semana"},
-           {t:"Levar a análise de margens à Beta",d:"Mostrar os 32 itens e discutir preço, fornecedor ou mix.",quem:"Sócio-contador",prazo:"Próxima reunião"},
-           {t:"Revisar compras da Gama",d:"R$ 31,6 mil em margens a recuperar com renegociação de compras.",quem:"Analista fiscal",prazo:"No mês"}],
+    steps:[{t:`Validar os créditos da ${crC}`,d:`${impMil1(crTop.valor)} em créditos dependem da conferência dos fornecedores e da apuração.`,quem:"Contador responsável",prazo:"Esta semana"},
+           {t:`Levar a análise de margens à ${mgC}`,d:`Mostrar os ${mg.n} produtos com a memória de cálculo e discutir preço, fornecedor ou mix.`,quem:"Sócio-contador",prazo:"Próxima reunião"},
+           {t:`Cotar compras pelo custo líquido`,d:`${impMil1(K.compras)} em itens equivalentes com fornecedor de menor custo líquido de crédito.`,quem:"Analista fiscal",prazo:"No mês"}],
     limits:["Todos os valores são estimativas sujeitas à validação.","Margens indicativas não consideram despesas fixas, folha e custos gerenciais."],
     gloss:[["Margem indicativa","Diferença entre preço de venda e custo de compra com tributos, lida nas notas — não é o lucro da empresa."],["Oportunidade econômica","Ganho possível identificado nos documentos, ainda não realizado."],["Exposição econômica","Perda possível, se um indício se confirmar."]],
     drill:{lbl:"Abrir Impacto Econômico", fn:()=>openImpactPanel()}
-  };
+  }; }
   if (id==="cli"){
     const p = PRIORITIES.find(x=>x.id===repClient) || PRIORITIES[0];
     const t = CLIENT_TXT[p.id];
@@ -3650,11 +3669,11 @@ function iaraAnswer(q){
   if (t.includes("falha") || t.includes("busca") || t.includes("sequência") || t.includes("sequencia"))
     return `São <b>4 falhas nas buscas</b> em Análise de Documentos — a principal é a Empresa Gama (sequência 8.412 → 8.417). Costumam ser XML faltante, nota inutilizada ou contingência. Abra o card <b>Análise de Documentos</b> no dashboard ou a prioridade da Gama para conferir uma a uma.`;
   if (t.includes("impacto") || t.includes("margem") || t.includes("fornecedor") || t.includes("preço") || t.includes("preco"))
-    return `No <b>Impacto Econômico</b> ficam as consequências para o negócio: <b>R$ 209 mil</b> em oportunidades estimadas (compras, créditos, margens) e, separadamente, <b>R$ 185 mil</b> em exposição a investigar — os dois nunca são somados. Margens ali são <b>indicativas</b>, não lucro. Abra o card âmbar no topo do Ritual.`;
+    return `No <b>Impacto Econômico</b> ficam as consequências para o negócio: <b>${impMil(IMPK().opo)}</b> em oportunidades estimadas (compras, créditos, margens) e, separadamente, <b>${impMil(IMPK().exp)}</b> em exposição a investigar — os dois nunca são somados. Margens ali são <b>indicativas</b>, não lucro. Abra o card âmbar no topo do Ritual.`;
   if (t.includes("oportunidade") || t.includes("dinheiro") || t.includes("crédito") || t.includes("credito"))
-    return `Há <b>R$ 209 mil</b> de potencial identificado em <b>7 empresas com margens a revisar</b> (${PLAN==="prime"?"cruzados com Apuração Assistida, RAD e Split Payment":"a partir dos XMLs"}). Maiores: Alfa (R$ 56,4 mil em créditos), Beta (R$ 42,8 mil em compras) e Gama (R$ 31,6 mil em margens).`;
+    return `Há <b>${impMil(IMPK().opo)}</b> de potencial identificado em <b>${IMPK().opoN} oportunidades</b> de <b>${IMPK().cos.length} empresas</b> (${PLAN==="prime"?"cruzados com Apuração Assistida, RAD e Split Payment":"a partir dos XMLs"}). Maiores: ${IMPK().cos.slice(0,3).map(x=>`${x.short} (${impMil1(x.v)})`).join(", ")}.`;
   if (t.includes("resumo") || t.includes("dia") || t.includes("cenário") || t.includes("cenario") || t.includes("status"))
-    return `Seu dia em uma linha: <b>120 empresas</b> monitoradas · <b>32 novas ocorrências</b> desde ontem · <b>8</b> em atenção imediata · <b>16 oportunidades</b>. Na jornada: <b>${journey.a_tratar} a tratar</b>, <b>${journey.em_tratamento} em tratamento</b>, <b>${journey.resolvidos_mes} resolvidos no mês</b> e <b>${journey.clientes_orientados} clientes orientados</b>.`;
+    return `Seu dia em uma linha: <b>120 empresas</b> monitoradas · <b>32 novas ocorrências</b> desde ontem · <b>8</b> em atenção imediata · <b>${IMPK().opoN} oportunidades</b>. Na jornada: <b>${journey.a_tratar} a tratar</b>, <b>${journey.em_tratamento} em tratamento</b>, <b>${journey.resolvidos_mes} resolvidos no mês</b> e <b>${journey.clientes_orientados} clientes orientados</b>.`;
   if (t.includes("risco") || t.includes("alerta") || t.includes("crític") || t.includes("critic") || t.includes("inteligência fiscal") || t.includes("inteligencia fiscal"))
     return `Na <b>Inteligência Fiscal</b> estão as <b>8 empresas em situação crítica</b> e as 25 prioritárias (crítico + alto), com score do Painel de Riscos, evidências e ação recomendada. Lembre: são <b>indícios a validar</b> — exposição estimada não é penalidade confirmada. Abra o card magenta no topo do Ritual.`;
   if (t.includes("dna") || t.includes("perfil fiscal") || t.includes("cfop") || t.includes("ncm") || t.includes("padrão") || t.includes("padrao"))
@@ -3663,7 +3682,7 @@ function iaraAnswer(q){
     return `Você está no plano <b>${$("#planSelect").selectedOptions[0].text}</b> (seletor no topo da tela). No <b>Essential</b>, o Ritual mostra só Análise de Documentos; no <b>Insight</b>, as 4 dimensões a partir dos XMLs; no <b>Prime</b>, a mesma tela com Apuração Assistida, RAD e Split Payment.`;
   if (t.includes("ola") || t.includes("olá") || t.includes("bom dia") || t.includes("boa tarde"))
     return `Olá! Sou a <b>Iara</b>, sua assistente de inteligência no Ritual Argos. Posso resumir seu dia, explicar as falhas nas buscas ou mostrar onde estão as oportunidades. O que você quer conferir primeiro?`;
-  return `Posso ajudar com o resumo do seu dia, as prioridades (Alfa crítica, Beta e Gama altas), as <b>4 falhas nas buscas</b> ou as oportunidades de <b>R$ 209 mil</b>. Reformule ou toque em uma das sugestões abaixo.`;
+  return `Posso ajudar com o resumo do seu dia, as prioridades (Alfa crítica, Beta e Gama altas), as <b>4 falhas nas buscas</b> ou as oportunidades de <b>${impMil(IMPK().opo)}</b>. Reformule ou toque em uma das sugestões abaixo.`;
 }
 function toggleIara(force){
   const panel = $("#iaraPanel");
@@ -5597,8 +5616,7 @@ function initIntelControls(){
 const IMP_CATS={
   compras:{label:"Economia potencial em compras",short:"Compras",color:"#0b7a74"},
   creditos:{label:"Créditos tributários (sujeitos à validação)",short:"Créditos",color:"#159a8c"},
-  margens:{label:"Revisão de margens indicativas",short:"Margens",color:"#d98a00"},
-  outras:{label:"Outras oportunidades quantificáveis",short:"Outras",color:"#f5a300"}
+  margens:{label:"Revisão de margens indicativas",short:"Margens",color:"#d98a00"}
 };
 const IMP_STATUS={
   novo:{label:"Novo",color:"#2f5fb8",cls:"background:#dbeafe;color:#2f5fb8"},
@@ -5616,9 +5634,6 @@ const IMP_TPL={
   margens:{formula:"Margem indicativa por item = preço de venda − custo de aquisição (XML) − tributos destacados/estimados; oportunidade = soma dos déficits indicativos × volume do período.",
     premissas:["Custo de aquisição pelos XMLs de entrada; tributos conforme destaque/estimativa por item.","Preço de venda pelos XMLs de saída do período comparado."],
     lim:"Margem INDICATIVA: não é lucro líquido, margem de contribuição nem custo efetivo da mercadoria vendida (não inclui despesas operacionais, fretes não destacados, perdas ou estrutura)."},
-  outras:{formula:"Estimativa pela simulação aplicável ao tema (carga tributária, custo logístico ou renegociação), com base nos documentos do período.",
-    premissas:["Premissas da simulação registradas no detalhamento da ocorrência.","Valores de referência dos documentos fiscais do período comparado."],
-    lim:"Resultado de simulação — condições reais de negociação e enquadramento devem ser validados antes da decisão."},
   exposicao:{formula:"Exposição estimada = base divergente × diferença/alíquota aplicável sobre os documentos envolvidos, sem multa e sem encargos.",
     premissas:["Base e regra tributária identificadas nos XMLs e cadastros do período.","Sem considerar chances de defesa, decadência ou parcelamentos."],
     lim:"Estimativa de trabalho sobre indícios — não é lançamento, penalidade ou prejuízo confirmado. A mesma ocorrência pode constar na Inteligência Fiscal com ID compartilhado."}
@@ -5644,26 +5659,17 @@ const IMP_OCC=[];
         ...(status==="tratado"?[{t:"Análise em tratamento",d:"Em acompanhamento pela equipe.",w:"Semana "+semana}]:[]),
         ...(status==="realizado"?[{t:"Análise em tratamento",d:"Em acompanhamento pela equipe.",w:"Semana "+Math.max(1,semana-1)},{t:"Resultado realizado registrado",d:"Valor efetivamente validado/realizado registrado na ocorrência.",w:"Semana "+semana}]:[])]});
   };
-  /* Oportunidades — categorias mutuamente exclusivas (soma = R$ 209 mil no recorte cheio) */
-  mk(1,"oportunidade","compras","Renegociação com fornecedores de insumos (itens equivalentes)","Renegociar compras com fornecedores alternativos","XML (NF-e de entrada)",16400,84,10,"tratado");
-  mk(5,"oportunidade","compras","Economia em compras de mercadorias para revenda","Renegociar compras e comparar preços por GTIN","XML (NF-e de entrada)",7600,62,8,"realizado",{realizadoValor:5200});
-  mk(0,"oportunidade","creditos","Créditos de ICMS não aproveitados em compras tributadas","Revisar créditos e apuração","XML (NF-e/NFC-e)",56400,88,11,"novo",{shared:"o1"});
-  mk(3,"oportunidade","creditos","Créditos potenciais em aquisições de serviços/insumos","Revisar créditos e apuração","XML (NF-e/NFS-e)",22000,71,9,"pendente");
-  mk(7,"oportunidade","creditos","Crédito presumido/potencial não identificado","Mapear créditos potenciais por fornecedor/CST","XML (NF-e de entrada)",11000,66,7,"pendente");
-  mk(11,"oportunidade","creditos","Créditos de CBS não aproveitados identificados","Validar créditos de CBS por insumo","XML (NF-e de entrada)",6600,58,6,"pendente");
-  mk(2,"oportunidade","margens","Produtos com margem indicativa negativa a revisar","Avaliar margem de venda por produto","XML (NF-e/CT-e) · preços de venda",31600,64,10,"pendente");
-  mk(3,"oportunidade","margens","Margens indicativas comprimidas em serviços recorrentes","Revisar preços e composições de custo","XML (NFS-e)",9000,57,12,"novo");
-  mk(5,"oportunidade","margens","Itens de revenda com margem indicativa insuficiente","Avaliar margem de venda por item","XML (NF-e)",4400,49,5,"pendente");
-  mk(4,"oportunidade","outras","Simulação de carga tributária em operações de transporte","Analisar carga tributária aplicável","XML (CT-e) · simulação",18000,58,8,"tratado");
-  mk(6,"oportunidade","outras","Oportunidade de renegociação de contratos de fornecimento","Renegociar contratos e comparar condições","XML (NF-e de entrada)",14500,73,11,"pendente");
-  mk(13,"oportunidade","outras","Economia potencial em fretes e condições de compra","Revisar condições de compra e frete","XML (CT-e/NF-e)",11500,69,9,"pendente");
+  /* Oportunidades — categorias mutuamente exclusivas; totais calculados por IMPK() */
+  mk(1,"oportunidade","compras","Itens equivalentes com fornecedor de menor custo líquido","Renegociar compras com fornecedores alternativos","XML (NF-e de entrada)",16400,84,10,"tratado");
+  mk(5,"oportunidade","compras","Itens equivalentes com fornecedor de menor custo líquido","Cotar pelo custo líquido e comparar por GTIN","XML (NF-e de entrada)",7600,62,8,"realizado",{realizadoValor:5200});
+  mk(2,"oportunidade","creditos","Créditos de ICMS não aproveitados em compras tributadas","Revisar créditos de ICMS na apuração","XML (NF-e de entrada)",56400,88,11,"novo");
+  mk(1,"oportunidade","creditos","Créditos de ICMS e PIS/Cofins (não cumulativo) não aproveitados em insumos","Validar insumos e apropriar créditos","XML (NF-e de entrada)",22000,71,9,"pendente");
+  mk(1,"oportunidade","margens","Produtos com margem indicativa negativa a revisar","Avaliar margem de venda por produto","XML (NF-e de entrada × saída)",31600,64,10,"pendente");
+  mk(2,"oportunidade","margens","Produtos com margem indicativa negativa a revisar","Avaliar margem de venda por produto","XML (NF-e de entrada × saída)",4400,49,5,"pendente");
   /* Diagnóstico qualitativo — sem estimativa artificial */
   mk(2,"oportunidade","compras","Concentração em fornecedor único sem comparabilidade por GTIN","Mapear fornecedores alternativos equivalentes","XML (NF-e de entrada)",null,38,12,"novo",{motivoQual:"Os itens do fornecedor predominante não possuem GTIN/unidade equivalentes aos demais fornecedores em quantidade suficiente para comparar preços com segurança. Sem equivalência, o diagnóstico é qualitativo — nenhuma economia foi estimada.",docsN:96});
-  /* Exposições — tratadas separadamente (soma = R$ 185 mil no recorte cheio) */
-  mk(0,"exposicao","classificacao","Divergência de CFOP/CST com crédito em revisão","Revisar operações e créditos fiscais","XML (NF-e) · Painel de Riscos",48500,86,11,"pendente",{shared:"o1"});
+  /* Exposições — tratadas separadamente, nunca somadas às oportunidades */
   mk(6,"exposicao","retencoes","Retenções não destacadas em serviços prestados","Recalcular retenções e ajustar cadastros","NFS-e · Análise de Retenções",61200,81,9,"tratado",{shared:"o3"});
-  mk(14,"exposicao","classificacao","CST 60 (ST) sem regra de substituição identificada","Validar regra de ST por produto","XML (NF-e) · Auditoria de Produtos",55900,79,12,"novo",{shared:"o5"});
-  mk(2,"exposicao","classificacao","Inconsistência de classificação NCM/CST em produtos","Revisar cadastros e classificações fiscais","XML (NF-e) · Auditoria de Produtos",19400,68,7,"pendente",{shared:"o8"});
 })();
 const impF={empresa:"all",periodo:12,natureza:"all",segmento:"all",regime:"all"};
 let impSearch="", impSort={key:"valor",dir:-1}, impEvoNature="all", impInited=false;
@@ -5739,9 +5745,9 @@ function renderImpHero(){
     <div class="imp-card imp-oport">${waveC("#12b5a5")}
       <span class="ttl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/><path d="m12 21-4-12 4-6 4 6Z"/></svg>Oportunidades econômicas estimadas</span>
       <span class="big">${fmtMil(sumO)}<span class="delta">${growth("oportunidade")}</span></span>
-      <span class="sub">Potencial identificado no recorte — compras, créditos sujeitos à validação, margens e outras situações quantificáveis.</span>
+      <span class="sub">Potencial identificado no recorte — compras, créditos sujeitos à validação e margens indicativas.</span>
       <span class="break">
-        <span>Compras ${fmtMil(catSum("compras"))}</span><span>Créditos ${fmtMil(catSum("creditos"))}</span><span>Margens ${fmtMil(catSum("margens"))}</span><span>Outras ${fmtMil(catSum("outras"))}</span>
+        <span>Compras ${fmtMil(catSum("compras"))}</span><span>Créditos ${fmtMil(catSum("creditos"))}</span><span>Margens ${fmtMil(catSum("margens"))}</span>
       </span>
     </div>
     <div class="imp-card imp-expo">${waveC("#f5a300")}
@@ -5812,7 +5818,7 @@ function renderImpEvo(){
 }
 function renderImpComp(){
   const forComp=impFiltered(true);
-  const cats=["compras","creditos","margens","outras"];
+  const cats=["compras","creditos","margens"];
   const sums={}; cats.forEach(k=>sums[k]=forComp.filter(o=>o.tipo==="oportunidade"&&o.categoria===k).reduce((s,o)=>s+(o.valor||0),0));
   const total=cats.reduce((s,k)=>s+sums[k],0);
   const max=Math.max(...Object.values(sums),1);
@@ -5824,11 +5830,11 @@ function renderImpComp(){
         return `<button class="pend-row cfop-row ${impF.natureza===k?"sel":""}" data-cat="${k}" aria-label="Filtrar por ${IMP_CATS[k].label}">
           <span class="pl2" style="width:118px"><span class="code">${IMP_CATS[k].short}</span></span>
           <span class="pend-track"><span class="pend-fill" style="display:block;width:${v/max*100}%;background:${IMP_CATS[k].color}"></span></span>
-          <span class="pvv">${fmt(v)} <span>(${total?pct1(v/total*100):"0,0"}%)</span></span></button>`; }).join("")}
+          <span class="pvv">${brl2(v)} <span>(${total?pct2(v/total*100):"0,00%"})</span></span></button>`; }).join("")}
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;background:#f6f9f9;border-top:1px solid var(--line2);padding:10px 12px;border-radius:0 0 10px 10px;margin-top:8px">
       <span style="font-size:12.5px;font-weight:700;color:var(--ink2)">Total de oportunidades estimadas</span>
-      <b style="color:#0b7a74;font-size:15px">${fmt(total)}</b>
+      <b style="color:#0b7a74;font-size:15px">${brl2(total)}</b>
     </div>
     <p class="doc-footnote">Barras horizontais: categorias classificadas por ocorrência principal (mutuamente exclusivas, portanto aditivas dentro das oportunidades). Exposições <b>não</b> entram neste total. ${qual?`${qual} diagnóstico(s) qualitativo(s) sem estimativa ficam fora dos totais.`:""}Clique em uma categoria para filtrar.</p>`;
 }
@@ -5879,113 +5885,245 @@ function renderImpTable(){
   $("#impTableNote").textContent=`Cada linha é uma ocorrência com ID próprio (sem duplicidades); quando a mesma situação consta na Inteligência Fiscal, o ID compartilhado é indicado. Oportunidade é potencial a validar; exposição é risco a investigar — valores nunca somados entre naturezas.`;
 }
 /* --- Detalhamento (§6) --- */
+/* ---------- Detalhe da ocorrência de Impacto Econômico — evidência estruturada pela natureza ---------- */
+const IMP_SUP=["Metalúrgica Santa Rita Ltda.","Química Paulista S.A.","Embalagens Vale Verde Ltda.","Distribuidora Horizonte Ltda.","Plásticos Ribeirão ME","Insumos Agro Sul Ltda.","Transportes Serra Azul Ltda.","Comercial Prisma S.A.","Atacado Norte Eireli","João Batista (produtor rural PF)","Gráfica Moderna ME","Elétrica Central Ltda."];
+const IMP_ITEMS=[["Chapa de aço galvanizado 0,9 mm","7210.49.10","7891000010013"],["Resina de polipropileno","3902.10.20","7891000020029"],["Caixa de papelão ondulado","4819.10.00","7891000030035"],["Solvente industrial 20 L","3814.00.00","7891000040041"],["Óleo lubrificante 20 L","2710.19.31","7891000050057"],["Parafuso sextavado M8","7318.15.00","7891000060063"],["Etiqueta adesiva (milheiro)","4821.10.00","7891000070079"],["Filme stretch 500 mm","3920.10.99","7891000080085"]];
+const IMP_TOMADORES=["Hospital Santa Clara Ltda.","Condomínio Edifício Aurora","Indústria Beta Metais S.A.","Prefeitura (órgão contratante)","Rede Varejo Sul S.A.","Construtora Pilar Ltda."];
+const impH=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const impR=o=>mulberry32(impH('impocc'+o.id));
+const impScale=(rows,key,target)=>{const t=rows.reduce((s,r)=>s+r[key],0)||1;rows.forEach(r=>r[key]=Math.round(r[key]*target/t*100)/100);const d=Math.round((target-rows.reduce((s,r)=>s+r[key],0))*100)/100;if(rows.length)rows[0][key]=Math.round((rows[0][key]+d)*100)/100;return rows};
+const impTbl=(head,rows,foot)=>`<div style="overflow-x:auto"><table class="pg-table"><thead><tr>${head.map(h=>`<th class="${h.n?'n':''}">${h.t||h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>${foot?`<tfoot>${foot}</tfoot>`:""}</table></div>`;
+const yes=t=>`<span class="sn-pill ok">Sim</span>${t?`<br><span style="font-size:11px;color:var(--muted)">${t}</span>`:""}`;
+const no=t=>`<span class="sn-pill w">Não</span>${t?`<br><span style="font-size:11px;color:var(--muted)">${t}</span>`:""}`;
+
+/* Créditos por fornecedor: separa quem pode gerar crédito de quem não pode, conforme o regime da empresa */
+function impSuppliers(o,c){
+  const r=impR(o),n=7,reg=c.regime;
+  const list=Array.from({length:n},(_,i)=>{
+    const nm=IMP_SUP[(c.idx*3+i*5)%IMP_SUP.length], pf=/PF/.test(nm), sn=/ ME$|Eireli/.test(nm)&&!pf;
+    const compras=Math.round((18000+r()*140000)*100)/100;
+    const st=!pf&&!sn&&i%4===2, uso=i%5===4;
+    let icms=!pf&&!st&&!uso&&(!sn||i%2===0), icmsMot=pf?"Pessoa física sem destaque":st?"ICMS-ST: imposto já recolhido na origem":uso?"Material de uso e consumo":sn&&!icms?"Simples sem permissão de crédito na nota":sn?"Simples com crédito informado na nota (art. 23 LC 123)":"Tributado com destaque";
+    let pc=reg==="Lucro Real"&&!pf&&!(st&&i%2===0), pcMot=reg!=="Lucro Real"?(reg==="Lucro Presumido"?"Regime cumulativo: sem crédito de PIS/Cofins":"Simples: sem crédito de PIS/Cofins"):pf?"Aquisição de pessoa física":st&&i%2===0?"Produto monofásico (alíquota zero na revenda)":"Insumo — regime não cumulativo (9,25%)";
+    if(/Simples/.test(reg)){icms=false;icmsMot="Empresa do Simples: crédito de ICMS não se aplica";}
+    const pIcms=sn?(1.25+r()*2.5)/100:.12, credPerm=Math.round(compras*((icms?pIcms:0)+(pc?.0925:0))*100)/100;
+    return {nm,reg:pf?"Pessoa física":sn?"Simples Nacional":["Lucro Real","Lucro Presumido"][i%2],compras,icms,icmsMot,pc,pcMot,credPerm,aprov:credPerm};
+  });
+  const com=list.filter(x=>x.credPerm>0), sem=list.filter(x=>x.credPerm===0);
+  if(o.categoria==="creditos"&&o.valor){ /* parte do crédito permitido não foi aproveitada = oportunidade */
+    const nao=com.map((x,i)=>({x,w:.25+r()})); const tot=nao.reduce((s,z)=>s+z.w,0);
+    nao.forEach(z=>{z.x.naoAprov=Math.min(z.x.credPerm,Math.round(o.valor*z.w/tot*100)/100)});
+    const diff=Math.round((o.valor-com.reduce((s,x)=>s+(x.naoAprov||0),0))*100)/100; if(com[0]) com[0].naoAprov=Math.round(((com[0].naoAprov||0)+diff)*100)/100;
+    com.forEach(x=>{ if(x.naoAprov>x.credPerm) x.credPerm=x.naoAprov; x.aprov=Math.round((x.credPerm-x.naoAprov)*100)/100; });
+  }
+  return {com,sem,reg};
+}
+function impSupplierHtml(o,c,S){
+  const tot=a=>a.reduce((s,x)=>s+x.compras,0), sum=(a,f)=>a.reduce((s,x)=>s+(x[f]||0),0);
+  const credLbl=c.regime==="Lucro Real"?"ICMS e PIS/Cofins (não cumulativo)":c.regime==="Lucro Presumido"?"ICMS (PIS/Cofins cumulativo não gera crédito)":"sem crédito (Simples Nacional)";
+  return `<div class="cx-g2" style="margin-bottom:0">
+    <div class="imp-box ok"><small>Fornecedores que GERAM crédito</small><b>${S.com.length} · ${brl2(tot(S.com))} em compras</b><span>Crédito permitido ${brl2(sum(S.com,"credPerm"))}${o.categoria==="creditos"?` · <b style="color:#b0164a">${brl2(sum(S.com,"naoAprov"))} não aproveitados</b>`:""}</span></div>
+    <div class="imp-box no"><small>Fornecedores que NÃO geram crédito</small><b>${S.sem.length} · ${brl2(tot(S.sem))} em compras</b><span>Motivos: ${[...new Set(S.sem.flatMap(x=>[x.icms?null:x.icmsMot,x.pc?null:x.pcMot]).filter(Boolean))].slice(0,3).join(" · ")||"—"}</span></div>
+  </div>
+  <p class="sn-sub" style="margin:12px 0 8px">Regras de crédito aplicadas para empresa no <b>${c.regime}</b>: ${credLbl}.</p>
+  ${impTbl(["Fornecedor","Regime",{t:"Compras",n:1},"Crédito de ICMS","Crédito de PIS/Cofins",{t:"Crédito permitido",n:1},...(o.categoria==="creditos"?[{t:"Aproveitado",n:1},{t:"Não aproveitado",n:1}]:[])],
+    [["com","Geram crédito"],["sem","Não geram crédito"]].map(([g,l])=>`<tr><td colspan="${o.categoria==="creditos"?8:6}" style="background:#f4f7f8;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">${l}</td></tr>`+S[g].map(x=>`<tr><td style="white-space:normal"><b>${x.nm}</b></td><td>${x.reg}</td><td class="n">${brl2(x.compras)}</td><td style="white-space:normal">${x.icms?yes(x.icmsMot):no(x.icmsMot)}</td><td style="white-space:normal">${x.pc?yes(x.pcMot):no(x.pcMot)}</td><td class="n">${brl2(x.credPerm)}</td>${o.categoria==="creditos"?`<td class="n">${brl2(x.aprov)}</td><td class="n"><b style="color:${x.naoAprov?"#b0164a":"inherit"}">${brl2(x.naoAprov||0)}</b></td>`:""}</tr>`).join("")).join(""))}`;
+}
+function impEvidence(o,c){
+  const r=impR(o), V=o.valor||0;
+  if(o.tipo==="exposicao"&&o.categoria==="retencoes"){
+    const rows=Array.from({length:5},(_,i)=>{const cess=i%2===0;return {nf:String(3100+c.idx*37+i*11),tom:IMP_TOMADORES[(c.idx+i)%IMP_TOMADORES.length],serv:cess?"17.05 · Cessão de mão de obra":"17.01 · Assessoria e consultoria",w:.6+r(),rate:.015+.0465+(cess?.11:0)}});
+    const k0=V/rows.reduce((s,x)=>s+x.w*x.rate,0);
+    rows.forEach(x=>{x.v=Math.round(x.w*k0*100)/100;x.irrf=Math.round(x.v*.015*100)/100;x.csrf=Math.round(x.v*.0465*100)/100;x.inss=x.serv.startsWith("17.05")?Math.round(x.v*.11*100)/100:0;x.dif=Math.round((x.irrf+x.csrf+x.inss)*100)/100});
+    const dl=Math.round((V-rows.reduce((s,x)=>s+x.dif,0))*100)/100; rows[0].csrf=Math.round((rows[0].csrf+dl)*100)/100; rows[0].dif=Math.round((rows[0].dif+dl)*100)/100;
+    return {title:"Retenções exigidas × destacadas nas notas",lead:"Em cada NFS-e abaixo, o tomador é obrigado a reter tributos federais, mas a nota não traz o destaque. O que falta destacar é exatamente o valor exposto.",
+      html:impTbl(["NFS-e","Tomador","Serviço (LC 116)",{t:"Valor do serviço",n:1},{t:"IRRF 1,50%",n:1},{t:"CSRF 4,65%",n:1},{t:"INSS 11,00%",n:1},{t:"Destacado",n:1},{t:"Não destacado",n:1}],
+        rows.map(x=>`<tr><td class="mono">${x.nf}</td><td style="white-space:normal">${x.tom}</td><td style="white-space:normal">${x.serv}</td><td class="n">${brl2(x.v)}</td><td class="n">${brl2(x.irrf)}</td><td class="n">${brl2(x.csrf)}</td><td class="n">${x.inss?brl2(x.inss):"—"}</td><td class="n">${brl2(0)}</td><td class="n"><b style="color:#b0164a">${brl2(x.dif)}</b></td></tr>`).join(""),
+        `<tr><td colspan="8"><b>Total não destacado</b></td><td class="n"><b style="color:#b0164a">${brl2(V)}</b></td></tr>`),
+      what:[`<b>${rows.length} notas</b> de serviço sem destaque de IRRF, CSRF${rows.some(x=>x.inss)?" e INSS (cessão de mão de obra)":""}.`,`Sem o destaque, o tomador pode não reter e a empresa responde pelo imposto — ou o tomador retém e a empresa recolhe de novo (pagamento em duplicidade).`,`A EFD-Reinf do tomador (R-4020/R-2010) não vai bater com as notas da empresa.`],
+      acts:[["Corrigir o cadastro de retenção por tomador e serviço","Parametrizar IRRF 1,50%, CSRF 4,65% e INSS 11,00% (cessão de mão de obra) no emissor de NFS-e.","Equipe fiscal","Hoje"],["Substituir as NFS-e dentro do prazo do município","Notas fora do prazo: emitir declaração ao tomador com os valores a reter.","Equipe fiscal","Esta semana"],["Conferir com os tomadores se houve retenção","Comparar com a EFD-Reinf/comprovante de retenção e evitar recolhimento em duplicidade.","Contador responsável","15 dias"],["Recolher a diferença, se não retida","Denúncia espontânea antes de fiscalização afasta a multa de ofício (só juros e multa de mora).","Contador responsável","Antes do vencimento"]]};
+  }
+  if(o.tipo==="exposicao"){
+    const rows=impScale(Array.from({length:5},(_,i)=>{const it=IMP_ITEMS[(c.idx+i)%IMP_ITEMS.length],st=o.title.includes("CST 60");
+      return {it,nf:String(18000+c.idx*173+i*41),inf:st?"CST 60 · CFOP 5.405":i%2?"CST 00 · CFOP 5.101":"CST 40 · CFOP 5.102",esp:st?"CST 00 · CFOP 5.101 (produto fora da ST no estado)":i%2?"CST 20 · CFOP 5.101 (redução de base)":"CST 00 · CFOP 5.102 (tributado)",ef:st?"ICMS próprio não recolhido":i%2?"Crédito apropriado a maior pelo cliente":"ICMS não destacado na venda",v:5000+r()*20000}}),"v",V);
+    return {title:"Classificação informada × esperada",lead:"Cada linha mostra o código que está nos XMLs, o que a regra tributária indica para o produto e o efeito da diferença.",
+      html:impTbl(["Produto (NCM)","NF-e","Informado","Esperado","Efeito",{t:"Valor exposto",n:1}],rows.map(x=>`<tr><td style="white-space:normal"><b>${x.it[0]}</b><br><span style="font-size:11px;color:var(--muted)">NCM ${x.it[1]}</span></td><td class="mono">${x.nf}</td><td><span class="sn-pill w">${x.inf}</span></td><td style="white-space:normal">${x.esp}</td><td style="white-space:normal">${x.ef}</td><td class="n"><b style="color:#b0164a">${brl2(x.v)}</b></td></tr>`).join(""),`<tr><td colspan="5"><b>Total exposto</b></td><td class="n"><b style="color:#b0164a">${brl2(V)}</b></td></tr>`),
+      what:[`<b>${rows.length} produtos</b> com CST/CFOP diferente do que a regra do produto indica.`,`O erro se repete em todas as notas desses produtos enquanto o cadastro não for corrigido.`,`Valor estimado sem multa e juros — é o imposto que pode ser exigido.`],
+      acts:[["Corrigir o cadastro fiscal dos produtos","Ajustar CST, CFOP e NCM no ERP para as próximas notas.","Equipe fiscal","Hoje"],["Revisar as notas já emitidas","Emitir nota complementar de ICMS quando houver imposto a menor — carta de correção não pode alterar valores de imposto.","Contador responsável","Esta semana"],["Recalcular a apuração do período","Recolher a diferença com denúncia espontânea, se confirmada.","Contador responsável","Antes do fechamento"],["Orientar o cliente","Explicar a causa (cadastro) e o efeito para os clientes que compram dele.","Sócio-contador","15 dias"]]};
+  }
+  if(o.categoria==="creditos"){
+    const S=impSuppliers(o,c);
+    return {title:"Fornecedores: crédito permitido × não permitido",lead:`Para empresa no ${c.regime}, nem toda compra gera crédito. A tabela separa os fornecedores que permitem crédito dos que não permitem e mostra, entre os que permitem, quanto ficou sem aproveitar.`,
+      html:impSupplierHtml(o,c,S),
+      what:[`<b>${S.com.length} fornecedores</b> permitem crédito e <b>${brl2(V)}</b> não foram aproveitados nas apurações do período.`,`<b>${S.sem.length} fornecedores</b> não geram crédito (pessoa física, ST/monofásico, uso e consumo ou Simples sem destaque) — não há o que recuperar nesses casos.`,`O crédito não aproveitado pode ser recuperado em até 5 anos, com escrituração extemporânea.`],
+      acts:[["Validar o uso de cada insumo na atividade","Confirmar que as compras com crédito permitido são insumos da operação.","Analista fiscal","Esta semana"],["Apropriar os créditos não aproveitados","Escrituração extemporânea dentro de 5 anos ou retificação da apuração.","Contador responsável","Próximo fechamento"],["Ajustar o cadastro de compras","Parametrizar CST de entrada para não perder crédito nas próximas notas.","Equipe fiscal","Este mês"],["Negociar com fornecedores do Simples","Pedir o destaque do crédito de ICMS permitido (art. 23 LC 123) na nota.","Cliente","Próximas compras"]]};
+  }
+  if(o.categoria==="compras"){
+    const S=impSuppliers(o,c);
+    const items=Array.from({length:5},(_,i)=>{const it=IMP_ITEMS[(c.idx*2+i)%IMP_ITEMS.length],q=Math.round(400+r()*4000),pa=Math.round((12+r()*180)*100)/100,pb=Math.round(pa*(.8+r()*.12)*100)/100,cur=S.com[i%Math.max(1,S.com.length)]||{nm:"—",reg:"—",icms:true,pc:true},alt=i<3?["Comercial Atlas Ltda.","Distribuidora Pioneira S.A.","Indústria Mercúrio Ltda.","Fornecedora Ipê Ltda."][(c.idx+i)%4]:["Embalagens Bem-te-vi ME","Ferragens Primavera ME"][i%2],altSn=i>=3;
+      const ca=(cur.icms?.12:0)+(cur.pc?.0925:0), cb=altSn?(c.regime==="Lucro Real"?.0925+.02:.02):ca;
+      const la=pa*(1-ca), lb=pb*(1-cb); return {it,q,cur,alt,altSn,pa,pb,ca,cb,la,lb,eco:Math.max(0,(la-lb)*q)}});
+    impScale(items.filter(x=>x.eco>0),"eco",V);
+    return {title:"Mesmo item, fornecedores diferentes — custo líquido de crédito",lead:`A comparação usa o preço <b>menos o crédito que cada fornecedor permite</b>. No ${c.regime}, um preço menor de fornecedor do Simples pode sair mais caro se gerar menos crédito.`,
+      html:impTbl(["Item (GTIN)",{t:"Qtd. no período",n:1},"Fornecedor atual",{t:"Preço · líquido",n:1},"Alternativo equivalente",{t:"Preço · líquido",n:1},{t:"Economia líquida",n:1}],
+        items.map(x=>`<tr><td style="white-space:normal"><b>${x.it[0]}</b><br><span style="font-size:11px;color:var(--muted)">GTIN ${x.it[2]}</span></td><td class="n">${fmt(x.q)}</td><td style="white-space:normal">${x.cur.nm}<br><span style="font-size:11px;color:var(--muted)">${x.cur.reg} · crédito ${pct2(x.ca*100)}</span></td><td class="n">${brl2(x.pa)}<br><span style="font-size:11px;color:var(--muted)">${brl2(x.la)}</span></td><td style="white-space:normal">${x.alt}<br><span style="font-size:11px;color:var(--muted)">${x.altSn?"Simples Nacional":"Regime normal"} · crédito ${pct2(x.cb*100)}</span></td><td class="n">${brl2(x.pb)}<br><span style="font-size:11px;color:var(--muted)">${brl2(x.lb)}</span></td><td class="n"><b style="color:${x.eco?"#0d7a52":"var(--muted)"}">${x.eco?brl2(x.eco):"sem ganho"}</b></td></tr>`).join(""),`<tr><td colspan="6"><b>Economia líquida estimada (com fator negociável)</b></td><td class="n"><b style="color:#0d7a52">${brl2(V)}</b></td></tr>`)
+        +`<h4 style="font-size:13.5px;font-weight:800;margin:18px 0 8px">Fornecedores atuais: quem gera crédito e quem não gera</h4>${impSupplierHtml(o,c,S)}`,
+      what:[`<b>${items.filter(x=>x.eco>0).length} itens</b> equivalentes (mesmo GTIN e unidade) têm fornecedor com custo líquido menor.`,`${items.some(x=>x.altSn&&x.eco===0)?"Em alguns itens o preço do alternativo é menor, mas o crédito menor anula o ganho — por isso a comparação é pelo custo líquido.":"A economia já desconta a diferença de crédito entre os fornecedores."}`,`<b>${S.sem.length} fornecedores atuais</b> não geram crédito: são os primeiros candidatos a renegociar ou substituir.`],
+      acts:[["Validar a equivalência dos itens","Confirmar especificação, prazo de entrega e qualidade com a área de compras.","Cliente (compras)","Esta semana"],["Cotar com os alternativos pelo custo líquido","Comparar preço − crédito permitido, não só o preço de tabela.","Cliente com o contador","15 dias"],["Renegociar com o fornecedor atual","Usar o custo líquido do alternativo como referência de negociação.","Cliente","Próximo pedido"],["Registrar o resultado realizado","Lançar a economia efetiva após as compras do mês seguinte.","Analista","Mensal"]]};
+  }
+  if(o.categoria==="margens"){
+    const M=impMarginRows(o,c), rows=M.rows;
+    return {title:"Preço de venda × custo de aquisição e tributos",lead:`Margem indicativa por item: preço médio de venda (NF-e de saída) menos o custo líquido de aquisição (NF-e de entrada) e os tributos sobre a venda, conforme o ${c.regime}. Use <b>Detalhar</b> para ver as notas lado a lado e a memória de cálculo.`,
+      html:impTbl(["Produto",{t:"Preço de venda",n:1},{t:"Custo líquido",n:1},{t:"Tributos na venda",n:1},{t:"Margem indicativa",n:1},{t:"Qtd. vendida",n:1},{t:"Déficit no período",n:1},""],rows.map((x,i)=>`<tr><td style="white-space:normal"><b>${x.it[0]}</b><br><span style="font-size:11px;color:var(--muted)">NCM ${x.it[1]}</span></td><td class="n">${brl2(x.pv)}</td><td class="n">${brl2(x.custo)}</td><td class="n">${brl2(x.tv)}</td><td class="n"><b style="color:${x.m<0?"#b0164a":"#0d7a52"}">${brl2(x.m)}<br><span style="font-weight:600">${pct2(x.mp)}</span></b></td><td class="n">${fmt(x.q)}</td><td class="n">${x.def?`<b style="color:#b0164a">${brl2(x.def)}</b>`:"—"}</td><td><button class="sn-btn" data-impmarg="${o.id}|${i}">Detalhar</button></td></tr>`).join(""),`<tr><td colspan="6"><b>Total a recompor</b></td><td class="n"><b>${brl2(M.total)}</b></td><td></td></tr>`),
+      what:[`<b>${rows.filter(x=>x.m<0).length} produtos</b> vendidos abaixo do ponto de equilíbrio (custo líquido de aquisição + tributos sobre a venda).`,`A conclusão vem da comparação entre as NF-e de entrada e as NF-e de saída do mesmo produto (mesmo GTIN) no período.`,`A margem é indicativa: não inclui despesas operacionais, fretes fora da nota, perdas nem descontos financeiros.`],
+      acts:[["Revisar a formação de preço","Usar o preço de equilíbrio de cada item (mostrado no detalhe) como piso para a tabela de vendas.","Cliente com o contador","Esta semana"],["Conferir o custo de aquisição","Validar se houve aumento recente do fornecedor ou frete não repassado ao preço.","Cliente (compras)","Esta semana"],["Rever a tributação da venda","Conferir se há redução de base, benefício ou crédito não aplicado ao produto.","Analista fiscal","15 dias"],["Acompanhar a margem no mês seguinte","Registrar o resultado após o reajuste.","Analista","Mensal"]]};
+  }
+  const rows=[["Cenário atual",V*3.2],["Cenário alternativo",V*2.2]];
+  return {title:"Simulação: cenário atual × alternativo",lead:"Comparação feita com os documentos do período.",
+    html:impTbl(["Cenário",{t:"Custo estimado no período",n:1}],rows.map(x=>`<tr><td>${x[0]}</td><td class="n">${brl2(x[1])}</td></tr>`).join(""),`<tr><td><b>Diferença</b></td><td class="n"><b style="color:#0d7a52">${brl2(V)}</b></td></tr>`),
+    what:[o.title+".","Resultado de simulação sobre as notas do período."],acts:[[o.action,"Validar premissas e condições reais antes da decisão.","Contador responsável","15 dias"]]};
+}
+
+/* Margem indicativa: compara NF-e de entrada × NF-e de saída do mesmo produto e mantém a memória de cálculo */
+const IMP_CLIENTES=["Supermercado Bom Preço Ltda.","Comercial Estrela Ltda.","Atacadão Regional S.A.","Loja do Construtor ME","Varejo Sul S.A."];
+function impTaxRules(c){
+  if(c.regime==="Lucro Real") return {credIcms:.12,credPc:.0925,icmsV:.18,pcV:.0925,lbl:"Lucro Real · PIS/Cofins não cumulativo"};
+  if(c.regime==="Lucro Presumido") return {credIcms:.12,credPc:0,icmsV:.18,pcV:.0365,lbl:"Lucro Presumido · PIS/Cofins cumulativo (3,65%)"};
+  return {credIcms:0,credPc:0,icmsV:0,pcV:0,das:.0845,lbl:"Simples Nacional · alíquota efetiva do DAS"};
+}
+function impMarginRows(o,c){
+  if(o._marg) return o._marg;
+  const r=mulberry32(impH('marg'+o.id)), T=impTaxRules(c), rows=[];
+  for(let i=0;i<5;i++){
+    const it=IMP_ITEMS[(c.idx+i*3)%IMP_ITEMS.length];
+    const vUn=Math.round((20+r()*200)*100)/100, ipi=i%2?Math.round(vUn*.05*100)/100:0, frete=Math.round(vUn*.02*100)/100;
+    const crIcms=Math.round(vUn*T.credIcms*100)/100, crPc=Math.round(vUn*T.credPc*100)/100;
+    const custo=Math.round((vUn+ipi+frete-crIcms-crPc)*100)/100;
+    const carga=T.das!=null?T.das:T.icmsV+T.pcV, equil=Math.round(custo/(1-carga)*100)/100;
+    const neg=i<4; const pv=Math.round(equil*(neg?(.9+r()*.08):(1.04+r()*.06))*100)/100;
+    const icmsV=Math.round(pv*T.icmsV*100)/100, pcV=Math.round(pv*T.pcV*100)/100, das=T.das!=null?Math.round(pv*T.das*100)/100:0, tv=Math.round((icmsV+pcV+das)*100)/100;
+    const m=Math.round((pv-custo-tv)*100)/100;
+    const q=Math.round(300+r()*2600), nE=2+Math.floor(r()*5), nS=6+Math.floor(r()*30);
+    const sup=IMP_SUP[(c.idx+i*5)%IMP_SUP.length].replace(/ \(produtor rural PF\)/,"").replace("João Batista","Distribuidora Andrade Ltda."), cli=IMP_CLIENTES[(c.idx+i)%IMP_CLIENTES.length];
+    const nfE=String(40100+c.idx*53+i*17), nfS=String(18000+c.idx*173+i*41);
+    const dE=`2026-11-${String(2+i*3).padStart(2,"0")}`, dS=`2026-11-${String(12+i*3).padStart(2,"0")}`;
+    rows.push({it,vUn,ipi,frete,crIcms,crPc,custo,carga,equil,pv,icmsV,pcV,das,tv,m,mp:pv?m/pv*100:0,q,def:m<0?Math.round(-m*q*100)/100:0,nE,nS,sup,cli,nfE,nfS,dE,dS,T,
+      chE:chaveNF(c,+nfE),chS:chaveNF(c,+nfS),cfopE:i%2?"6.102":"5.102",cfopS:"5.102"});
+  }
+  const V0=o.valor||0, neg=rows.filter(x=>x.m<0), ws=neg.map(()=>.6+r()), wt=ws.reduce((a,b)=>a+b,0)||1;
+  neg.forEach((x,j)=>{ x.q=Math.max(1,Math.round(V0*ws[j]/wt/(-x.m))); x.def=Math.round(-x.m*x.q*100)/100; });
+  const total=Math.round(rows.reduce((s,x)=>s+x.def,0)*100)/100;
+  return (o._marg={rows,total});
+}
+IMP_OCC.filter(o=>o.categoria==="margens"&&o.valor!=null).forEach(o=>{ o.valor=impMarginRows(o,DOC_ALL[o.companyIdx]).total; });
+/* Totais do Impacto Econômico — derivados das ocorrências (nunca digitados à mão) */
+function IMPK(){
+  const op=IMP_OCC.filter(o=>o.tipo==="oportunidade"), ex=IMP_OCC.filter(o=>o.tipo==="exposicao");
+  const S=a=>a.reduce((s,o)=>s+(o.valor||0),0), cat=k=>S(op.filter(o=>o.categoria===k));
+  const by={}; op.filter(o=>o.valor).forEach(o=>{const b=(by[o.companyIdx]=by[o.companyIdx]||{idx:o.companyIdx,v:0,occ:[]}); b.v+=o.valor; b.occ.push(o);});
+  const cos=Object.values(by).sort((a,b)=>b.v-a.v).map(x=>{const c=DOC_ALL[x.idx];x.occ.sort((a,b)=>b.valor-a.valor);return {...x,name:c.name,short:c.name.replace(/^Empresa /,"").replace(/ (Ltda|S\.A|Eireli|ME)\.?$/,""),top:x.occ[0]};});
+  const marg=op.filter(o=>o.categoria==="margens"&&o.valor);
+  const negBy=marg.map(o=>({o,n:impMarginRows(o,DOC_ALL[o.companyIdx]).rows.filter(x=>x.m<0).length}));
+  return {opo:S(op),exp:S(ex),opoN:op.length,expN:ex.length,compras:cat("compras"),creditos:cat("creditos"),margens:cat("margens"),
+    margEmp:new Set(marg.map(o=>o.companyIdx)).size,negItems:negBy.reduce((s,x)=>s+x.n,0),negBy,cos};
+}
+const impMil=v=>"R$ "+fmt(Math.round(v/1000))+" mil";
+const impMil1=v=>"R$ "+(Math.round(v/100)/10).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil";
+function openImpMargin(id,i){
+  const o=IMP_OCC.find(x=>x.id===id),c=DOC_ALL[o.companyIdx],x=impMarginRows(o,c).rows[i],T=x.T,B=v=>brl2(v);
+  const side=(tit,cls,rows)=>`<div class="imp-doc ${cls}"><h4>${tit}</h4><table class="mini-table"><tbody>${rows.map(([k,v])=>`<tr><td>${k}</td><td style="text-align:right">${v}</td></tr>`).join("")}</tbody></table></div>`;
+  const ent=[["Número · data",`${x.nfE} · ${crDate(x.dE)}`],["Fornecedor",x.sup],["CFOP",x.cfopE],["Quantidade no período",`${fmt(Math.round(x.q*1.1))} UN`],["Valor unitário (vUnCom)",B(x.vUn)],["IPI unitário",x.ipi?B(x.ipi):"—"],["Frete rateado unitário",B(x.frete)],["ICMS destacado (crédito)",x.crIcms?B(x.crIcms):"sem crédito"],["PIS/Cofins (crédito)",x.crPc?B(x.crPc):"sem crédito"]];
+  const sai=[["Número · data",`${x.nfS} · ${crDate(x.dS)}`],["Cliente",x.cli],["CFOP",x.cfopS],["Quantidade no período",`${fmt(x.q)} UN`],["Valor unitário (vUnCom)",B(x.pv)],...(T.das!=null?[["DAS (alíquota efetiva)",`${pct2(T.das*100)} · ${B(x.das)}`]]:[["ICMS destacado",`${pct2(T.icmsV*100)} · ${B(x.icmsV)}`],["PIS/Cofins",`${pct2(T.pcV*100)} · ${B(x.pcV)}`]]),["Desconto","—"]];
+  const mem=[`1) Custo líquido de aquisição (por unidade)`,`   valor unitário ${B(x.vUn)} + IPI ${B(x.ipi)} + frete ${B(x.frete)}`,`   − crédito de ICMS ${B(x.crIcms)} − crédito de PIS/Cofins ${B(x.crPc)}`,`   = ${B(x.custo)}`,``,`2) Tributos sobre a venda (por unidade)`,T.das!=null?`   DAS ${pct2(T.das*100)} × ${B(x.pv)} = ${B(x.das)}`:`   ICMS ${pct2(T.icmsV*100)} × ${B(x.pv)} = ${B(x.icmsV)}\n   PIS/Cofins ${pct2(T.pcV*100)} × ${B(x.pv)} = ${B(x.pcV)}`,`   total = ${B(x.tv)}`,``,`3) Margem indicativa`,`   ${B(x.pv)} − ${B(x.custo)} − ${B(x.tv)} = ${B(x.m)} (${pct2(x.mp)} do preço)`,``,`4) Preço de equilíbrio`,`   custo ${B(x.custo)} ÷ (1 − carga na venda ${pct2(x.carga*100)}) = ${B(x.equil)}`,``,`5) Efeito no período`,x.def?`   ${B(-x.m)} × ${fmt(x.q)} unidades vendidas = ${B(x.def)} a recompor`:`   margem positiva — sem déficit`].join("\n");
+  openDrawer({wide:true,icon:'<span style="color:#fff">'+ICO.coinsCard+'</span>',bg:"linear-gradient(135deg,#4a2400,#d98a00)",title:x.it[0],sub:`NCM ${x.it[1]} · GTIN ${x.it[2]} · ${T.lbl}`,
+    html:`<div class="${x.m<0?"sn-alert r":"sn-alert i"}" style="margin-bottom:12px"><span style="flex:1;min-width:0">${x.m<0?`<b>Vendido abaixo do equilíbrio.</b> Preço de venda ${B(x.pv)} contra equilíbrio de ${B(x.equil)}: cada unidade reduz o resultado em ${B(-x.m)}.`:`<b>Margem positiva.</b> Preço acima do equilíbrio de ${B(x.equil)}.`}</span></div>
+    <div class="imp-docs">${side("NF-e de entrada","e",ent)}${side("NF-e de saída","s",sai)}</div>
+    <p class="sn-note" style="margin:8px 0 0">Mesmo produto (GTIN ${x.it[2]}) nas duas notas. Base do período: ${x.nE} NF-e de entrada e ${x.nS} NF-e de saída; acima, as mais recentes. Valores médios ponderados pela quantidade.</p>
+    <h4 style="margin:14px 0 6px;font-size:13px">Memória de cálculo</h4><div class="cx-mem">${mem}</div>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:#025159">Chaves de acesso</summary><p class="mono" style="font-size:11px;line-height:1.7;margin:6px 0 0">Entrada: ${x.chE}<br>Saída: ${x.chS}</p></details>`});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-impmarg]");if(!b)return;const [id,i]=b.dataset.impmarg.split("|");openImpMargin(id,+i)});
 function openImpOcc(id){
   const o=IMP_OCC.find(x=>x.id===id); if(!o) return;
   const c=DOC_ALL[o.companyIdx];
   const tpl=o.tipo==="exposicao"?IMP_TPL.exposicao:IMP_TPL[o.categoria];
-  const isQual=o.valor==null;
+  const isQual=o.valor==null, isOp=o.tipo==="oportunidade";
   const catLabel=o.tipo==="exposicao"?("Exposição · "+(INTEL_NATURES.find(n=>n.key===o.categoria)?.label||"")):IMP_CATS[o.categoria].label;
-  const stTxt=IMP_STATUS[o.status].label;
   const compareFrom=Math.max(1,o.semana-3);
-  const docsSample=[0,1,2].map(i=>({t:o.categoria==="compras"?"NF-e (Entrada)":o.categoria==="margens"?"NF-e (Saída)":"NF-e",n:18000+c.idx*173+i*41,chave:chaveNF(c,18000+c.idx*173+i*41)}));
+  const E=isQual?null:impEvidence(o,c);
+  const docsSample=[0,1,2].map(i=>({t:o.categoria==="compras"||o.categoria==="creditos"?"NF-e (Entrada)":o.categoria==="retencoes"?"NFS-e (Saída)":"NF-e (Saída)",n:18000+c.idx*173+i*41,chave:chaveNF(c,18000+c.idx*173+i*41)}));
+  const acc=isOp?"#0d7a52":"#b0164a";
   $("#impOccDetail").innerHTML=`
     <button class="back-btn" id="impBack" style="color:#b97d00;border-color:#e8c37a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>Voltar para Impacto Econômico</button>
-    <nav class="crumb" aria-label="Trilha">
-      <button id="impCrumbDash2">Ritual Argos</button><span aria-hidden="true">›</span>
-      <button id="impCrumbImp">Impacto Econômico</button><span aria-hidden="true">›</span><b>${o.id}</b>
-    </nav>
-    <div class="panel" style="margin-bottom:12px">
+    <nav class="crumb" aria-label="Trilha"><button id="impCrumbDash2">Ritual Argos</button><span aria-hidden="true">›</span><button id="impCrumbImp">Impacto Econômico</button><span aria-hidden="true">›</span><b>${o.id}</b></nav>
+    <div class="panel" style="margin-bottom:16px">
       <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
         <span style="width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#4a2400,#d98a00);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#ffd166">${ICO.coinsCard}</span>
         <div style="flex:1;min-width:250px">
           <h2 style="font-size:21px;font-weight:800;letter-spacing:-.3px;line-height:1.3">${o.title}</h2>
           <p style="font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55"><b style="color:var(--ink)">${c.name}</b> · CNPJ ${c.cnpj} · ${c.regime} · ${activityOf(c)}</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
-            <span class="tipo-tag ${o.tipo==="oportunidade"?"tipo-oport":"tipo-expo"}">${o.tipo==="oportunidade"?"Oportunidade econômica":"Exposição econômica/tributária"}</span>
+            <span class="tipo-tag ${isOp?"tipo-oport":"tipo-expo"}">${isOp?"Oportunidade econômica":"Exposição econômica/tributária"}</span>
             <span style="font-size:12px;font-weight:700;color:var(--ink2)">${catLabel}</span>
-            <span class="status-tag" style="${IMP_STATUS[o.status].cls}">${stTxt}</span>
+            <span class="status-tag" style="${IMP_STATUS[o.status].cls}">${IMP_STATUS[o.status].label}</span>
             <span class="imp-id">${o.id}${o.sharedIntelId?" · mesma ocorrência na Inteligência Fiscal: "+o.sharedIntelId:""}</span>
           </div>
         </div>
         <div class="stat-row" style="margin:0;min-width:280px">
-          <div class="stat"><div class="v" style="font-size:17px;padding-top:2px;color:${o.tipo==="oportunidade"?"#0d7a52":"#9a5a00"}">${isQual?"Qualitativo":fmt(o.valor)}</div><div class="k">${isQual?"Diagnóstico sem estimativa":"Impacto estimado (R$) — separado por natureza"}</div></div>
+          <div class="stat"><div class="v" style="font-size:17px;padding-top:2px;color:${acc}">${isQual?"Qualitativo":brl2(o.valor)}</div><div class="k">${isQual?"Diagnóstico sem estimativa":isOp?"A ganhar (estimativa)":"Em risco (sem multa e juros)"}</div></div>
           <div class="stat"><div class="v">${o.conf}%</div><div class="k">Confiança (${impConfLabel(o.conf)})</div></div>
           <div class="stat"><div class="v">${fmt(o.docsN)}</div><div class="k">Documentos envolvidos</div></div>
         </div>
       </div>
+      <div class="imp-actbar">
+        ${o.status==="novo"||o.status==="pendente"?`<button class="btn-primary" id="impStart">${ICO.arrow} Iniciar tratamento</button>`:""}
+        ${o.status==="tratado"?`<button class="btn-primary" id="impRealize">${ICO.ck} ${isOp?"Registrar resultado realizado":"Concluir tratamento"}</button>`:""}
+        ${o.status==="realizado"?`<button class="btn-ghost" id="impOrient" ${o.orientadoCliente?"disabled":""}>${o.orientadoCliente?"Empresário orientado":"Registrar orientação ao empresário"}</button>`:""}
+        <button class="btn-ghost" id="impOriginBtn">${ICO.arrow} Abrir análise no Argos</button>
+        <button class="btn-ghost" id="impDocBtn">Ver documentos da empresa</button>
+      </div>
     </div>
     ${isQual?`<div class="flag-banner flag-amber">${SICO.alert}<span><b>Diagnóstico qualitativo.</b> ${o.motivoQual||"Não há base comparável suficiente para estimar valor com segurança — nenhuma estimativa artificial foi criada."}</span></div>`:""}
-    ${o.status==="realizado"?`<div class="flag-banner" style="background:#eefaf4;border:1px solid #bfe8d4;color:#0d5c3d">${ICO.check}<span><b>Resultado realizado registrado:</b> ${o.realizadoValor!=null?fmt(o.realizadoValor)+" (R$) — valor efetivamente validado, distinto do estimado.":"tratamento concluído e validado."}</span></div>`:""}
-    <div class="detail-grid">
-      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
-        <section class="panel">
-          <div class="panel-head"><h2 style="font-size:16px">Descrição da situação</h2></div>
-          <p style="font-size:13.5px;color:var(--ink2);line-height:1.6;margin:0">${o.title} — ${o.action.toLowerCase()}.</p>
-          <div class="steps" style="margin-top:14px"><h4>Valores utilizados e período de comparação</h4>
-            <table class="mini-table"><tbody>
-              <tr><td>Valor estimado</td><td style="text-align:right"><b>${isQual?"— (qualitativo)":fmt(o.valor)+" (R$)"}</b></td></tr>
-              <tr><td>Base de cálculo (operações comparadas)</td><td style="text-align:right">${o.baseValor?fmt(o.baseValor)+" (R$)":"—"}</td></tr>
-              <tr><td>Premissa aplicada</td><td style="text-align:right">${isQual?"—":pct1(o.premissaPct)+"% sobre a base"}</td></tr>
-              <tr><td>Documentos comparados</td><td style="text-align:right">${fmt(o.docsN)}</td></tr>
-              <tr><td>Período de comparação</td><td style="text-align:right">Sem. ${compareFrom}–${o.semana} × período anterior</td></tr>
-              ${PLAN==="prime"?'<tr><td>Conciliação com a Apuração Assistida</td><td style="text-align:right">conferida no Prime (CBS)</td></tr>':""}
-            </tbody></table></div>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><h2 style="font-size:16px">Metodologia e premissas</h2></div>
-          <p style="font-size:13px;color:var(--ink2);line-height:1.6;margin:0">${tpl.formula}</p>
-          <div class="steps"><h4>Premissas</h4><ol style="margin:0">${tpl.premissas.map(p=>`<li>${p}</li>`).join("")}
-            ${PLAN==="prime"&&o.categoria==="creditos"?'<li>No Prime, o crédito de CBS é conferido com a Apuração Assistida e com a forma de quitação (RAD) antes da estimativa.</li>':""}</ol></div>
-          <div class="steps"><h4>Limitações</h4><p style="font-size:12.5px;color:var(--ink2);line-height:1.6;margin:0">${tpl.lim}</p></div>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><h2 style="font-size:16px">Documentos envolvidos</h2><div class="sp"><span style="font-size:11.5px;color:var(--faint);font-weight:600">Amostra · fonte: ${o.fonte}</span></div></div>
-          <div style="overflow-x:auto"><table class="mini-table">
-            <thead><tr><th>Documento</th><th>Chave de acesso</th></tr></thead>
-            <tbody>${docsSample.map(d=>`<tr><td><b>${d.t}</b><br><span style="color:var(--muted)">nº ${fmt(d.n)}</span></td><td class="mono">${d.chave}</td></tr>`).join("")}</tbody></table></div>
-        </section>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
-        <section class="panel">
-          <div class="panel-head"><h2 style="font-size:16px">Qualidade das evidências</h2></div>
-          <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 10px">Critérios objetivos da confiança (<b>${o.conf}%</b> — ${impConfLabel(o.conf)}): cobertura, consistência, qualidade da fonte e suficiência dos dados.</p>
-          ${[["Cobertura dos documentos",o.factors.cobertura],["Consistência do padrão",o.factors.consistencia],["Qualidade da fonte",o.factors.qualidade],["Suficiência (quantidade)",o.factors.suficiencia]].map(f=>`
-            <div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink2)"><span>${f[0]}</span><span>${f[1]}%</span></div>
-            <div class="cov-bar" style="margin:4px 0 0"><div class="cov-fill" style="width:${f[1]}%;background:linear-gradient(90deg,#b97d00,#f5a300)"></div></div></div>`).join("")}
-          <p class="doc-footnote">≥80% Alta · 55–79% Moderada · &lt;55% Baixa. A confiança não valida o valor econômico — apenas a qualidade da evidência disponível.</p>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><h2 style="font-size:16px">Possíveis ações</h2></div>
-          <div class="steps" style="margin-top:2px"><ol style="margin:0">
-            <li>${o.action}.</li>
-            <li>Validar a amostra de documentos e as premissas com o cliente/contador.</li>
-            <li>Registrar o resultado: realizado somente com valor validado; orientação ao empresário vira evento próprio na jornada.</li>
-          </ol></div>
-          <button class="btn-ghost" id="impOriginBtn" style="width:100%">${ICO.arrow} Acessar análise de origem (Argos)</button>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><h2 style="font-size:16px">Histórico</h2></div>
-          <div class="tl">${o.history.map(h=>`<div class="tl-item"><div class="tt">${h.t}</div><div class="td">${h.d}</div><div class="when">${h.w}</div></div>`).join("")}</div>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><h2 style="font-size:16px">Ações</h2></div>
-          <div class="drawer-actions" style="margin-top:4px">
-            ${o.status==="novo"||o.status==="pendente"?`<button class="btn-primary" id="impStart">${ICO.arrow} Iniciar tratamento</button>`:""}
-            ${o.status==="tratado"?`<button class="btn-primary" id="impRealize">${ICO.ck} ${o.tipo==="oportunidade"?"Registrar resultado realizado":"Concluir tratamento"}</button>`:""}
-            ${o.status==="realizado"?`<button class="btn-primary" disabled>${ICO.ck} Resultado registrado</button>
-            <button class="btn-ghost" id="impOrient" ${o.orientadoCliente?"disabled":""}>Registrar orientação ao empresário</button>`:""}
-            <button class="btn-ghost" id="impDocBtn">Ver documentos da empresa</button>
-          </div>
-          <p style="font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.5">Oportunidade realizada só entra como “realizado” após validação (o valor realizado pode diferir do estimado). A orientação ao empresário é um evento distinto do tratamento interno.</p>
-        </section>
-      </div>
+    ${o.status==="realizado"?`<div class="flag-banner" style="background:#eefaf4;border:1px solid #bfe8d4;color:#0d5c3d">${ICO.check}<span><b>Resultado realizado registrado:</b> ${o.realizadoValor!=null?brl2(o.realizadoValor)+" — valor efetivamente validado (estimado: "+brl2(o.valor)+").":"tratamento concluído e validado."}</span></div>`:""}
+    ${E?`<section class="panel imp-sum ${isOp?"op":"ex"}" style="margin-bottom:16px">
+      <div class="panel-head"><h2 style="font-size:16px">${isOp?"O que encontramos — e quanto pode ser ganho":"O que está errado — e quanto está em risco"}</h2></div>
+      <ul class="imp-what">${E.what.map(w=>`<li>${w}</li>`).join("")}</ul>
+    </section>
+    <section class="panel" style="margin-bottom:16px">
+      <div class="panel-head"><div><h2 style="font-size:16px">${E.title}</h2><p class="sn-sub" style="margin:3px 0 0">${E.lead}</p></div><div class="sp"><span style="font-size:11.5px;color:var(--faint);font-weight:600">Fonte: ${o.fonte}</span></div></div>
+      ${E.html}
+    </section>
+    <section class="panel" style="margin-bottom:16px">
+      <div class="panel-head"><h2 style="font-size:16px">Medidas recomendadas</h2><div class="sp"><span class="tipo-tag ${isOp?"tipo-oport":"tipo-expo"}">${isOp?"capturar a oportunidade":"eliminar a exposição"}</span></div></div>
+      <div class="imp-acts">${E.acts.map((a,i)=>`<div class="imp-act"><span class="no">${i+1}</span><div><b>${a[0]}</b><p>${a[1]}</p><span class="who">${a[2]} · ${a[3]}</span></div></div>`).join("")}</div>
+    </section>`:""}
+    <div class="cx-g2">
+      <section class="panel sn-card">
+        <div class="panel-head"><h2 style="font-size:16px">Como chegamos ao valor</h2></div>
+        <p style="font-size:13px;color:var(--ink2);line-height:1.6;margin:0 0 10px">${tpl.formula}</p>
+        <table class="mini-table"><tbody>
+          <tr><td>Valor estimado</td><td style="text-align:right"><b>${isQual?"— (qualitativo)":brl2(o.valor)}</b></td></tr>
+          <tr><td>Base de cálculo (operações comparadas)</td><td style="text-align:right">${o.baseValor?brl2(o.baseValor):"—"}</td></tr>
+          <tr><td>Documentos comparados</td><td style="text-align:right">${fmt(o.docsN)}</td></tr>
+          <tr><td>Período de comparação</td><td style="text-align:right">Sem. ${compareFrom}–${o.semana} × período anterior</td></tr>
+        </tbody></table>
+        <details style="margin-top:12px"><summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#025159">Premissas e limitações</summary>
+          <ol style="font-size:12.5px;color:var(--ink2);line-height:1.6;margin:8px 0 0 18px">${tpl.premissas.map(p=>`<li>${p}</li>`).join("")}</ol>
+          <p style="font-size:12.5px;color:var(--ink2);line-height:1.6;margin:8px 0 0">${tpl.lim}</p></details>
+      </section>
+      <section class="panel sn-card">
+        <div class="panel-head"><h2 style="font-size:16px">Documentos de referência</h2><div class="sp"><span style="font-size:11.5px;color:var(--faint);font-weight:600">Amostra</span></div></div>
+        <div style="overflow-x:auto"><table class="mini-table"><thead><tr><th>Documento</th><th>Chave de acesso</th></tr></thead>
+          <tbody>${docsSample.map(d=>`<tr><td><b>${d.t}</b><br><span style="color:var(--muted)">nº ${fmt(d.n)}</span></td><td class="mono">${d.chave}</td></tr>`).join("")}</tbody></table></div>
+        <p class="sn-note" style="margin-top:auto">Oportunidade só vira “realizado” após validação; o valor realizado pode diferir do estimado.</p>
+      </section>
     </div>`;
   showView("viewImpactDetail");
   const back=()=>openImpactPanel();
   $("#impBack").addEventListener("click",back);
   const cd=$("#impCrumbDash2"); if(cd) cd.addEventListener("click",()=>showView("viewDash"));
   const ci=$("#impCrumbImp"); if(ci) ci.addEventListener("click",back);
-  const originMod=o.categoria==="compras"?"Análise de Compras e Fornecedores":o.categoria==="creditos"?"Painel de Riscos":o.categoria==="margens"?"Margem por Produto":"Análise do Simples Nacional";
+  const originMod=o.categoria==="compras"?"Análise de Compras e Fornecedores":o.categoria==="creditos"?"Análise de Créditos":o.categoria==="margens"?"Margem por Produto":o.categoria==="retencoes"?"Análise de Retenções":"Auditoria de Produtos";
   $("#impOriginBtn").addEventListener("click",()=>toast(`“${originMod}” abre no Argos com o contexto de ${c.name} e da ocorrência ${o.id} já aplicados (demonstração).`));
   $("#impDocBtn").addEventListener("click",()=>openDocCompany(c.id));
   const st=$("#impStart");
@@ -5997,8 +6135,8 @@ function openImpOcc(id){
   const rl=$("#impRealize");
   if(rl) rl.addEventListener("click",()=>{
     o.status="realizado";
-    if(o.tipo==="oportunidade"&&o.valor!=null){ o.realizadoValor=Math.round(o.valor*o.realizadoPct/100); }
-    o.history.push({t:"Resultado realizado registrado",d:o.realizadoValor!=null?`Valor validado de ${fmt(o.realizadoValor)} (R$) registrado (estimado: ${fmt(o.valor)}).`:"Tratamento concluído e validado.",w:"Agora"});
+    if(isOp&&o.valor!=null){ o.realizadoValor=Math.round(o.valor*o.realizadoPct/100); }
+    o.history.push({t:"Resultado realizado registrado",d:o.realizadoValor!=null?`Valor validado de ${brl2(o.realizadoValor)} registrado (estimado: ${brl2(o.valor)}).`:"Tratamento concluído e validado.",w:"Agora"});
     if(journey.em_tratamento>0) journey.em_tratamento--; journey.resolvidos_mes++; renderJourney();
     toast("Resultado registrado — resolvidos no mês atualizados."); openImpOcc(o.id);
   });
@@ -6789,7 +6927,7 @@ function veDocsHtml(c,m,docs){
       <div class="emp-kpi"><span class="v" style="color:#c22020">${open.length}</span><span class="k">Inconsistências abertas</span><span class="s">${iss.filter(i=>i.resolved).length} resolvida(s)</span></div>
       <div class="emp-kpi"><span class="v" style="color:#d4560f">${brl2(diffOpen)}</span><span class="k">Diferença em aberto</span><span class="s">Argos × Apuração Assistida</span></div>
     </div>
-    <div class="sync-bar"><div><b>Última sincronização: ${primeSyncedAt}</b><span>Limite de 1 sincronização a cada 15 minutos por empresa/período. Dados de exemplo — simulação da consulta à Apuração Assistida (Receita).</span></div>${primeSyncBtn()}</div>`;
+    ${aaSyncBar(c)}`;
   return `${radBlock}
     <section class="panel q-panel q-deb">
       <div class="panel-head"><span class="q-tag deb">Saídas · débito</span><h2 style="font-size:16px">Vendas e serviços prestados</h2></div>
@@ -6841,7 +6979,7 @@ function renderIntGeralPrime(){
       <div class="emp-kpi"><span class="v" style="color:#c22020">${open.length}</span><span class="k">Inconsistências abertas</span><span class="s">${iss.filter(i=>i.resolved).length} resolvida(s)</span></div>
       <div class="emp-kpi"><span class="v" style="color:#d4560f">${brl2(diffOpen)}</span><span class="k">Diferença em aberto</span><span class="s">Argos × Apuração Assistida</span></div>
     </div>
-    <div class="sync-bar"><div><b>Última sincronização: ${primeSyncedAt}</b><span>Limite de 1 sincronização a cada 15 minutos por empresa/período.</span></div>${primeSyncBtn()}</div>
+    ${aaSyncBarGeral()}
     <h4 style="font-size:13.5px;font-weight:800;margin:14px 0 8px">Empresas com crédito condicionado ou inconsistências de CBS</h4>
     <div class="prime-table-wrap" style="max-height:none"><table class="mini-table">
       <thead><tr><th>Empresa</th><th style="text-align:right">Inconsistências</th><th style="text-align:right">Diferença em aberto</th><th style="text-align:right">Crédito condicionado</th><th style="text-align:right">CBS recolhida por clientes (RAD)</th><th style="text-align:right">Crédito liberado</th><th></th></tr></thead>
@@ -8202,7 +8340,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-aa]');if(!b||b.disabled)return;const [a,p]=b.dataset.aa.split(':');const c=DOC_ALL.find(x=>x.id===AA.emp),k=AA.per;
  if(a==='cred'){openCred('aa');setTimeout(()=>crDrawerAA(p),50)}
  else if(a==='sync'||a==='svc'){const list=a==='svc'?AA_API.filter(x=>x.k===p):AA_API.filter(x=>aaSvcState(c,x).st==='ok');aaConfirm(c,list)}
- else if(a==='syncok'){closeDrawer();aaStart(c,p.split(','))}
+ else if(a==='syncok'){closeDrawer();const [cid,ks]=p.split('|');aaStart(DOC_ALL.find(x=>x.id===cid),ks.split(','))}
  else if(a==='poll'){const s0=aaSync(c)[p];toast(s0&&s0.status==='proc'?`Tíquete ${s0.ticket}: em processamento na Receita. A consulta de situação não consome o limite diário.`:'Solicitação concluída.')}
  else if(a==='tab'){const [t,s]=p.split('|');AA.tab=t;AA.sit=s||'all';renderAA();if(s&&s!=='all')setTimeout(()=>{const el=document.querySelector('#aaBody .cx-tabs');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},60)}
  else if(a==='pcont'){const D=aaData(c,k);const r=aaDarf(c,k,'PCONT',D.saldo);aaRec(c,k).pcont.push(r);aaSave();renderAA();toast('DARF PCONT gerado (simulação).')}
@@ -8220,13 +8358,13 @@ function aaConfirm(c,list){
   <table class="pg-table"><thead><tr><th>Serviço</th><th>Última consulta</th><th class="n">Restarão hoje</th></tr></thead><tbody>${list.map(x=>`<tr><td><b>${x.n}</b></td><td>${SY[x.k]&&SY[x.k].done?aaAgo(SY[x.k].done):'—'}</td><td class="n"><b style="color:${aaLeft(c,x.k)===1?'#b0164a':'inherit'}">${aaLeft(c,x.k)-1} de ${AA_LIM}</b></td></tr>`).join('')}</tbody></table>
   ${recent.length?`<div class="sn-alert w" style="margin-top:12px">${recent.map(x=>x.n).join(', ')} ${recent.length>1?'foram sincronizados':'foi sincronizado'} há menos de 1 hora. Como a consulta é incremental, a nova solicitação tende a trazer poucas alterações.</div>`:''}
   ${last.length?`<div class="sn-alert r">É a <b>última consulta do dia</b> para ${last.map(x=>x.n.toLowerCase()).join(', ')}. Depois dela, novas consultas só a partir das 00h00 — inclusive por outros sistemas que usem a mesma credencial.</div>`:''}
-  <div style="display:flex;gap:8px;margin-top:12px"><button class="sn-btn pri lg" data-aa="syncok:${list.map(x=>x.k).join(',')}">Sincronizar ${list.length===1?list[0].n.toLowerCase():list.length+' serviços'}</button><button class="sn-btn lg" data-sn="close">Cancelar</button></div>`});
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="sn-btn pri lg" data-aa="syncok:${c.id}|${list.map(x=>x.k).join(',')}">Sincronizar ${list.length===1?list[0].n.toLowerCase():list.length+' serviços'}</button><button class="sn-btn lg" data-sn="close">Cancelar</button></div>`});
 }
-function aaStart(c,keys){
+function aaStart(c,keys,silent){
  const SY=aaSync(c);
  keys.forEach(k=>{aaUse(c,k);SY[k]={...(SY[k]||{}),ticket:'TQ'+String(snHash(k+c.id+Date.now())).slice(0,8),status:'proc',req:Date.now()}});
- aaSave();renderAA();toast(`${keys.length} solicitação(ões) enviada(s). A Receita devolveu os tíquetes e avisará pelo webhook ao concluir.`);
- setTimeout(()=>{const D=aaData(c,AA.per),st=aaRec(c,AA.per);keys.forEach(k=>{const s0=SY[k];s0.status='done';s0.done=Date.now();s0.n=k==='deb'?D.deb.length:k==='cred'?D.cred.length:k==='pag'?D.pag.length:(st.rad||[]).length});aaSave();if(AA.emp===c.id&&$('#viewAA').classList.contains('on'))renderAA();toast('Webhook recebido: arquivos JSON processados.')},2200);
+ aaSave();aaRefreshViews();if(!silent)toast(`${keys.length} solicitação(ões) enviada(s). A Receita devolveu os tíquetes e avisará pelo webhook ao concluir.`);
+ setTimeout(()=>{const D=aaData(c,AA.per),st=aaRec(c,AA.per);keys.forEach(k=>{const s0=SY[k];s0.status='done';s0.done=Date.now();s0.n=k==='deb'?D.deb.length:k==='cred'?D.cred.length:k==='pag'?D.pag.length:(st.rad||[]).length});aaSave();aaRefreshViews();if(!silent)toast('Webhook recebido: arquivos JSON processados.')},2200);
 }
 /* Demonstração: períodos de Out e Nov já sincronizados para as empresas com credencial */
 function aaSeed(){
@@ -9120,6 +9258,45 @@ document.getElementById('icEmp').addEventListener('change',e=>{IC.emp=e.target.v
 document.getElementById('icPer').addEventListener('change',e=>{IC.per=e.target.value;renderIC()});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ic-go]');if(!b)return;const [m,id,per]=b.dataset.icGo.split('|');openIC(m,id,per)});
+
+
+/* ---------- Tratativa do limite da API nas demais telas (Inteligência Fiscal e visão consolidada) ---------- */
+const AA_DC=()=>AA_API.filter(a=>a.k==='deb'||a.k==='cred');
+function aaLastDone(c){const SY=aaSync(c);const t=AA_DC().map(a=>SY[a.k]&&SY[a.k].done||0);const m=Math.max(...t);return m||null}
+function aaSyncBar(c){
+ aaSeed(); const cr=crAA(c.id);
+ if(!cr) return `<div class="sync-bar"><div><b>Apuração Assistida sem credencial</b><span>Informe as chaves desta empresa (CNPJ matriz) para sincronizar débitos e créditos de CBS com a Receita.</span></div><button class="sync-btn" data-aa-cred="${c.id}">Informar credencial</button></div>`;
+ const st=AA_DC().map(a=>({a,...aaSvcState(c,a)})),elig=st.filter(x=>x.st==='ok'),proc=st.filter(x=>x.st==='proc'),last=aaLastDone(c);
+ const chips=st.map(x=>`<span class="aa-chip ${x.st==='lim'?'lim':x.st==='proc'?'proc':''}">${x.a.n}: ${x.st==='proc'?'processando':x.left?x.left+' de '+AA_LIM+' restantes hoje':'limite do dia atingido'}</span>`).join('');
+ const lbl=proc.length&&!elig.length?'<span class="sn-spin" style="border-color:#bbb;border-top-color:#025159"></span> Aguardando a Receita…':!elig.length?'🔒 Liberado às 00h00':elig.length===2?'Sincronizar débitos e créditos':'Sincronizar '+elig[0].a.n.toLowerCase();
+ return `<div class="sync-bar"><div><b>Última sincronização: ${last?aaAgo(last):'nunca'}</b><span>Limite da API: 4 consultas por dia, por credencial e por serviço (débitos e créditos) · credencial ${cr.clientId}</span><div class="aa-chips">${chips}</div></div>
+  <button class="sync-btn" data-aa-sync="${c.id}" ${elig.length?'':'disabled'}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg> ${lbl}</button></div>`;
+}
+function aaSyncBarGeral(){
+ aaSeed(); const L=DOC_ALL.filter(c=>crAA(c.id)),ok=L.filter(c=>AA_DC().some(a=>aaSvcState(c,a).st==='ok'));
+ return `<div class="sync-bar"><div><b>${L.length} empresa(s) com credencial · ${ok.length} com consultas disponíveis hoje</b><span>Limite da API: 4 consultas por dia, por credencial e por serviço. A sincronização em lote usa 1 consulta de débitos e 1 de créditos de cada empresa.</span></div>
+  <button class="sync-btn" data-aa-syncall ${ok.length?'':'disabled'}>Sincronizar empresas disponíveis</button></div>`;
+}
+function aaConfirmMany(){
+ const L=DOC_ALL.filter(c=>crAA(c.id)).map(c=>({c,st:AA_DC().map(a=>({a,...aaSvcState(c,a)}))}));
+ const el=L.filter(x=>x.st.some(y=>y.st==='ok'));
+ openDrawer({icon:'<span style="color:#fff">'+SICO.shield+'</span>',bg:'#FB9A1E',title:'Sincronizar empresas',sub:`${el.length} de ${L.length} empresa(s) com consultas disponíveis hoje`,
+  html:`<p class="sn-sub">Cada empresa usa a própria credencial: 1 consulta de débitos e 1 de créditos, do limite de ${AA_LIM} por dia de cada serviço. Empresas sem consulta disponível ou com solicitação em andamento ficam de fora.</p>
+  <table class="pg-table"><thead><tr><th>Empresa</th><th class="n">Débitos</th><th class="n">Créditos</th><th>Última</th></tr></thead><tbody>${L.map(x=>`<tr><td style="white-space:normal"><b>${x.c.name}</b></td>${x.st.map(y=>`<td class="n" style="color:${y.st==='ok'&&y.left===1?'#b0164a':'inherit'}">${y.st==='proc'?'processando':y.left?y.left+' → '+(y.left-1):'esgotado'}</td>`).join('')}<td>${aaLastDone(x.c)?aaAgo(aaLastDone(x.c)):'—'}</td></tr>`).join('')}</tbody></table>
+  ${L.some(x=>x.st.some(y=>y.st==='ok'&&y.left===1))?'<div class="sn-alert r" style="margin-top:12px">Para algumas empresas esta é a <b>última consulta do dia</b> do serviço (em vermelho).</div>':''}
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="sn-btn pri lg" data-aa-syncallok ${el.length?'':'disabled'}>Sincronizar ${el.length} empresa(s)</button><button class="sn-btn lg" data-sn="close">Cancelar</button></div>`});
+}
+function aaRefreshViews(){
+ try{ if($('#viewAA').classList.contains('on')) renderAA(); }catch(e){}
+ try{ if($('#viewIntel').classList.contains('on')&&intF.empresa!=='all') renderIntEmpresa(); }catch(e){}
+ const now=new Date(); primeSyncedAt="hoje, "+String(now.getHours()).padStart(2,"0")+"h"+String(now.getMinutes()).padStart(2,"0");
+}
+document.addEventListener('click',e=>{
+ const s1=e.target.closest('[data-aa-sync]'); if(s1&&!s1.disabled){const c=DOC_ALL.find(x=>x.id===s1.dataset.aaSync);aaConfirm(c,AA_DC().filter(a=>aaSvcState(c,a).st==='ok'));return}
+ const s2=e.target.closest('[data-aa-cred]'); if(s2){openCred('aa');setTimeout(()=>crDrawerAA(s2.dataset.aaCred),50);return}
+ const s3=e.target.closest('[data-aa-syncall]'); if(s3&&!s3.disabled){aaConfirmMany();return}
+ const s4=e.target.closest('[data-aa-syncallok]'); if(s4&&!s4.disabled){closeDrawer();const L=DOC_ALL.filter(c=>crAA(c.id));let n=0;L.forEach(c=>{const ks=AA_DC().filter(a=>aaSvcState(c,a).st==='ok').map(a=>a.k);if(ks.length){aaStart(c,ks,true);n++}});toast(`${n} empresa(s) enviadas à Receita. Os tíquetes serão concluídos pelo webhook.`);aaRefreshViews();return}
+});
 
 </script>
 </body>
