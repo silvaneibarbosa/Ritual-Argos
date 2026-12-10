@@ -1167,6 +1167,10 @@
   .pg-table{width:100%;border-collapse:collapse;font-size:12.5px}
   .pg-table th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:9px 10px;background:#f4f7f8;border-bottom:1px solid var(--line)}
   .pg-table td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+  .pg-table td{white-space:nowrap}
+  .pg-table td:first-child{white-space:normal;min-width:170px}
+  .pg-table td .pg-files{flex-wrap:wrap;width:212px}
+  @media (max-width:1400px){ .pg-table th,.pg-table td{padding:9px 6px} .pg-table td:first-child{min-width:150px} }
   .pg-table td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
   .pg-table th.n{text-align:right}
   .pg-files{display:flex;gap:6px;flex-wrap:wrap}
@@ -1175,6 +1179,74 @@
   .pg-file svg{width:14px;height:14px}
   @media (max-width:1180px){ .sn-g1,.sn-res-g{grid-template-columns:1fr} .sn-g2{grid-template-columns:1fr 1fr} .sn-g2>:last-child{grid-column:1/-1} .sn-ctx{margin-left:0;text-align:left} }
   @media (max-width:760px){ .sn-g2,.sn-steps,.sn-status,.sn-kpis{grid-template-columns:1fr} .sn-filters #snEmp{min-width:0;width:100%} }
+
+  /* ===== Credenciais, Apuração Assistida e Calculadora ===== */
+  .cx-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-bottom:16px}
+  .cx-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin-bottom:16px}
+  .cx-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .cx-gw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:16px}
+  .cx-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+  .cx-form .full{grid-column:1/-1}
+  .cx-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .cx-f label{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .cx-f input,.cx-f select{border:1px solid var(--line);border-radius:9px;background:#fbfcfc;padding:9px 11px;font:inherit;font-size:13px;color:var(--ink);min-width:0;width:100%}
+  .cx-f input:focus,.cx-f select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .cx-f small{font-size:11px;color:var(--muted);line-height:1.4}
+  .cx-file{display:flex;align-items:center;gap:10px;border:1px dashed #b9cdd2;border-radius:10px;padding:9px 12px;background:#fbfdfd;font-size:12.5px}
+  .cx-file b{font-weight:750}
+  .cx-file .sp{flex:1}
+  .cx-seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;background:#f4f7f8;gap:3px;flex-wrap:wrap}
+  .cx-seg button{border:0;background:none;border-radius:8px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+  .cx-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,32,45,.12)}
+  .cx-mode{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+  .cx-mode.on{border-color:#025159;box-shadow:0 0 0 2px rgba(2,81,89,.18);background:#f6fbfa}
+  .cx-mode b{font-size:14px}
+  .cx-mode span{font-size:12px;color:var(--muted);line-height:1.45}
+  .cx-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 12px}
+  .cx-tabs button{border:0;background:none;padding:10px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
+  .cx-tabs button.on{color:var(--ink);border-bottom-color:#D6225A}
+  .cx-kpi{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .cx-kpi small{font-size:11.5px;color:var(--muted);font-weight:600}
+  .cx-kpi b{font-size:21px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+  .cx-kpi span{font-size:11.5px;color:var(--muted)}
+  .cx-kpi.dark{background:linear-gradient(135deg,#00202D,#025159);color:#fff;border-color:transparent}
+  .cx-kpi.dark small,.cx-kpi.dark span{color:#bcd3d6}
+  .cx-sync{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .cx-api{border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:4px;font-size:12px;background:#fbfdfd}
+  .cx-api b{font-size:12.5px}
+  .cx-api code{font-size:10.5px;color:#05323b;background:#eef3f4;border-radius:5px;padding:1px 5px;align-self:flex-start}
+  .cx-api small{color:var(--muted);font-size:11px;line-height:1.4}
+  .cx-quota{display:flex;gap:3px;margin-top:2px}
+  .cx-quota i{width:14px;height:5px;border-radius:3px;background:#dfe7ea}
+  .cx-quota i.u{background:#D6225A}
+  .cx-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:36px 20px;color:var(--ink2)}
+  .cx-empty h3{font-size:17px;font-weight:800}
+  .cx-empty p{font-size:13px;color:var(--muted);max-width:560px;line-height:1.55}
+  .cx-items{width:100%;border-collapse:collapse;font-size:12.5px}
+  .cx-items th{text-align:left;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .cx-items td{padding:6px;border-bottom:1px solid var(--line2);vertical-align:middle}
+  .cx-items input,.cx-items select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:7px 8px;font:inherit;font-size:12.5px;width:100%;min-width:0}
+  .cx-items td.n,.cx-items th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .cx-x{border:0;background:none;color:#97a5ac;font-size:16px;cursor:pointer;padding:4px 6px;border-radius:6px}
+  .cx-x:hover{color:#D6225A;background:#fdecf1}
+  .cx-rate{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13px}
+  .cx-rate b{font-variant-numeric:tabular-nums;font-size:15px}
+  .cx-rate small{display:block;color:var(--muted);font-size:11px}
+  .cx-mem{background:#f6f9f9;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#05323b;white-space:pre-wrap}
+  .cx-st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .cx-st.dev{background:#fdecf1;color:#b0164a}.cx-st.ext{background:#e0f3ec;color:#0d7a52}.cx-st.sus{background:#fff1dc;color:#9a5a00}.cx-st.can{background:#edf2f3;color:#6b7a82}.cx-st.apr{background:#e0f3ec;color:#0d7a52}.cx-st.cond{background:#fff1dc;color:#9a5a00}
+  .cx-bars{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+  .cx-bar{display:grid;grid-template-columns:150px minmax(0,1fr) 112px;gap:10px;align-items:center;font-size:12.5px}
+  .cx-bar .v{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+  .cx-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px;border-top:2px solid var(--line)}
+  .cx-tl{padding:12px 12px 0 0;position:relative;font-size:12px}
+  .cx-tl::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #9fb0b6}
+  .cx-tl.done::before{border-color:#025159;background:#025159}
+  .cx-tl.now::before{border-color:#D6225A}
+  .cx-tl b{display:block;font-size:12.5px}
+  .cx-tl small{color:var(--muted);font-size:11.5px}
+  @media (max-width:1180px){ .cx-g3,.cx-gw{grid-template-columns:1fr} .cx-g4,.cx-sync{grid-template-columns:1fr 1fr} }
+  @media (max-width:760px){ .cx-g2,.cx-form,.cx-g4,.cx-sync,.cx-timeline{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -1211,7 +1283,7 @@
       <div class="nav-sub" id="grpTrib">
         <button data-open="intel" data-min-plan="insight" data-label="Inteligência Fiscal"><span>Inteligência Fiscal</span></button>
         <button data-nav="Apuração do Simples Nacional">Apuração do Simples Nacional</button>
-        <button data-nav="Apuração Assistida">Apuração Assistida</button>
+        <button data-min-plan="prime" data-nav="Apuração Assistida">Apuração Assistida</button>
         <button data-nav="Calculadora da Reforma">Calculadora da Reforma</button>
       </div>
       <button class="nav-item" data-group="grpEmp" aria-expanded="false">
@@ -1233,9 +1305,7 @@
         <button class="sub-group" data-subgroup="grpPgdas" aria-expanded="false"><span>PGDAS-D</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="nav-sub3" id="grpPgdas">
             <button data-min-plan="prime" data-nav="PGDAS-D · Gerar DAS">Gerar DAS</button>
-            <button data-min-plan="prime" data-nav="PGDAS-D · Consultar declarações transmitidas">Consultar declarações transmitidas</button>
             <button data-min-plan="prime" data-nav="PGDAS-D · Consultar última declaração/recibo">Consultar última declaração/recibo</button>
-            <button data-min-plan="prime" data-nav="PGDAS-D · Consultar declaração/recibo">Consultar declaração/recibo</button>
             <button data-min-plan="prime" data-nav="PGDAS-D · Consultar Extrato do DAS">Consultar Extrato do DAS</button>
         </div>
         <button class="sub-group" data-subgroup="grpDctf" aria-expanded="false"><span>DCTFWeb</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -1264,7 +1334,7 @@
       </button>
       <div class="nav-sub" id="grpCfg">
         <button data-nav="Credenciais SERPRO">Credenciais SERPRO</button>
-        <button data-nav="Credenciais da Apuração Assistida">Credenciais da Apuração Assistida</button>
+        <button data-min-plan="prime" data-nav="Credenciais da Apuração Assistida">Credenciais da Apuração Assistida</button>
       </div>
     </nav>
     <button class="iara-card" id="iaraOpen" aria-label="Abrir a Iara, assistente de inteligência">
@@ -1290,8 +1360,8 @@
         <label class="planbox"><span class="plabel">Plano</span>
           <select id="planSelect" aria-label="Plano contratado (demonstração do comportamento por plano)">
             <option value="essential">Essential</option>
-            <option value="insight" selected>Insight</option>
-            <option value="prime">Prime</option>
+            <option value="insight">Insight</option>
+            <option value="prime" selected>Prime</option>
           </select>
         </label>
         <button class="icon-btn" id="bellBtn" aria-label="Notificações">
@@ -1904,6 +1974,54 @@
       <div id="pgBody"></div>
      </section>
 
+     <section id="viewAA" class="view" aria-label="Apuração Assistida da CBS">
+      <nav class="crumb" aria-label="Trilha">
+        <button data-sn-home><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>Ritual Argos</button>
+        <span aria-hidden="true">›</span><span>Inteligência Tributária</span><span aria-hidden="true">›</span><b>Apuração Assistida</b>
+      </nav>
+      <div class="doc-head">
+        <div class="dic3 sn-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#ff7eb0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="#ff7eb0"/></svg></div>
+        <div><h1>Apuração Assistida da CBS</h1>
+          <p>Débitos, créditos, pagamentos e recolhimentos da CBS que a Receita Federal apura a partir dos documentos fiscais, sincronizados pela API da Apuração Assistida e conferidos com os XMLs do Argos.</p></div>
+      </div>
+      <div class="doc-filters sn-filters" aria-label="Empresa e período">
+        <div class="fld"><label for="aaEmp">Empresa <span class="sn-req" aria-hidden="true">*</span></label><select id="aaEmp" required aria-required="true"></select></div>
+        <div class="fld"><label for="aaPer">Período de apuração <span class="sn-req" aria-hidden="true">*</span></label><select id="aaPer" required aria-required="true"></select></div>
+        <p class="sn-ctx" id="aaCtx"></p>
+      </div>
+      <div id="aaBody"></div>
+     </section>
+
+     <section id="viewCalc" class="view" aria-label="Calculadora da Reforma">
+      <nav class="crumb" aria-label="Trilha">
+        <button data-sn-home><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>Ritual Argos</button>
+        <span aria-hidden="true">›</span><span>Inteligência Tributária</span><span aria-hidden="true">›</span><b>Calculadora da Reforma</b>
+      </nav>
+      <div class="doc-head">
+        <div class="dic3 sn-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#2ee6d6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/><path d="M8 19h2"/><path d="M14 19h2"/></svg></div>
+        <div><h1>Calculadora da Reforma</h1>
+          <p>Calcula CBS e IBS de uma operação com o motor oficial da Calculadora de Tributos da Receita Federal — a mesma regra que o Argos usa para conferir os valores destacados nos XMLs.</p></div>
+      </div>
+      <div class="doc-filters sn-filters" aria-label="Empresa e período da simulação">
+        <div class="fld"><label for="calcEmp">Empresa <span class="sn-req" aria-hidden="true">*</span></label><select id="calcEmp" required aria-required="true"></select></div>
+        <div class="fld"><label for="calcPer">Período <span class="sn-req" aria-hidden="true">*</span></label><select id="calcPer" required aria-required="true"></select></div>
+        <p class="sn-ctx" id="calcCtx"></p>
+      </div>
+      <div id="calcBody"></div>
+     </section>
+
+     <section id="viewCred" class="view" aria-label="Credenciais">
+      <nav class="crumb" aria-label="Trilha">
+        <button data-sn-home><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>Ritual Argos</button>
+        <span aria-hidden="true">›</span><span>Configurações</span><span aria-hidden="true">›</span><b id="credCrumb"></b>
+      </nav>
+      <div class="doc-head">
+        <div class="dic3 sn-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#FB9A1E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.5"/></svg></div>
+        <div><h1 id="credTitle"></h1><p id="credSub"></p></div>
+      </div>
+      <div id="credBody"></div>
+     </section>
+
      <section id="viewReports" class="view" aria-label="Relatórios de inteligência">
       <nav class="crumb" aria-label="Trilha">
         <button id="repCrumbDash"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>Ritual Argos</button>
@@ -2082,7 +2200,7 @@ const EVO = {
 const journey = { a_tratar:23, em_tratamento:12, resolvidos_mes:38, clientes_orientados:14 };
 const priorityStatus = {}; /* id -> "em_tratamento" | "resolvido" | "orientado" */
 
-let PLAN = "insight"; /* essential | insight | prime */
+let PLAN = "prime"; /* essential | insight | prime — Prime é o padrão inicial */
 let evoPeriod = "4w";
 let evoSelected = 3;
 
@@ -2618,6 +2736,10 @@ document.querySelectorAll("[data-nav]").forEach(btn=>{
     if (btn.dataset.nav === "Apuração do Simples Nacional"){ openSimples(); return; }
     if (btn.dataset.nav === "PGDAS-D · Consultar última declaração/recibo"){ openPgdas("decl"); return; }
     if (btn.dataset.nav === "PGDAS-D · Gerar DAS"){ openPgdas("das"); return; }
+    if (btn.dataset.nav === "Apuração Assistida"){ aaSeed(); openAA(); return; }
+    if (btn.dataset.nav === "Calculadora da Reforma"){ openCalc(); return; }
+    if (btn.dataset.nav === "Credenciais SERPRO"){ openCred("serpro"); return; }
+    if (btn.dataset.nav === "Credenciais da Apuração Assistida"){ openCred("aa"); return; }
     toast(`“${btn.dataset.nav}” faz parte do menu institucional Argos — neste protótipo, a tela ativa é o Ritual Argos.`);
   });
 });
@@ -2644,7 +2766,7 @@ function refreshSideLocks(){
   });
 }
 /* Item ativo do menu acompanha a tela aberta */
-const VIEW_NAV = {viewDash:"rit", viewDocs:"docs", viewDocCompany:"docs", viewDna:"dna", viewIntel:"intel", viewIntelDetail:"intel", viewImpact:"impacto", viewImpactDetail:"impacto", viewReports:"rel", viewReport:"rel", viewExecReport:"rel", viewSimples:"nav:Apuração do Simples Nacional", viewPgdas:"nav:PGDAS-D · Gerar DAS"};
+const VIEW_NAV = {viewDash:"rit", viewDocs:"docs", viewDocCompany:"docs", viewDna:"dna", viewIntel:"intel", viewIntelDetail:"intel", viewImpact:"impacto", viewImpactDetail:"impacto", viewReports:"rel", viewReport:"rel", viewExecReport:"rel", viewSimples:"nav:Apuração do Simples Nacional", viewPgdas:"nav:PGDAS-D · Gerar DAS", viewAA:"nav:Apuração Assistida", viewCalc:"nav:Calculadora da Reforma", viewCred:"nav:Credenciais SERPRO"};
 function syncSideActive(viewId){
   const key = VIEW_NAV[viewId];
   document.querySelectorAll("#sideNav .active").forEach(a=>a.classList.remove("active"));
@@ -3172,7 +3294,7 @@ function rxDnaPages(){
       <div style="--c:#D6225A"><small>${c?"Comparação":"Mudança de padrão"}</small><p>${c?`Devoluções equivalem a <b>${rxPct(devolPct)}</b> das vendas; ${d.cmpSim?`comparada a ${d.simN} empresas similares (${c.regime}, ${activityOf(c)}), a empresa está ${simDelta>=0?"acima":"abaixo"} da média.`:"não há empresas similares suficientes para comparação."}`:`<b>CST 60</b> passou a aparecer em compras de <b>12 empresas</b> que antes compravam com CST 00 — muda o crédito de ICMS.`}</p></div>
     </div>
     ${rxOwner(c
-      ? `Sua empresa vendeu ${vendCompra?`cerca de R$ ${vendCompra.toFixed(2).replace(".",",")} para cada R$ 1 comprado`:"no período"}, com valor médio de ${brl(d.scope.valor/d.scope.docs)} por nota. As informações fiscais das notas estão ${meanCur>=88?"bem preenchidas":"razoavelmente preenchidas"}, mas o campo <b>${weak.label}</b> precisa de ajuste no cadastro para evitar cálculo errado de impostos.`
+      ? `Sua empresa vendeu ${vendCompra?`cerca de R$ ${vendCompra.toFixed(2).replace(".",",")} para cada R$ 1 comprado`:"no período"}, com valor médio de ${brl2(d.scope.valor/d.scope.docs)} por nota. As informações fiscais das notas estão ${meanCur>=88?"bem preenchidas":"razoavelmente preenchidas"}, mas o campo <b>${weak.label}</b> precisa de ajuste no cadastro para evitar cálculo errado de impostos.`
       : `A carteira cresceu em volume e mudou de perfil: mais vendas passaram a ter o ICMS recolhido antecipadamente (substituição tributária). Isso não é um problema em si, mas exige que o cadastro dos produtos esteja correto — senão a empresa pode pagar imposto em dobro ou perder créditos.`)}`);
 
   /* Página 2 — Perfil das operações */
@@ -3184,15 +3306,12 @@ function rxDnaPages(){
       <div class="rx-card"><h4>Operações por natureza</h4><div class="cs">R$ · ${P.label} · total ${compactValor(d.scope.valor)} · sem dupla contagem</div>
         <div style="display:flex;gap:4mm;align-items:center">${rxDonut(d.nature.map(n=>({v:n.v,c:n.color})), rxPct(d.vendas/d.scope.valor*100,0), "vendas")}
         <div style="flex:1">${d.nature.map(n=>`<div class="rx-bar" style="grid-template-columns:1fr auto;margin:1.2mm 0"><span class="nm"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${n.color};margin-right:5px"></i>${n.label}</span><span class="vl">${compactValor(n.v)} <span>${rxPct(n.v/d.scope.valor*100)}</span></span></div>`).join("")}</div></div></div>
-      <div class="rx-card"><h4>Principais CFOPs</h4><div class="cs">% do valor das operações · ${P.label} · em magenta, operações com ST</div>${rxBars(cfopRows,{cols:"44mm 1fr 13mm"})}
-        <div class="rx-legend"><span><i style="background:#025159"></i>Operação regular</span><span><i style="background:#D6225A"></i>Com substituição tributária</span></div></div>
+      ${rxDnaRegime(c)}
     </div>
     ${rxInsight(`<b>Relação vendas/compras de ${vendCompra.toFixed(2).replace(".",",")}×.</b> Para cada R$ 1,00 em compras, ${c?"a empresa vendeu":"as empresas venderam"} R$ ${vendCompra.toFixed(2).replace(".",",")}. A diferença não é margem: inclui estoques, serviços e operações de outros períodos — serve para entender o modelo de negócio.`,"neutral")}
     ${rxInsight(`<b>Operações com substituição tributária somam ${rxPct(d.stShare)} do valor</b> (CFOPs 5.405 e 1.405). Nas vendas, a participação da ST chegou a ${rxPct(d.stVendas)}, ${c?"no padrão da carteira":"após alta de 4,1 p.p. no período"}. Quando a ST está correta, o ICMS já foi recolhido na cadeia; quando não está, há risco de recolhimento em duplicidade ou de crédito indevido.`)}
     ${rxInsight(`<b>Devoluções representam ${rxPct(devolPct)} das vendas</b> (${compactValor(d.devol)}). ${devolPct<5?"Nível baixo, sem indício de problema operacional relevante.":"Nível que merece entender a causa comercial."} Cada devolução exige estorno correto de ICMS, CBS e IBS.`, devolPct<5?"good":"")}
-    <div class="rx-card"><h4>Concentração de produtos (NCM)</h4><div class="cs">% do valor das operações · 5 maiores códigos · ${P.label}</div>
-      ${rxBars(DNA_NCM.map((x,i)=>({n:`${x.code} · ${x.desc}`, v:x.share, c:i===0?"#D6225A":"#5d7480", lbl:rxPct(x.share)})),{max:14,cols:"70mm 1fr 14mm"})}
-      <div class="rx-note" style="margin-top:2mm">Os 5 maiores NCMs concentram <b>${rxPct(d.top5ncm)}</b> do valor. O primeiro, sozinho, responde por 12,4% — qualquer erro de classificação nesse código tem efeito amplificado na apuração.</div></div>`);
+    ${rxDnaSide(c)}`);
 
   /* Página 3 — Identificação fiscal e tributos */
   const series = [{vals:d.hist,c:"#97a5ac",dash:"3 3"},{vals:d.axes,c:"#D6225A",fill:"rgba(214,34,90,.12)",w:2.2}];
@@ -3216,9 +3335,10 @@ function rxDnaPages(){
       ${DNA_TRIB.map(t=>`<div class="rx-bar" style="grid-template-columns:16mm 1fr 34mm"><span class="nm">${t.name}</span><span class="tr" style="display:flex"><span class="fl" style="display:block;width:${t.share/42*100*t.dest}%;background:#025159;border-radius:5px 0 0 5px"></span><span class="fl" style="display:block;width:${t.share/42*100*(1-t.dest)}%;background:#9fd8d0;border-radius:0 5px 5px 0"></span></span><span class="vl">${rxPct(t.share)} <span>${rxPct(t.dest*100,0)} destacado</span></span></div>`).join("")}
       <div class="rx-note" style="margin-top:2mm"><b>${rxPct(d.tribCov)}</b> do valor tributário está com destaque completo. Os tributos com menor destaque são o IS (70%) e o IBS (88%) — justamente os da Reforma, ainda em transição. Valores destacados não substituem os valores apurados.</div></div>`);
 
+  const rxRf = c ? rxDnaReforma(c) : null; if (rxRf) pages.push(rxRf);
   /* Página 4 — Parecer inteligente */
   pages.push(`
-    <div class="rx-h2"><span class="n">3</span>Parecer inteligente</div>
+    <div class="rx-h2"><span class="n">${rxRf?4:3}</span>Parecer inteligente</div>
     <p class="rx-lead">Conclusão executiva com base exclusivamente nos dados do período. Indícios e estimativas estão identificados como tal.</p>
     ${rxParecer({
       ident: c ? `Perfil ${d.vendas>d.compras?"vendedor":"comprador"} (${rxPct(d.vendas/d.scope.valor*100)} do valor em vendas), com ${rxPct(d.stShare)} das operações sujeitas à ST e identificação fiscal média de <b>${rxPct(meanCur)}</b>${simDelta!=null?` (${rxSign(simDelta)}${Math.abs(simDelta).toFixed(1).replace(".",",")} p.p. vs. similares)`:""}. ${weak.label} é o eixo com menor cobertura.`
@@ -3276,12 +3396,12 @@ function rxIntelData(){
   const expOpen = open.reduce((s,o)=>s+(o.exposure||0),0);
   const expRes = occ.filter(o=>o.status==="resolvido").reduce((s,o)=>s+(o.exposure||0),0);
   const semQuant = occ.filter(o=>o.exposure==null).length;
-  const endKey = {tri:"dez26",nov26:"nov26",out26:"out26",sem6:"dez26"}[per];
-  const startKey = {tri:"set26",nov26:"out26",out26:"set26",sem6:"set26"}[per];
+  const endKey = (INTEL_PERIOD_MONTHS[per]||[per]).slice(-1)[0];
+  const startKey = RX_MONTH_ORDER[Math.max(0,RX_MONTH_ORDER.indexOf(endKey)-1)];
   const snapEnd = INTEL_SNAPSHOTS[endKey], snapStart = INTEL_SNAPSHOTS[startKey];
   const byNature = INTEL_NATURES.map(n=>({...n, n:occ.filter(o=>o.nature===n.key).length, exp:occ.filter(o=>o.nature===n.key&&o.status!=="resolvido").reduce((s,o)=>s+(o.exposure||0),0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||b.exp-a.exp);
   const status = {a_tratar:occ.filter(o=>o.status==="a_tratar").length, em_tratamento:occ.filter(o=>o.status==="em_tratamento").length, resolvido:occ.filter(o=>o.status==="resolvido").length};
-  const aged = occ.filter(o=>o.status==="a_tratar" && RX_MONTH_ORDER.indexOf(o.month)<=RX_MONTH_ORDER.indexOf("out26"));
+  const aged = INTEL_OCC.filter(o=>(!c||o.companyIdx===c.idx) && o.status==="a_tratar" && RX_MONTH_ORDER.indexOf(o.month)<RX_MONTH_ORDER.indexOf(endKey));
   const resp = {}; open.forEach(o=>{ resp[o.resp]=(resp[o.resp]||0)+1; });
   const perCompany = {}; open.forEach(o=>{ perCompany[o.companyIdx]=(perCompany[o.companyIdx]||0)+1; });
   const multi = Object.values(perCompany).filter(n=>n>=2).length;
@@ -3308,7 +3428,7 @@ function rxIntelPages(){
     const verdict = lv==="nao"
       ? `A empresa <b>ainda não foi analisada</b> por falta de dados suficientes no período. <b>Isso não significa ausência de risco</b>: a prioridade é completar a base documental.`
       : d.occ.length
-        ? `A empresa está no nível <b>${INTEL_LEVELS[lv].label.toLowerCase()}</b>, com score de risco <b>${sc}</b> (média da carteira: ${Math.round(avg)}), ${rank<=Math.ceil(analyzed.length*.1)?`entre as <b>10% de maior risco</b>`:`na posição ${rank} de ${analyzed.length}`}. São <b>${d.occ.length} ocorrência(s)</b> no período e <b>${brl(d.expOpen)}</b> de exposição estimada em aberto; a principal é <b>“${mainOcc.title}”</b>.`
+        ? `A empresa está no nível <b>${INTEL_LEVELS[lv].label.toLowerCase()}</b>, com score de risco <b>${sc}</b> (média da carteira: ${Math.round(avg)}), ${rank<=Math.ceil(analyzed.length*.1)?`entre as <b>10% de maior risco</b>`:`na posição ${rank} de ${analyzed.length}`}. São <b>${d.occ.length} ocorrência(s)</b> no período e <b>${brl2(d.expOpen)}</b> de exposição estimada em aberto; a principal é <b>“${mainOcc.title}”</b>.`
         : `A empresa está no nível <b>${INTEL_LEVELS[lv].label.toLowerCase()}</b> (score ${sc}, média da carteira ${Math.round(avg)}) e <b>não teve ocorrências tributárias registradas</b> no período. Sem ocorrência não significa sem risco: as regras aplicadas cobrem apenas o que está nos documentos.`;
     pages.push(`
       <div><div class="rx-kick">Relatório executivo inteligente</div><div class="rx-h1">Inteligência Fiscal da empresa</div>
@@ -3319,7 +3439,7 @@ function rxIntelPages(){
         ${rxKpi(lv==="nao"?"—":INTEL_LEVELS[lv].label,"Nível de risco atual",`<div class="d neu">● <span>${lv==="nao"?"sem análise no período":"Painel de Riscos"}</span></div>`,"ind")}
         ${rxKpi(sc==null?"—":String(sc),"Score de risco (0 a 100)",sc==null?"":rxDelta(sc-Math.round(avg),false," pts","vs. média da carteira"),"ind")}
         ${rxKpi(String(d.occ.length),"Ocorrências no período",`<div class="d neu">● <span>${d.status.resolvido} resolvida(s) · ${d.status.em_tratamento} em tratamento</span></div>`,"doc")}
-        ${rxKpi(brl(d.expOpen),"Exposição estimada em aberto",`<div class="d neu">● <span>sem multas e encargos</span></div>`,"est")}
+        ${rxKpi(brl2(d.expOpen),"Exposição estimada em aberto",`<div class="d neu">● <span>sem multas e encargos</span></div>`,"est")}
       </div>
       <div class="rx-grid2">
         <div class="rx-card"><h4>Evolução do score de risco</h4><div class="cs">Score do Painel de Riscos (0 a 100) · Set a Dez/2026 · quanto maior, maior o risco</div>
@@ -3327,12 +3447,12 @@ function rxIntelPages(){
           <div class="rx-legend"><span><i style="background:#D6225A"></i>Empresa</span><span><i style="background:#97a5ac"></i>Média da carteira (${Math.round(avg)})</span></div></div>
         <div class="rx-card"><h4>Ocorrências por situação</h4><div class="cs">Quantidade · ${rxPeriodLabel("intel")}</div>
           ${d.occ.length?rxBars([{n:"A tratar",v:d.status.a_tratar,c:"#d0302f",lbl:String(d.status.a_tratar)},{n:"Em tratamento",v:d.status.em_tratamento,c:"#f58a0a",lbl:String(d.status.em_tratamento)},{n:"Resolvidas",v:d.status.resolvido,c:"#13875f",lbl:String(d.status.resolvido)}],{max:Math.max(d.occ.length,1)}):`<div class="rx-empty">Nenhuma ocorrência no período.</div>`}
-          ${d.expRes?`<div class="rx-note" style="margin-top:2mm">Exposição já tratada no período: <b>${brl(d.expRes)}</b>.</div>`:""}</div>
+          ${d.expRes?`<div class="rx-note" style="margin-top:2mm">Exposição já tratada no período: <b>${brl2(d.expRes)}</b>.</div>`:""}</div>
       </div>
       ${rxOwner(lv==="nao"
         ? `Ainda não conseguimos analisar os riscos fiscais da sua empresa porque faltam documentos do período. Precisamos completar o envio das notas para concluir a análise.`
         : d.occ.length
-          ? `Encontramos ${d.occ.length===1?"um ponto":d.occ.length+" pontos"} nas notas fiscais que ${d.occ.length===1?"pode":"podem"} gerar cobrança do Fisco ou perda de créditos, com cerca de <b>${brl(d.expOpen)}</b> em jogo ${d.expOpen?"(estimativa, sem multas)":""}. Nada foi confirmado ainda: são sinais que estamos conferindo. O mais importante agora é o ponto <b>“${mainOcc.title}”</b>.`
+          ? `Encontramos ${d.occ.length===1?"um ponto":d.occ.length+" pontos"} nas notas fiscais que ${d.occ.length===1?"pode":"podem"} gerar cobrança do Fisco ou perda de créditos, com cerca de <b>${brl2(d.expOpen)}</b> em jogo ${d.expOpen?"(estimativa, sem multas)":""}. Nada foi confirmado ainda: são sinais que estamos conferindo. O mais importante agora é o ponto <b>“${mainOcc.title}”</b>.`
           : `Não encontramos pontos de risco nas notas fiscais da sua empresa neste período. Seguimos acompanhando mês a mês.`)}`);
     /* Página 2 — ocorrências detalhadas */
     pages.push(`
@@ -3340,7 +3460,7 @@ function rxIntelPages(){
       <p class="rx-lead">Cada ocorrência traz a regra aplicada, a consequência possível e a base documental. Ordenadas por nível de risco e exposição.</p>
       ${d.occ.length ? d.top.slice(0,5).map(o=>{ const t=INTEL_TPL[o.nature]; return `<div class="rx-occ" style="--c:${lvColor(o.level)}">
           <div><div class="t">${o.title}</div><div class="m">${lvChip(o.level)} &nbsp;${INTEL_NATURES.find(n=>n.key===o.nature).label} · ${INTEL_MONTHS[o.month]} · ${o.docsN} documento(s) · ${o.resp} · ${stLbl[o.status]}</div></div>
-          <div class="ex">${o.exposure?brl(o.exposure):"—"}<small>${o.exposure?"exposição estimada":"não quantificada"}</small></div>
+          <div class="ex">${o.exposure?brl2(o.exposure):"—"}<small>${o.exposure?"exposição estimada":"não quantificada"}</small></div>
           <div class="x"><b>Regra:</b> ${t.rule}<br><b>Consequência possível:</b> ${t.cons}<br><b>Próximo passo:</b> ${o.action}.</div></div>`; }).join("")
         : `<div class="rx-empty">Nenhuma ocorrência tributária registrada para a empresa em ${rxPeriodLabel("intel")}.<br>${lv==="nao"?"A empresa não foi analisada: <b>ausência de dados não é ausência de risco</b>.":"As regras de análise foram aplicadas sobre os documentos disponíveis."}</div>`}
       ${d.occ.length>5?`<div class="rx-note">E outras ${d.occ.length-5} ocorrência(s) de menor nível no painel de Inteligência Fiscal.</div>`:""}
@@ -3351,22 +3471,23 @@ function rxIntelPages(){
           <table class="rx-tbl"><thead><tr><th>Indicador</th><th class="r">Empresa</th><th class="r">Média da carteira</th><th>Leitura</th></tr></thead><tbody>
           <tr><td><b>Score de risco</b></td><td class="r"><b>${sc==null?"—":sc}</b></td><td class="r">${Math.round(avg)}</td><td>${sc==null?"Sem análise no período":sc>avg?"Risco acima da média":"Risco abaixo da média"}</td></tr>
           <tr><td><b>Ocorrências no período</b></td><td class="r"><b>${d.occ.length}</b></td><td class="r">${avgOcc.toFixed(1).replace(".",",")}</td><td>${d.occ.length>avgOcc?"Mais ocorrências que a média":"Dentro ou abaixo da média"}</td></tr>
-          <tr><td><b>Exposição em aberto</b></td><td class="r"><b>${brl(d.expOpen)}</b></td><td class="r">${brl(avgExp)}</td><td>${d.expOpen>avgExp?"Exposição acima da média":"Exposição dentro ou abaixo da média"}</td></tr>
+          <tr><td><b>Exposição em aberto</b></td><td class="r"><b>${brl2(d.expOpen)}</b></td><td class="r">${brl2(avgExp)}</td><td>${d.expOpen>avgExp?"Exposição acima da média":"Exposição dentro ou abaixo da média"}</td></tr>
           <tr><td><b>Nível de risco</b></td><td class="r"><b>${INTEL_LEVELS[lv].label}</b></td><td class="r">—</td><td>${lvN} empresa(s) da carteira no mesmo nível</td></tr>
           </tbody></table></div>`; })()}`);
   } else {
     const prioEnd = d.prioEnd, prioStart = d.prioStart;
     const topNat = d.byNature[0];
-    const months = ["set26","out26","nov26","dez26"];
+    const eI = RX_MONTH_ORDER.indexOf(d.endKey), months = RX_MONTH_ORDER.slice(Math.max(0,eI-3),eI+1), L = months.length;
+    const nextLbl = {ago26:"Set/26",set26:"Out/26",out26:"Nov/26",nov26:"Dez/26",dez26:"Jan/27"}[d.endKey];
     const crit = months.map(k=>INTEL_SNAPSHOTS[k].critico), alto = months.map(k=>INTEL_SNAPSHOTS[k].alto);
-    const slope = arr => (arr[arr.length-1]-arr[0])/(arr.length-1);
-    const projCrit = Math.round(crit[3]+slope(crit)), projAlto = Math.round(alto[3]+slope(alto));
+    const slope = arr => arr.length>1 ? (arr[arr.length-1]-arr[0])/(arr.length-1) : 0;
+    const projCrit = Math.max(0,Math.round(crit[L-1]+slope(crit))), projAlto = Math.max(0,Math.round(alto[L-1]+slope(alto)));
     const resolvedRate = d.occ.length ? d.status.resolvido/d.occ.length*100 : 0;
     pages.push(`
       <div><div class="rx-kick">Relatório executivo inteligente</div><div class="rx-h1">Inteligência Fiscal da carteira</div>
       <p class="rx-lead">Situações tributárias que podem gerar autuação, perda de crédito ou recolhimento incorreto, priorizadas por criticidade, impacto, prazo, evidência e responsabilidade. <b>Todas as ocorrências são indícios</b> sujeitos à validação profissional.</p></div>
       ${rxIdBlock("intel")}
-      <div class="rx-verdict"><small>Parecer em destaque</small><p>O risco tributário da carteira <b>${prioEnd>prioStart?"está crescendo":prioEnd<prioStart?"está diminuindo":"está estável"}</b>: as empresas em nível crítico passaram de <b>${d.snapStart.critico} para ${d.snapEnd.critico}</b> e as prioritárias (crítico + alto) de ${prioStart} para <b>${prioEnd}</b> desde ${RX_MLBL[d.startKey]}. Há <b>${brl(d.expOpen)}</b> de exposição estimada em aberto, concentrada em <b>${topNat?topNat.label.toLowerCase():"—"}</b>, e ${d.aged.length} ocorrência(s) sem tratamento há mais de 30 dias.</p></div>
+      <div class="rx-verdict"><small>Parecer em destaque</small><p>O risco tributário da carteira <b>${prioEnd>prioStart?"está crescendo":prioEnd<prioStart?"está diminuindo":"está estável"}</b>: as empresas em nível crítico passaram de <b>${d.snapStart.critico} para ${d.snapEnd.critico}</b> e as prioritárias (crítico + alto) de ${prioStart} para <b>${prioEnd}</b> desde ${RX_MLBL[d.startKey]}. Há <b>${brl2(d.expOpen)}</b> de exposição estimada em aberto, concentrada em <b>${topNat?topNat.label.toLowerCase():"—"}</b>, e ${d.aged.length} ocorrência(s) sem tratamento há mais de 30 dias.</p></div>
       <div class="rx-kpis">
         ${rxKpi(String(prioEnd),"Empresas com risco prioritário (crítico + alto)",rxDelta(rxVar(prioEnd,prioStart),false,"%","vs. "+RX_MLBL[d.startKey]),"ind")}
         ${rxKpi(String(d.snapEnd.critico),"Empresas em situação crítica",rxDelta(rxVar(d.snapEnd.critico,d.snapStart.critico),false,"%","vs. "+RX_MLBL[d.startKey]),"ind")}
@@ -3374,8 +3495,8 @@ function rxIntelPages(){
         ${rxKpi(compactValor(d.expOpen),"Exposição estimada em aberto",`<div class="d neu">● <span>${d.semQuant} ocorrência(s) não quantificada(s)</span></div>`,"est")}
       </div>
       <div class="rx-grid2">
-        <div class="rx-card"><h4>Tendência das empresas em risco</h4><div class="cs">Empresas por nível · Set/26 a Dez/26 · Jan/27 = projeção linear</div>
-          ${rxLine(["Set/26","Out/26","Nov/26","Dez/26","Jan/27*"],[{vals:[...alto,projAlto],c:"#f58a0a",realN:4},{vals:[...crit,projCrit],c:"#d0302f",realN:4}],{projFrom:3,yMax:22})}
+        <div class="rx-card"><h4>Tendência das empresas em risco</h4><div class="cs">Empresas por nível · ${RX_MLBL[months[0]]} a ${RX_MLBL[d.endKey]} · ${nextLbl} = projeção linear</div>
+          ${rxLine([...months.map(k=>RX_MLBL[k]),nextLbl+"*"],[{vals:[...alto,projAlto],c:"#f58a0a",realN:L},{vals:[...crit,projCrit],c:"#d0302f",realN:L}],{projFrom:L-1,yMax:22})}
           <div class="rx-legend"><span><i style="background:#d0302f"></i>Crítico</span><span><i style="background:#f58a0a"></i>Alto</span><span><i style="background:#eef2f4;border:1px dashed #97a5ac"></i>*Projeção se o ritmo for mantido</span></div></div>
         <div class="rx-card"><h4>Distribuição atual por nível</h4><div class="cs">Empresas · ${RX_MLBL[d.endKey]} · total ${DOC_ALL.length}</div>
           <div style="display:flex;gap:4mm;align-items:center">${rxDonut(["critico","alto","moderado","baixo","nao"].map(k=>({v:d.snapEnd[k],c:lvColor(k)})), String(prioEnd), "prioritárias")}
@@ -3387,9 +3508,9 @@ function rxIntelPages(){
       <div class="rx-h2"><span class="n">1</span>Onde está o risco</div>
       <p class="rx-lead">Por natureza fiscal, por responsável e pelas ocorrências de maior prioridade. Uma empresa pode ter mais de uma ocorrência.</p>
       <div class="rx-hl">
-        <div style="--c:#d0302f"><small>Risco</small><p>As críticas ${d.snapEnd.critico>=d.snapStart.critico*2?"<b>dobraram</b>":d.snapEnd.critico>d.snapStart.critico?"<b>aumentaram</b>":"<b>não aumentaram</b>"} entre ${RX_MLBL[d.startKey]} e ${RX_MLBL[d.endKey]} (${d.snapStart.critico} → ${d.snapEnd.critico}). Mantido o ritmo de Set a Dez, seriam cerca de <b>${projCrit} em Jan/27</b> — projeção, não resultado.</p></div>
-        <div style="--c:#13875f"><small>Resultado positivo</small><p><b>${d.status.resolvido} ocorrência(s) resolvida(s)</b> e ${d.status.em_tratamento} em tratamento no período${d.expRes?`, encerrando ${brl(d.expRes)} de exposição estimada`:""}.</p></div>
-        <div style="--c:#D6225A"><small>Ponto de atenção</small><p>${d.aged.length?`<b>${d.aged.length} ocorrência(s)</b> seguem “a tratar” desde Set ou Out — o prazo de correção e de autorregularização encurta a cada mês.`:`Nenhuma ocorrência parada há mais de 30 dias no recorte; o foco é a <b>exposição em aberto de ${compactValor(d.expOpen)}</b>.`}</p></div>
+        <div style="--c:#d0302f"><small>Risco</small><p>As críticas ${d.snapEnd.critico>=d.snapStart.critico*2?"<b>dobraram</b>":d.snapEnd.critico>d.snapStart.critico?"<b>aumentaram</b>":"<b>não aumentaram</b>"} entre ${RX_MLBL[d.startKey]} e ${RX_MLBL[d.endKey]} (${d.snapStart.critico} → ${d.snapEnd.critico}). Mantido o ritmo de ${RX_MLBL[months[0]]} a ${RX_MLBL[d.endKey]}, seriam cerca de <b>${projCrit} em ${nextLbl}</b> — projeção, não resultado.</p></div>
+        <div style="--c:#13875f"><small>Resultado positivo</small><p><b>${d.status.resolvido} ocorrência(s) resolvida(s)</b> e ${d.status.em_tratamento} em tratamento no período${d.expRes?`, encerrando ${brl2(d.expRes)} de exposição estimada`:""}.</p></div>
+        <div style="--c:#D6225A"><small>Ponto de atenção</small><p>${d.aged.length?`<b>${d.aged.length} ocorrência(s)</b> seguem “a tratar” desde meses anteriores — o prazo de correção e de autorregularização encurta a cada mês.`:`Nenhuma ocorrência parada há mais de 30 dias no recorte; o foco é a <b>exposição em aberto de ${compactValor(d.expOpen)}</b>.`}</p></div>
       </div>
       <div class="rx-grid2">
         <div class="rx-card"><h4>Ocorrências por natureza</h4><div class="cs">Quantidade e exposição em aberto · ${rxPeriodLabel("intel")}</div>
@@ -3402,24 +3523,25 @@ function rxIntelPages(){
       ${rxInsight(`<b>Reforma Tributária já aparece no risco:</b> ${d.occ.filter(o=>["cbs","ibs","is"].includes(o.nature)).length} ocorrência(s) envolvem CBS, IBS ou IS — divergências que comprometem a conciliação com a Apuração Assistida e o crédito na transição.`,"neutral")}
       <div class="rx-card"><h4>Ocorrências de maior prioridade</h4><div class="cs">Ordenadas por nível e exposição estimada · ${rxPeriodLabel("intel")}</div>
         <table class="rx-tbl"><thead><tr><th>Empresa</th><th>Ocorrência</th><th>Nível</th><th class="r">Exposição</th><th>Situação</th></tr></thead><tbody>
-        ${d.top.slice(0,6).map(o=>`<tr><td><b>${shortName(DOC_ALL[o.companyIdx].name)}</b></td><td>${o.title}</td><td>${lvChip(o.level)}</td><td class="r"><b>${o.exposure?brl(o.exposure):"—"}</b></td><td>${stLbl[o.status]}</td></tr>`).join("")}
+        ${d.top.slice(0,6).map(o=>`<tr><td><b>${shortName(DOC_ALL[o.companyIdx].name)}</b></td><td>${o.title}</td><td>${lvChip(o.level)}</td><td class="r"><b>${o.exposure?brl2(o.exposure):"—"}</b></td><td>${stLbl[o.status]}</td></tr>`).join("")}
         </tbody></table></div>`);
   }
 
+  const rxIp = c ? rxIntelPrime(c,d.endKey) : null; if (rxIp) pages.push(rxIp);
   /* Parecer inteligente (comum, com conteúdo do escopo) */
   const occOpenCrit = d.open.filter(o=>o.level==="critico");
   const natList = d.byNature.slice(0,3).map(n=>n.label.toLowerCase()).join(", ");
   pages.push(`
-    <div class="rx-h2"><span class="n">${c?2:2}</span>Parecer inteligente</div>
+    <div class="rx-h2"><span class="n">${rxIp?3:2}</span>Parecer inteligente</div>
     <p class="rx-lead">Conclusão executiva com base nas ocorrências e nos níveis de risco do período. Exposições são estimativas de trabalho, sem multas e encargos.</p>
     ${rxParecer({
-      ident: c ? (d.occ.length?`${d.occ.length} ocorrência(s) tributária(s) — ${natList} — com ${brl(d.expOpen)} de exposição estimada em aberto; ${occOpenCrit.length} em nível crítico.`:`Nenhuma ocorrência tributária no período; nível de risco ${INTEL_LEVELS[INTEL_LEVEL_OF[c.idx]].label.toLowerCase()}.`)
+      ident: c ? (d.occ.length?`${d.occ.length} ocorrência(s) tributária(s) — ${natList} — com ${brl2(d.expOpen)} de exposição estimada em aberto; ${occOpenCrit.length} em nível crítico.`:`Nenhuma ocorrência tributária no período; nível de risco ${INTEL_LEVELS[INTEL_LEVEL_OF[c.idx]].label.toLowerCase()}.`)
                : `${d.occ.length} ocorrências em ${rxPeriodLabel("intel").toLowerCase()}, concentradas em ${natList}. Empresas críticas passaram de ${d.snapStart.critico} para ${d.snapEnd.critico}; ${d.aged.length} ocorrência(s) sem tratamento há mais de 30 dias.`,
       relev: `Indícios tributários não tratados tendem a se repetir em todas as notas seguintes, ampliando a exposição a cada mês. A antecipação permite corrigir antes do fechamento e, quando cabível, autorregularizar sem penalidades de ofício.`,
       imp: `Se confirmados, os indícios podem resultar em <b>glosa de créditos</b>, <b>cobrança de diferenças de imposto</b> e, na Reforma, em <b>CBS/IBS não conciliados</b> com a Apuração Assistida. A exposição informada <b>não inclui multas, juros ou encargos</b>.`,
-      aten: (c ? d.top.slice(0,3).map(o=>`${o.title} (${INTEL_LEVELS[o.level].label.toLowerCase()}${o.exposure?", "+brl(o.exposure):""}).`) : [
+      aten: (c ? d.top.slice(0,3).map(o=>`${o.title} (${INTEL_LEVELS[o.level].label.toLowerCase()}${o.exposure?", "+brl2(o.exposure):""}).`) : [
         `Crescimento das empresas críticas (${d.snapStart.critico} → ${d.snapEnd.critico}) — tendência de alta em todos os meses do período.`,
-        `${d.aged.length} ocorrência(s) “a tratar” desde Set/Out — risco de perda do prazo de correção.`,
+        `${d.aged.length} ocorrência(s) “a tratar” desde meses anteriores — risco de perda do prazo de correção.`,
         `${d.semQuant} ocorrência(s) ainda sem exposição quantificada — o total em aberto está subestimado.`])
         .concat(c&&!d.occ.length?["Ausência de ocorrência não equivale a ausência de risco: o resultado depende da cobertura documental."]:[])
     })}
@@ -3427,7 +3549,7 @@ function rxIntelPages(){
     ${rxActs(c && d.occ.length ? d.top.slice(0,3).map(o=>({t:o.action, d:`${o.title}.`, quem:o.resp, prazo:o.level==="critico"?"Esta semana":o.level==="alto"?"Próximos 15 dias":"Este mês"}))
       : c ? [{t:"Manter o monitoramento mensal",d:"Seguir com o Ritual diário e revisar o DNA Fiscal a cada fechamento.",quem:"Analista fiscal",prazo:"Mensal"},{t:"Conferir a cobertura documental",d:"Garantir que todas as notas do período chegaram ao Argos.",quem:"Equipe fiscal",prazo:"Este mês"},{t:"Revisar o cadastro fiscal",d:"Validar NCM, CST e CFOP dos produtos mais vendidos.",quem:"Analista fiscal",prazo:"Próximo trimestre"}]
       : [{t:"Atacar as críticas primeiro",d:`Tratar as ${d.snapEnd.critico} empresas críticas, começando pelas de maior exposição.`,quem:"Contador responsável",prazo:"Esta semana"},
-         {t:"Zerar as ocorrências envelhecidas",d:`Redistribuir as ${d.aged.length} ocorrências paradas desde Set/Out entre os responsáveis.`,quem:"Sócio-contador",prazo:"Próximos 15 dias"},
+         {t:"Zerar as ocorrências envelhecidas",d:`Redistribuir as ${d.aged.length} ocorrências paradas de meses anteriores entre os responsáveis.`,quem:"Sócio-contador",prazo:"Próximos 15 dias"},
          {t:"Quantificar o que falta",d:`Estimar a exposição das ${d.semQuant} ocorrências não quantificadas para dimensionar o risco real.`,quem:"Analista fiscal",prazo:"Este mês"}])}
     ${rxOwner(c
       ? (d.occ.length?`O que precisamos agora: confirmar com sua equipe as informações das operações apontadas. Com isso, corrigimos o que for necessário antes do fechamento e evitamos que o problema se repita nas próximas notas.`:`Sua empresa está em dia nos pontos que analisamos. Seguiremos acompanhando e avisaremos se algo mudar.`)
@@ -7346,7 +7468,8 @@ function snDeclaracao(co,k,tipo){
 }
 function snRequest(co,k,transmitir,tipo){
  const dados={cnpjCompleto:co.cnpjD,pa:snPa(k),indicadorTransmissao:transmitir,indicadorComparacao:false,declaracao:snDeclaracao(co,k,tipo)};
- return {contratante:{numero:SN_ESCRITORIO,tipo:2},autorPedidoDados:{numero:SN_ESCRITORIO,tipo:2},contribuinte:{numero:co.cnpjD,tipo:2},
+ const cs=crSerproStatus(co.id);
+ return {contratante:{numero:SN_ESCRITORIO,tipo:2},autorPedidoDados:{numero:cs.modo==='ind'?co.cnpjD:SN_ESCRITORIO,tipo:2},contribuinte:{numero:co.cnpjD,tipo:2},
   pedidoDados:{idSistema:'PGDASD',idServico:'TRANSDECLARACAO11',versaoSistema:'1.0',dados:JSON.stringify(dados)}};
 }
 function snRetorno(co,k,transmitir,seq){
@@ -7409,6 +7532,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-snfile]');
 
 /* ---------- Vencimento do DAS: dia 20 do mês seguinte, prorrogado para o 1º dia útil ---------- */
 function snVenc(k){const n=snMk(k,1);const d=new Date(+n.slice(0,4),+n.slice(5)-1,20);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d}
+function snPrazo(k){const n=snMk(k,1);return new Date(+n.slice(0,4),+n.slice(5)-1,20,23,59,59)}
 const snDt=d=>{const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()};
 
 /* ---------- Operações ---------- */
@@ -7427,7 +7551,14 @@ function snDoTransmitir(co,k,silentTs){
  rows[rows.length-1].b=1;
  const fd=snStoreFile('declaracao',co,k,snFileName('declaracao',co,k),snPdfDoc('PGDAS-D - Declaração '+tipoLbl,'Declaração nº '+ret.idDeclaracao+'  -  transmitida em '+fmtDT(ts),co,k,rows),{decl:ret.idDeclaracao});
  const fr=snStoreFile('recibo',co,k,snFileName('recibo',co,k),snPdfDoc('PGDAS-D - Recibo de entrega','Recibo da declaração nº '+ret.idDeclaracao,co,k,[{h:'Recibo de entrega'},['Número da declaração',ret.idDeclaracao],['Tipo',tipoLbl],['Data e hora da transmissão',fmtDT(ts)],['Período de apuração',snPerLbl(k)],['Valor total devido',brl2(a.das)],['Autenticação (simulada)',String(snHash(ret.idDeclaracao+ts)).padStart(10,'0')]]),{decl:ret.idDeclaracao});
- rec.tx.push({id:ret.idDeclaracao,ts,tipo,tipoLbl,das:a.das,T:{...a.T},apTs:a.ts,files:{decl:fd,rec:fr},req});
+ const files={decl:fd,rec:fr},prazo=snPrazo(k);let maed=null;
+ if(ts>prazo.getTime()){
+  const meses=Math.max(1,Math.ceil((ts-prazo.getTime())/(30.44*864e5))),perc=Math.min(.2,.02*meses),valor=Math.max(50,Math.round(a.das*perc*100)/100),venc=new Date(ts+30*864e5);
+  maed={meses,perc,valor,venc:venc.getTime()};
+  files.not=snStoreFile('maed_notificacao',co,k,snFileName('maed_notificacao',co,k),snPdfDoc('MAED - Notificação de multa por atraso','Declaração nº '+ret.idDeclaracao+' transmitida em '+fmtDT(ts)+' (prazo: '+snDt(prazo)+')',co,k,[{h:'Multa por atraso na entrega da declaração (MAED)'},['Prazo de entrega',snDt(prazo)],['Data da transmissão',fmtDT(ts)],['Meses-calendário ou fração em atraso',String(meses)],['Percentual aplicado (2% ao mês, limitado a 20%)',pct2(perc*100)],['Base: tributos declarados',brl2(a.das)],['Valor da multa (mínimo R$ 50,00)',brl2(valor)],['Vencimento do DARF',snDt(venc)]]),{decl:ret.idDeclaracao});
+  files.darf=snStoreFile('maed_darf',co,k,snFileName('maed_darf',co,k),snPdfDoc('DARF - Multa por atraso (MAED)','Vinculado à declaração nº '+ret.idDeclaracao,co,k,[{h:'Documento de Arrecadação de Receitas Federais'},['Referência',ret.idDeclaracao],['Período de apuração',snPerLbl(k)],['Vencimento',snDt(venc)],['Valor',brl2(valor)]]),{decl:ret.idDeclaracao});
+ }
+ rec.tx.push({id:ret.idDeclaracao,ts,tipo,tipoLbl,das:a.das,T:{...a.T},apTs:a.ts,files,req,maed});
 }
 function snDoGerarDas(co,k,silentTs){
  const rec=snRec(co,k),tx=rec.tx[rec.tx.length-1],ts=silentTs||Date.now(),venc=snVenc(k);
@@ -7440,15 +7571,16 @@ function snDoGerarDas(co,k,silentTs){
 }
 /* Histórico de demonstração: algumas empresas com períodos já transmitidos e DAS gerado */
 function snSeed(){
- if(SN_DB.seeded===2) return;
+ if(SN_DB.seeded===3) return;
+ SN_DB.ap={}; SN_FILES={};
  const prev={emp:SN.emp,per:SN.per};
  const cos=snCos();
  [[cos[0],['2026-09','2026-10'],true],[cos[1],['2026-10','2026-11'],false],[cos[2],['2026-10'],true],[cos[4],['2026-08','2026-09','2026-10'],true]].forEach(([co,ks,das])=>{
   if(!co) return;
-  ks.forEach((k,i)=>{ SN.emp=co.id;SN.per=k;snCompute();const base=new Date(+snMk(k,1).slice(0,4),+snMk(k,1).slice(5)-1,6+i,10,12).getTime();
+  ks.forEach((k,i)=>{ SN.emp=co.id;SN.per=k;snCompute();const late=co===cos[4]&&k==='2026-08';const base=late?new Date(2026,9,14,9,40).getTime():new Date(+snMk(k,1).slice(0,4),+snMk(k,1).slice(5)-1,6+i,10,12).getTime();
    snDoApurar(co,k,base);snDoTransmitir(co,k,base+40*60e3); if(das||k!=='2026-11') snDoGerarDas(co,k,base+55*60e3); });
  });
- SN_DB.seeded=2; snSave(); SN.emp=prev.emp;SN.per=prev.per;
+ SN_DB.seeded=3; snSave(); SN.emp=prev.emp;SN.per=prev.per;
 }
 
 /* ---------- Telas ---------- */
@@ -7474,15 +7606,16 @@ function snState(){
  const co=snCo(SN.emp),rec=snRec(co,SN.per),a=rec.apur,lastTx=rec.tx[rec.tx.length-1]||null;
  const stale=!!(a&&a.sig!==SN.sig),txAfter=!!(lastTx&&a&&lastTx.apTs===a.ts);
  const dasCur=lastTx?rec.das.filter(d=>d.txId===lastTx.id).slice(-1)[0]||null:null;
- return {co,rec,a,lastTx,stale,txAfter,dasCur};
+ return {co,rec,a,lastTx,stale,txAfter,dasCur,cred:crSerproStatus(co.id)};
 }
 function snRender(){
  snCompute();
  const S=snState(),{co}=S,R=SN.R,k=SN.per;
- $('#snCtx').innerHTML=`<b>${co.modalidade}</b> · CNAE principal ${co.cnaes[0].c} · ${co.mun}<br>Vencimento do DAS de ${snPerLbl(k)}: <b>${snDt(snVenc(k))}</b>`;
+ $('#snCtx').innerHTML=`<b>${co.modalidade}</b> · CNAE principal ${co.cnaes[0].c} · ${co.mun}<br>Vencimento do DAS de ${snPerLbl(k)}: <b>${snDt(snVenc(k))}</b><br><span style="color:${S.cred.ok?'#0d7a52':'#b0164a'};font-weight:700">● SERPRO: ${S.cred.msg}</span>`;
  $('#snBody').innerHTML=`
   <div class="sn-g1">${snCardReceita(S)}${snCardLimite(S)}</div>
   <div class="sn-g2">${snCardFolha(S)}${snCardMotor(S)}${snCardNeed(S)}</div>
+  ${S.cred.ok?'':`<div class="sn-alert r" style="align-items:center;flex-wrap:wrap">🔒<span style="flex:1 1 400px;min-width:0"><b>Sem acesso ao Integra Contador para esta empresa.</b> ${S.cred.msg}. A apuração e o envio da declaração dependem da credencial SERPRO — procuração do escritório ou credencial individual da empresa.</span><button class="sn-btn" data-sn="cfgcred">Configurar credenciais SERPRO</button></div>`}
   <div class="sn-steps">${snStep1(S)}${snStep2(S)}</div>
   ${snResultado(S)}`;
 }
@@ -7554,6 +7687,7 @@ function snCardMotor(S){
 }
 function snCardNeed(S){
  const R=SN.R,items=[],k=SN.per;
+ if(!S.cred.ok) items.push(['r','🔒','Credencial SERPRO pendente',S.cred.msg,'cred']);
  if(R.pendN) items.push(['r','!',`${R.pendN} ${R.pendN>1?'receitas':'receita'} sem atividade`,`${brl2(R.pend)} fora da apuração até a classificação`,'unc']);
  const miss=snPrior(k).filter(m=>!snFolhaMes(S.co,m));
  if(miss.length) items.push([R.usesFR?'r':'a','$',`Folha sem valor em ${miss.length} ${miss.length>1?'meses':'mês'}`,`${miss.map(snPerLbl).join(', ')}${R.usesFR?' · afeta o Fator R':''}`,'folha']);
@@ -7577,7 +7711,7 @@ function snStep1(S){
   <p>Envia a receita classificada ao Integra Contador (<code>PGDASD · TRANSDECLARACAO11</code>) com <code>"indicadorTransmissao": false</code>. Nada é transmitido: os valores dos tributos do retorno compõem o DAS.</p>
   <div class="st">${st}</div>
   ${R.pendN?`<div class="sn-alert w">${R.pendN} ${R.pendN>1?'receitas não classificadas ficam':'receita não classificada fica'} fora desta apuração (${brl2(R.pend)}).</div>`:''}
-  <div class="acts"><button class="sn-btn pri lg" data-sn="apurar" ${busy?'disabled':''}>${busy?'<span class="sn-spin"></span> Consultando o Integra Contador…':a&&!S.stale?'Realizar novamente':'Realizar apuração'}</button><button class="sn-btn lg" data-sn="req:0">Ver requisição</button></div>
+  <div class="acts"><button class="sn-btn pri lg" data-sn="apurar" ${busy||!S.cred.ok?'disabled':''}>${busy?'<span class="sn-spin"></span> Consultando o Integra Contador…':a&&!S.stale?'Realizar novamente':'Realizar apuração'}</button><button class="sn-btn lg" data-sn="req:0">Ver requisição</button></div>
  </section>`;
 }
 function snStep2(S){
@@ -7588,7 +7722,7 @@ function snStep2(S){
   <div style="display:flex;gap:12px;align-items:center"><span class="no">2</span><h3>Enviar declaração</h3>${ready?'':'<span class="sn-pill" style="margin-left:auto">🔒 Após a etapa 1</span>'}</div>
   <p>Transmite a declaração do PGDAS-D com <code>"indicadorTransmissao": true</code>. O retorno traz a declaração e o recibo em PDF, arquivados em Automação Empresarial › PGDAS-D.</p>
   <div class="st">${st}</div>
-  <div class="acts"><button class="sn-btn mag lg" data-sn="tx" ${!ready||done||busy?'disabled':''}>${busy?'<span class="sn-spin"></span> Transmitindo…':done?'Declaração transmitida':ret?'Enviar retificadora':'Enviar declaração'}</button><button class="sn-btn lg" data-sn="req:1" ${a?'':'disabled'}>Ver requisição</button></div>
+  <div class="acts"><button class="sn-btn mag lg" data-sn="tx" ${!ready||done||busy||!S.cred.ok?'disabled':''}>${busy?'<span class="sn-spin"></span> Transmitindo…':done?'Declaração transmitida':ret?'Enviar retificadora':'Enviar declaração'}</button><button class="sn-btn lg" data-sn="req:1" ${a?'':'disabled'}>Ver requisição</button></div>
   ${done?'<p class="sn-note" style="margin-top:10px">Para retificar, realize a apuração novamente após as manutenções.</p>':''}
  </section>`;
 }
@@ -7600,11 +7734,11 @@ function snResultado(S){
  const tx=S.txAfter?S.lastTx:null,oldTx=!tx&&S.lastTx;
  const txBadge=tx?`<span class="sn-tx-badge ok">● Declaração transmitida</span>`:`<span class="sn-tx-badge no">● Declaração não transmitida${oldTx?' (apuração atual)':''}</span>`;
  const busyD=SN.busy==='das';
- const decl=tx?`<div class="sn-st ok"><h4>✓ Declaração ${tx.tipoLbl.toLowerCase()} transmitida</h4><p>Nº ${tx.id} · ${fmtDT(tx.ts)}</p><div class="acts">${snFileBtn(tx.files.decl,'Declaração')}${snFileBtn(tx.files.rec,'Recibo')}<button class="sn-btn" data-sn="pg:decl">Ver em PGDAS-D</button></div></div>`
+ const decl=tx?`<div class="sn-st ok"><h4>✓ Declaração ${tx.tipoLbl.toLowerCase()} transmitida</h4><p>Nº ${tx.id} · ${fmtDT(tx.ts)}</p>${tx.maed?`<p style="color:#8f1238">Transmitida após o prazo de ${snDt(snPrazo(SN.per))}: multa por atraso (MAED) de <b class="sn-num">${brl2(tx.maed.valor)}</b>, vencimento ${snDt(new Date(tx.maed.venc))}.</p>`:''}<div class="acts">${snFileBtn(tx.files.decl,'Declaração')}${snFileBtn(tx.files.rec,'Recibo')}${snFileBtn(tx.files.not,'Notificação MAED')}${snFileBtn(tx.files.darf,'DARF MAED')}<button class="sn-btn" data-sn="pg:decl">Ver em PGDAS-D</button></div></div>`
   :`<div class="sn-st pend"><h4>Declaração de ${snPerLbl(SN.per)} não transmitida</h4><p>${oldTx?`Última transmissão: ${oldTx.tipoLbl.toLowerCase()} nº ${oldTx.id} em ${fmtDT(oldTx.ts)}, com outra apuração.`:'Envie a declaração na etapa 2 para liberar a geração do DAS.'}</p>${oldTx?`<div class="acts">${snFileBtn(oldTx.files.decl,'Declaração anterior')}${snFileBtn(oldTx.files.rec,'Recibo anterior')}</div>`:''}</div>`;
  const das=!tx?`<div class="sn-st"><h4>DAS</h4><p>Disponível após a transmissão da declaração.</p><div class="acts"><button class="sn-btn amb" disabled>Gerar DAS</button></div></div>`
   :S.dasCur?`<div class="sn-st ok"><h4>✓ DAS gerado</h4><p>Nº ${S.dasCur.num} · gerado em ${fmtDT(S.dasCur.ts)}<br>Valor <b class="sn-num">${brl2(S.dasCur.valor)}</b> · vencimento <b>${snDt(new Date(S.dasCur.venc))}</b></p><div class="acts">${snFileBtn(S.dasCur.file,'DAS')}<button class="sn-btn" data-sn="pg:das">Ver em PGDAS-D</button></div></div>`
-  :`<div class="sn-st pend"><h4>DAS ainda não gerado</h4><p>Vencimento em ${snDt(snVenc(SN.per))}. O documento é gerado pelo Integra Contador (<code>GERARDAS12</code>).</p><div class="acts"><button class="sn-btn amb" data-sn="das" ${busyD?'disabled':''}>${busyD?'<span class="sn-spin"></span> Gerando…':'Gerar DAS'}</button></div></div>`;
+  :`<div class="sn-st pend"><h4>DAS ainda não gerado</h4><p>Vencimento em ${snDt(snVenc(SN.per))}. O documento é gerado pelo Integra Contador (<code>GERARDAS12</code>).</p><div class="acts"><button class="sn-btn amb" data-sn="das" ${busyD||!S.cred.ok?'disabled':''}>${busyD?'<span class="sn-spin"></span> Gerando…':'Gerar DAS'}</button></div></div>`;
  return `<section class="panel sn-res" id="snRes" aria-label="Resultado da apuração">
   <div class="panel-head"><div><h2>Resultado da apuração</h2><p class="sn-sub" style="margin:2px 0 0">Retorno do Integra Contador em ${fmtDT(a.ts)} · ${snPerLbl(SN.per)} · ${a.tipo===1?'declaração original':'retificadora'}</p></div><div class="sp">${txBadge}</div></div>
   ${S.stale?'<div class="sn-alert w sn-stale">Houve manutenção depois desta apuração. Os valores abaixo são do último retorno — realize a apuração novamente para atualizar.</div>':''}
@@ -7687,7 +7821,8 @@ document.addEventListener('click',e=>{
  else if(a==='txok'){closeDrawer();SN.busy='tx';snRender();setTimeout(()=>{SN.busy=null;snDoTransmitir(co,k);snSave();snRender();toast('Declaração transmitida. Declaração e recibo arquivados em PGDAS-D.');snScrollTo('#snRes')},1200)}
  else if(a==='das'){SN.busy='das';snRender();setTimeout(()=>{SN.busy=null;snDoGerarDas(co,k);snSave();snRender();toast('DAS gerado e arquivado em PGDAS-D › Gerar DAS.')},900)}
  else if(a==='pg') openPgdas(p,co.id,k);
- else if(a==='go'){({unc:()=>snScrollTo('#snUnc'),folha:snDrawerFolha,lim:()=>{},step1:()=>snScrollTo('#snStep1'),step2:()=>snScrollTo('#snStep2'),res:()=>snScrollTo('#snRes')})[p]()}
+ else if(a==='cfgcred'){CR.tab='pend';openCred('serpro')}
+ else if(a==='go'){({cred:()=>openCred('serpro'),unc:()=>snScrollTo('#snUnc'),folha:snDrawerFolha,lim:()=>{},step1:()=>snScrollTo('#snStep1'),step2:()=>snScrollTo('#snStep2'),res:()=>snScrollTo('#snRes')})[p]()}
  else if(a==='pgdas'){const [kind,id,per]=p.split('|');openSimples(id);if(per){SN.per=per;$('#snPer').value=per;snRender()}}
  else if(a==='pggen'){const [id,per]=p.split('|'),c2=snCo(id);const prev={e:SN.emp,p:SN.per};SN.emp=id;SN.per=per;snCompute();snDoGerarDas(c2,per);snSave();SN.emp=prev.e;SN.per=prev.p;renderPgdas();toast('DAS gerado para '+c2.nome+' · '+snPerLbl(per)+'.')}
 });
@@ -7713,12 +7848,15 @@ function renderPgdas(){
  const das=PG.mode==='das',rows=pgRows();
  $('#pgCrumb').textContent=das?'Gerar DAS':'Consultar última declaração/recibo';
  $('#pgTitle').textContent=das?'Gerar DAS':'Consultar última declaração/recibo';
- $('#pgSub').textContent=das?'DAS gerados pela Apuração do Simples Nacional, arquivados por empresa e período. Declarações transmitidas sem DAS vigente podem gerar o documento aqui.':'Declarações e recibos do PGDAS-D retornados na transmissão, arquivados por empresa e período. A mais recente de cada período aparece como “Última”.';
+ $('#pgSub').textContent=das?'DAS gerados pela Apuração do Simples Nacional, arquivados por empresa e período. Declarações transmitidas sem DAS vigente podem gerar o documento aqui.':'Última declaração transmitida de cada período de apuração, com recibo de entrega e, se aplicável, notificação e DARF da multa por atraso (MAED). Arquivos por empresa e período.';
  const empty=`<div class="empty-note">Nenhum arquivo para o filtro selecionado. As declarações transmitidas na Apuração do Simples Nacional aparecem aqui automaticamente.</div>`;
  if(!das){
-  const L=[];rows.forEach(r=>r.rec.tx.forEach((t,i)=>L.push({...r,t,last:i===r.rec.tx.length-1})));
-  $('#pgBody').innerHTML=`<section class="panel pg-sec"><div class="panel-head"><h2>Declarações transmitidas (${L.length})</h2></div>${L.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Período</th><th>Declaração</th><th>Tipo</th><th>Transmitida em</th><th class="n">Valor devido</th><th>Arquivos</th><th></th></tr></thead><tbody>
-   ${L.map(x=>`<tr><td><b>${x.co.nome}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${x.co.cnpj}</span></td><td>${snPerLbl(x.per)}</td><td class="mono" style="font-size:11.5px">${x.t.id}</td><td>${x.t.tipoLbl} ${x.last?'<span class="sn-pill ok">Última</span>':'<span class="sn-pill">Substituída</span>'}</td><td>${fmtDT(x.t.ts)}</td><td class="n">${brl2(x.t.das)}</td><td><div class="pg-files">${snFileBtn(x.t.files.decl,'Declaração')}${snFileBtn(x.t.files.rec,'Recibo')}</div></td><td><button class="sn-link" data-sn="pgdas:x|${x.co.id}|${x.per}">Abrir apuração</button></td></tr>`).join('')}</tbody></table></div>`:empty}</section>`;
+  const L=rows.filter(r=>r.rec.tx.length).map(r=>({...r,t:r.rec.tx[r.rec.tx.length-1],n:r.rec.tx.length}));
+  const nM=L.filter(x=>x.t.maed).length;
+  $('#pgBody').innerHTML=`<section class="panel pg-sec"><div class="panel-head"><h2>Última declaração por período (${L.length})</h2>${nM?`<div class="sp"><span class="sn-pill w">${nM} com multa por atraso</span></div>`:''}</div>
+   <p class="sn-sub">Uma linha por empresa e período de apuração: a última declaração transmitida, com o recibo de entrega e, quando houver atraso, a notificação e o DARF da MAED. Declarações substituídas por retificadoras não são exibidas.</p>
+   ${L.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Período</th><th>Declaração</th><th>Tipo</th><th>Transmitida em</th><th class="n">Valor devido</th><th>Multa (MAED)</th><th>Arquivos</th><th></th></tr></thead><tbody>
+   ${L.map(x=>`<tr><td><b>${x.co.nome}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${x.co.cnpj}</span></td><td>${snPerLbl(x.per)}</td><td class="mono" style="font-size:11.5px">${x.t.id}</td><td>${x.t.tipoLbl}${x.n>1?`<br><span style="color:var(--muted);font-size:11px">${x.n-1} anterior(es) substituída(s)</span>`:''}</td><td>${fmtDT(x.t.ts)}</td><td class="n">${brl2(x.t.das)}</td><td>${x.t.maed?`<span class="sn-pill w">${brl2(x.t.maed.valor)}</span>`:'<span class="sn-pill ok">No prazo</span>'}</td><td><div class="pg-files">${snFileBtn(x.t.files.decl,'Declaração')}${snFileBtn(x.t.files.rec,'Recibo')}${snFileBtn(x.t.files.not,'Notificação')}${snFileBtn(x.t.files.darf,'DARF')}</div></td><td><button class="sn-link" data-sn="pgdas:x|${x.co.id}|${x.per}" title="Abrir a apuração deste período">Apuração ›</button></td></tr>`).join('')}</tbody></table></div>`:empty}</section>`;
   return;
  }
  const pend=rows.filter(r=>r.rec.tx.length&&!r.rec.das.some(d=>d.txId===r.rec.tx[r.rec.tx.length-1].id));
@@ -7729,6 +7867,979 @@ function renderPgdas(){
   <section class="panel pg-sec"><div class="panel-head"><h2>DAS gerados (${D.length})</h2></div>${D.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Período</th><th>Nº do documento</th><th>Gerado em</th><th>Vencimento</th><th class="n">Valor</th><th>Situação</th><th>Arquivo</th></tr></thead><tbody>
    ${D.map(x=>`<tr><td><b>${x.co.nome}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${x.co.cnpj}</span></td><td>${snPerLbl(x.per)}</td><td class="mono" style="font-size:11.5px">${x.d.num}</td><td>${fmtDT(x.d.ts)}</td><td>${snDt(new Date(x.d.venc))}</td><td class="n">${brl2(x.d.valor)}</td><td>${x.vig?'<span class="sn-pill ok">Vigente</span>':'<span class="sn-pill">Substituído</span>'}</td><td>${snFileBtn(x.d.file,'DAS')}</td></tr>`).join('')}</tbody></table></div>`:empty}</section>`;
 }
+
+
+/* ================= CREDENCIAIS (SERPRO e Apuração Assistida) ================= */
+/* Protótipo: segredos e certificados NÃO ficam no navegador em produção — vão para o cofre do backend (criptografados), por cliente e escritório. Aqui guardamos só metadados de demonstração. */
+const CR_KEY='argos.cred.v1';
+let CRED=(()=>{try{return JSON.parse(localStorage.getItem(CR_KEY)||'null')}catch(e){return null}})();
+const crSave=()=>{try{localStorage.setItem(CR_KEY,JSON.stringify(CRED))}catch(e){}};
+const crDate=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const crRegular=()=>DOC_ALL.filter(c=>!/Simples/.test(c.regime));
+function crSeed(){
+ if(CRED&&CRED.v===1) return;
+ const emp={};
+ DOC_ALL.forEach(c=>{
+  const st=c.idx%13===6?'sem':c.idx%19===3?'venc':'ativa';
+  emp[c.id]={modo:c.idx===8?'ind':'proc',proc:{status:st,validade:st==='venc'?'2026-10-31':'2027-12-31',servicos:['PGDAS-D','DCTFWeb','PARCSN']},ind:c.idx===8?{cert:'e-CNPJ_AlfaIndustria.pfx',validade:'2027-05-18',titular:c.name}:null};
+ });
+ const aa={};
+ [1,2,4,6,9,14].forEach(i=>{const c=DOC_ALL[i];if(c&&!/Simples/.test(c.regime))aa[c.id]={clientId:'cbs-'+c.cnpj.replace(/\D/g,'').slice(0,8)+'-'+(4100+i*37),secret:true,ambiente:'beta',geradoPor:i%2?'Procurador (escritório)':'Contribuinte',geradoEm:'2026-11-0'+(3+i%5),webhook:'https://hooks.argos.app/cbs/escritorio'}});
+ CRED={v:1,serpro:{escritorio:{cnpj:'12.345.678/0001-99',razao:'Contabilidade Exemplo Ltda.',ck:'xP2k…9QaZ',cs:true,cert:'e-CNPJ_Escritorio.pfx',validade:'2027-08-30',ambiente:'producao',termo:'2026-12-01'},empresas:emp},aa};
+ crSave();
+}
+/* Situação da credencial SERPRO de uma empresa (usada pela Apuração do Simples e pelas automações do PGDAS-D) */
+function crSerproStatus(id){
+ crSeed(); const e=CRED.serpro.escritorio,c=CRED.serpro.empresas[id]||{modo:'proc',proc:{status:'sem'}};
+ if(c.modo==='ind'){ if(!c.ind||!c.ind.cert) return {ok:false,modo:'ind',msg:'Credencial individual sem certificado digital da empresa'};
+  return {ok:true,modo:'ind',msg:'Credencial individual · certificado da empresa válido até '+crDate(c.ind.validade),autor:null}; }
+ if(!e.ck||!e.cert) return {ok:false,modo:'proc',msg:'Credencial do escritório não configurada'};
+ if(c.proc.status==='sem') return {ok:false,modo:'proc',msg:'Sem procuração eletrônica do cliente para o escritório'};
+ if(c.proc.status==='venc') return {ok:false,modo:'proc',msg:'Procuração eletrônica vencida em '+crDate(c.proc.validade)};
+ return {ok:true,modo:'proc',msg:'Procuração do escritório · válida até '+crDate(c.proc.validade)};
+}
+const crAA=id=>{crSeed();return CRED.aa[id]||null};
+
+const CR={mode:'serpro',tab:'all',q:'',page:1};const CR_PS=10;
+function openCred(mode){
+ crSeed(); CR.mode=mode;
+ VIEW_NAV.viewCred='nav:'+(mode==='aa'?'Credenciais da Apuração Assistida':'Credenciais SERPRO');
+ showView('viewCred'); renderCred();
+}
+const crBadge=st=>st==='ativa'?'<span class="sn-pill ok">Procuração ativa</span>':st==='venc'?'<span class="sn-pill w">Procuração vencida</span>':'<span class="sn-pill w">Sem procuração</span>';
+function renderCred(){
+ const aa=CR.mode==='aa';
+ $('#credCrumb').textContent=aa?'Credenciais da Apuração Assistida':'Credenciais SERPRO';
+ $('#credTitle').textContent=aa?'Credenciais da Apuração Assistida':'Credenciais SERPRO';
+ $('#credSub').textContent=aa?'Chaves de acesso à API da Apuração Assistida da CBS, por empresa (estabelecimento matriz). São geradas no portal da Receita pelo contribuinte ou pelo procurador e usadas pelo Argos para sincronizar débitos, créditos, pagamentos e emitir DARF.'
+  :'Acesso ao Integra Contador (SERPRO) usado na Apuração do Simples Nacional e nas automações de PGDAS-D, DCTFWeb e PARCSN. Use a procuração do escritório para todas as empresas ou a credencial individual da empresa, quando for a preferência do cliente.';
+ aa?renderCredAA():renderCredSerpro();
+}
+function renderCredSerpro(){
+ const e=CRED.serpro.escritorio,E=CRED.serpro.empresas;
+ const list=DOC_ALL.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ const cnt={ok:0,ind:0,pend:0};list.forEach(c=>{const s=crSerproStatus(c.id);if(!s.ok)cnt.pend++;else if(s.modo==='ind')cnt.ind++;else cnt.ok++});
+ const rows=list.filter(c=>(!CR.q||c.name.toLowerCase().includes(CR.q.toLowerCase()))&&(CR.tab==='all'||(CR.tab==='pend'?!crSerproStatus(c.id).ok:CR.tab==='ind'?E[c.id].modo==='ind':E[c.id].modo==='proc')));
+ $('#credBody').innerHTML=`
+ <div class="cx-g4">
+  <div class="cx-kpi dark"><small>Empresas na carteira</small><b>${fmt(list.length)}</b><span>credencial definida por empresa</span></div>
+  <div class="cx-kpi"><small>Pela procuração do escritório</small><b style="color:#025159">${fmt(cnt.ok)}</b><span>procuração eletrônica ativa</span></div>
+  <div class="cx-kpi"><small>Com credencial individual</small><b>${fmt(cnt.ind)}</b><span>certificado da própria empresa</span></div>
+  <div class="cx-kpi"><small>Sem acesso ao Integra Contador</small><b style="color:#D6225A">${fmt(cnt.pend)}</b><span>apuração e envio bloqueados</span></div>
+ </div>
+ <div class="cx-gw">
+  <section class="panel sn-card" aria-label="Credencial do escritório">
+   <div class="panel-head"><h2>Credencial do escritório (procuração)</h2><div class="sp"><span class="sn-pill ok">Conectado · ${e.ambiente==='producao'?'Produção':'Homologação'}</span></div></div>
+   <p class="sn-sub">O escritório é o contratante do Integra Contador. Com a procuração eletrônica de cada cliente (e-CAC), uma única credencial atende todas as empresas.</p>
+   <div class="cx-form">
+    <div class="cx-f"><label for="crCnpj">CNPJ do escritório (contratante)</label><input id="crCnpj" value="${e.cnpj}"></div>
+    <div class="cx-f"><label for="crAmb">Ambiente</label><select id="crAmb"><option value="producao" ${e.ambiente==='producao'?'selected':''}>Produção</option><option value="trial" ${e.ambiente!=='producao'?'selected':''}>Homologação (trial)</option></select></div>
+    <div class="cx-f"><label for="crCk">Consumer Key</label><input id="crCk" value="${e.ck}" autocomplete="off"></div>
+    <div class="cx-f"><label for="crCs">Consumer Secret</label><input id="crCs" type="password" value="${e.cs?'••••••••••••••••':''}" autocomplete="new-password"><small>Gerados na Área do Cliente SERPRO ao contratar o Integra Contador.</small></div>
+    <div class="cx-f full"><label>Certificado digital e-CNPJ do escritório (A1)</label><div class="cx-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#025159" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span><b>${e.cert}</b><br><small>Válido até ${crDate(e.validade)} · usado no mTLS e na assinatura do termo de autorização</small></span><span class="sp"></span><button class="sn-btn" data-cr="cert">Substituir</button></div></div>
+    <div class="cx-f full"><label>Termo de autorização do procurador</label><div class="cx-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7a52" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg><span><b>Assinado em ${crDate(e.termo)}</b><br><small>Renovado automaticamente pelo Argos ao gerar o token do procurador (Autenticar Procurador).</small></span></div></div>
+   </div>
+   <div class="sn-foot"><span class="sn-note" style="margin:0">Em produção, chaves e certificados ficam criptografados no cofre do backend — nunca no navegador.</span><div style="display:flex;gap:8px"><button class="sn-btn" data-cr="test">Testar conexão</button><button class="sn-btn pri" data-cr="save">Salvar</button></div></div>
+  </section>
+  <section class="panel sn-card" aria-label="Como escolher">
+   <div class="panel-head"><h2>Duas formas de acesso</h2></div>
+   <div style="display:flex;flex-direction:column;gap:10px;flex:1">
+    <div class="cx-mode on" style="cursor:default"><b>Procuração do escritório</b><span>Padrão para todas as empresas. O cliente outorga procuração eletrônica no e-CAC ao CNPJ do escritório com os serviços PGDAS-D, DCTFWeb e Parcelamentos. O pedido sai em nome do escritório como procurador.</span></div>
+    <div class="cx-mode" style="cursor:default"><b>Credencial individual da empresa</b><span>Quando o cliente prefere não outorgar procuração. O Argos usa o certificado e-CNPJ da própria empresa como autor do pedido; o contrato SERPRO segue sendo o do escritório.</span></div>
+    ${(()=>{const st={ativa:0,venc:0,sem:0,ind:0};list.forEach(c=>{const x=E[c.id];if(x.modo==='ind')st.ind++;else st[x.proc.status]++});const T=list.length||1;return `<div class="cx-bars" style="margin-top:4px">${[['Procuração ativa',st.ativa,'#025159'],['Credencial individual',st.ind,'#CB2C92'],['Procuração vencida',st.venc,'#FB9A1E'],['Sem procuração',st.sem,'#D6225A']].map(([l,v,c])=>`<div class="cx-bar" style="grid-template-columns:150px minmax(0,1fr) 60px"><span>${l}</span><span class="sn-track"><i style="width:${v/T*100}%;background:${c}"></i></span><span class="v">${fmt(v)}</span></div>`).join('')}</div>`})()}
+    <p class="sn-note" style="margin-top:auto">A escolha é feita por empresa na lista abaixo. Sem procuração ativa nem credencial individual, a Apuração do Simples não realiza nem envia a declaração.</p>
+   </div>
+  </section>
+ </div>
+ <section class="panel" aria-label="Credencial por empresa">
+  <div class="panel-head"><h2>Credencial por empresa</h2><div class="sp"><input class="sn-in" id="crQ" placeholder="Buscar empresa" value="${CR.q}" style="width:220px"></div></div>
+  <div class="cx-seg" role="tablist" style="margin-bottom:10px">${[['all','Todas'],['proc','Procuração do escritório'],['ind','Credencial individual'],['pend','Pendentes']].map(([k,l])=>`<button class="${CR.tab===k?'on':''}" data-cr="tab:${k}">${l}</button>`).join('')}</div>
+  <div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Regime</th><th>Forma de acesso</th><th>Situação</th><th>Detalhe</th><th></th></tr></thead><tbody>
+  ${rows.slice((CR.page-1)*CR_PS,CR.page*CR_PS).map(c=>{const x=E[c.id],s=crSerproStatus(c.id);return `<tr><td><b>${c.name}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${c.cnpj}</span></td><td>${c.regime}</td>
+   <td><select class="sn-in" data-crmode="${c.id}" aria-label="Forma de acesso de ${c.name}"><option value="proc" ${x.modo==='proc'?'selected':''}>Procuração do escritório</option><option value="ind" ${x.modo==='ind'?'selected':''}>Credencial individual</option></select></td>
+   <td>${x.modo==='proc'?crBadge(x.proc.status):s.ok?'<span class="sn-pill ok">Certificado válido</span>':'<span class="sn-pill w">Sem certificado</span>'}</td>
+   <td style="white-space:normal;font-size:12px;color:var(--muted);min-width:220px">${x.modo==='proc'?(x.proc.status==='ativa'?'Válida até '+crDate(x.proc.validade)+' · '+x.proc.servicos.join(', '):x.proc.status==='venc'?'Venceu em '+crDate(x.proc.validade)+' — solicitar renovação ao cliente':'Cliente precisa outorgar procuração no e-CAC'):x.ind&&x.ind.cert?x.ind.cert+' · até '+crDate(x.ind.validade):'Envie o certificado e-CNPJ da empresa'}</td>
+   <td>${x.modo==='ind'?`<button class="sn-btn" data-cr="indcert:${c.id}">${x.ind&&x.ind.cert?'Substituir certificado':'Enviar certificado'}</button>`:x.proc.status!=='ativa'?`<button class="sn-btn" data-cr="chk:${c.id}">Verificar procuração</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" style="color:var(--muted)">Nenhuma empresa neste filtro.</td></tr>'}
+  </tbody></table></div>
+  ${rows.length>CR_PS?`<div class="sn-foot"><span class="sn-note" style="margin:0">${(CR.page-1)*CR_PS+1}–${Math.min(CR.page*CR_PS,rows.length)} de ${rows.length} empresas</span><div style="display:flex;gap:6px"><button class="sn-btn" data-cr="pg:${CR.page-1}" ${CR.page<=1?'disabled':''}>‹ Anterior</button><button class="sn-btn" data-cr="pg:${CR.page+1}" ${CR.page*CR_PS>=rows.length?'disabled':''}>Próxima ›</button></div></div>`:''}
+ </section>`;
+ const q=$('#crQ'); q.addEventListener('input',()=>{CR.q=q.value;CR.page=1;const pos=q.selectionStart;renderCredSerpro();const n=$('#crQ');n.focus();n.setSelectionRange(pos,pos)});
+}
+function renderCredAA(){
+ const list=crRegular().slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')),A=CRED.aa,n=list.filter(c=>A[c.id]).length;
+ $('#credBody').innerHTML=`
+ <div class="cx-g4">
+  <div class="cx-kpi dark"><small>Empresas do regime regular</small><b>${fmt(list.length)}</b><span>Lucro Real e Lucro Presumido</span></div>
+  <div class="cx-kpi"><small>Com credencial</small><b style="color:#025159">${fmt(n)}</b><span>sincronização habilitada</span></div>
+  <div class="cx-kpi"><small>Sem credencial</small><b style="color:#D6225A">${fmt(list.length-n)}</b><span>apuração assistida indisponível no Argos</span></div>
+  <div class="cx-kpi"><small>Limite por credencial</small><b>4 / dia</b><span>solicitações por API</span></div>
+ </div>
+ <div class="cx-gw">
+  <section class="panel sn-card"><div class="panel-head"><h2>Como gerar a credencial</h2></div>
+   <ol style="margin:4px 0 0 18px;font-size:13px;line-height:1.7;color:var(--ink2)">
+    <li>Acesse o portal <b>Tributação sobre Consumo</b> ou o <b>Serviços da Receita Federal</b> com a conta gov.br.</li>
+    <li>Se for procurador, represente antes a empresa (CNPJ matriz) no portal.</li>
+    <li>Use o serviço <b>Gerar Credencial de Acesso</b> e copie o par de chaves (identificador e chave de acesso).</li>
+    <li>Cole as chaves aqui, por empresa. Gerar um novo par invalida o anterior.</li>
+   </ol>
+   <p class="sn-note">As consultas são assíncronas: o Argos pede, recebe um tíquete e baixa o arquivo JSON quando a Receita conclui (até 4 horas). O aviso de conclusão chega pelo webhook do escritório.</p></section>
+  <section class="panel sn-card"><div class="panel-head"><h2>Webhook do escritório</h2></div>
+   <div class="cx-f"><label for="aaHook">URL HTTPS para aviso de conclusão</label><input id="aaHook" value="https://hooks.argos.app/cbs/escritorio"><small>Opcional. Sem webhook, o Argos consulta a situação da solicitação periodicamente.</small></div>
+   <div class="sn-foot" style="margin-top:auto"><span class="sn-pill ok">Ativo</span><button class="sn-btn pri" data-cr="hook">Salvar</button></div></section>
+ </div>
+ <section class="panel" aria-label="Credenciais por empresa"><div class="panel-head"><h2>Credenciais por empresa</h2></div>
+  <div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Regime</th><th>Identificador (Client ID)</th><th>Chave de acesso</th><th>Ambiente</th><th>Gerada por</th><th>Situação</th><th></th></tr></thead><tbody>
+  ${list.map(c=>{const a=A[c.id];return `<tr><td><b>${c.name}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${c.cnpj}</span></td><td>${c.regime}</td>
+   <td class="mono" style="font-size:11.5px">${a?a.clientId:'—'}</td><td>${a?'••••••••':'—'}</td><td>${a?(a.ambiente==='beta'?'Produção (beta)':'Produção restrita'):'—'}</td><td style="font-size:12px">${a?a.geradoPor+'<br><span style="color:var(--muted)">'+crDate(a.geradoEm)+'</span>':'—'}</td>
+   <td>${a?'<span class="sn-pill ok">Habilitada</span>':'<span class="sn-pill w">Não informada</span>'}</td>
+   <td><button class="sn-btn ${a?'':'pri'}" data-cr="aaedit:${c.id}">${a?'Editar':'Informar'}</button></td></tr>`}).join('')}
+  </tbody></table></div></section>`;
+}
+function crDrawerAA(id){
+ const c=DOC_ALL.find(x=>x.id===id),a=CRED.aa[id]||{};
+ openDrawer({icon:'<span style="color:#fff">'+SICO.shield+'</span>',bg:'#00202D',title:'Credencial da Apuração Assistida',sub:c.name+' · CNPJ matriz '+c.cnpj,
+  html:`<div class="cx-form" style="grid-template-columns:1fr">
+   <div class="cx-f"><label for="aaCid">Identificador (Client ID)</label><input id="aaCid" value="${a.clientId||''}" placeholder="Copie do portal da Receita"></div>
+   <div class="cx-f"><label for="aaSec">Chave de acesso (Client Secret)</label><input id="aaSec" type="password" value="${a.secret?'••••••••••••':''}" autocomplete="new-password"></div>
+   <div class="cx-f"><label for="aaAmb">Ambiente</label><select id="aaAmb"><option value="beta" ${a.ambiente!=='restrita'?'selected':''}>Produção (beta)</option><option value="restrita" ${a.ambiente==='restrita'?'selected':''}>Produção restrita (testes)</option></select></div>
+   <div class="cx-f"><label for="aaPor">Gerada por</label><select id="aaPor"><option ${a.geradoPor!=='Contribuinte'?'selected':''}>Procurador (escritório)</option><option ${a.geradoPor==='Contribuinte'?'selected':''}>Contribuinte</option></select><small>A credencial é da relação contribuinte–procurador quando gerada pelo escritório.</small></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="sn-btn pri" data-cr="aasave:${id}">Salvar e testar</button>${a.clientId?`<button class="sn-btn" data-cr="aadel:${id}">Remover</button>`:''}</div>
+  <p class="sn-note">O Argos obtém um token com estas chaves a cada sincronização. Em produção, a chave fica criptografada no backend.</p>`});
+}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-crmode]');if(!s)return;const x=CRED.serpro.empresas[s.dataset.crmode];x.modo=s.value;if(s.value==='ind'&&!x.ind)x.ind={cert:null};crSave();renderCredSerpro();toast('Forma de acesso atualizada.')});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-cr]');if(!b||b.disabled)return;const [a,p]=b.dataset.cr.split(':');
+ if(a==='tab'){CR.tab=p;CR.page=1;renderCredSerpro()}
+ else if(a==='pg'){CR.page=+p;renderCredSerpro()}
+ else if(a==='save'){const E=CRED.serpro.escritorio;E.cnpj=$('#crCnpj').value;E.ambiente=$('#crAmb').value;E.ck=$('#crCk').value;crSave();toast('Credencial do escritório salva.')}
+ else if(a==='test') toast('Conexão com o Integra Contador validada: token OAuth emitido e certificado aceito (demonstração).');
+ else if(a==='cert') toast('Selecione o arquivo .pfx/.p12 e informe a senha — o Argos lê a validade e guarda o certificado no cofre (demonstração).');
+ else if(a==='indcert'){const x=CRED.serpro.empresas[p];x.ind={cert:'e-CNPJ_'+p+'.pfx',validade:'2027-11-30'};crSave();renderCredSerpro();toast('Certificado da empresa registrado (demonstração).')}
+ else if(a==='chk'){const x=CRED.serpro.empresas[p];x.proc={status:'ativa',validade:'2027-12-31',servicos:['PGDAS-D','DCTFWeb','PARCSN']};crSave();renderCredSerpro();toast('Procuração localizada no e-CAC e ativa (demonstração).')}
+ else if(a==='hook') toast('Webhook salvo.');
+ else if(a==='aaedit') crDrawerAA(p);
+ else if(a==='aasave'){const cid=$('#aaCid').value.trim();if(!cid){toast('Informe o identificador.');return}CRED.aa[p]={clientId:cid,secret:true,ambiente:$('#aaAmb').value,geradoPor:$('#aaPor').value,geradoEm:new Date().toISOString().slice(0,10),webhook:'https://hooks.argos.app/cbs/escritorio'};crSave();closeDrawer();renderCredAA();toast('Credencial salva e token obtido com sucesso (demonstração).')}
+ else if(a==='aadel'){delete CRED.aa[p];crSave();closeDrawer();renderCredAA();toast('Credencial removida.')}
+});
+
+/* ================= APURAÇÃO ASSISTIDA DA CBS ================= */
+/* Base: APIs de Apuração Assistida da CBS (docs.receitafederal.gov.br/apuracao-cbs): consultas assíncronas e incrementais de débitos, créditos,
+   pagamentos (PCONT e RAD) e recolhimentos como adquirente; situação da solicitação; geração de DARF (RAD e PCONT). Nomes de campos ilustrativos. */
+const AA_PERS=['2026-12','2026-11','2026-10','2026-09','2026-08'];
+const AA_VEM={'2026-08':'ago26','2026-09':'set26','2026-10':'out26','2026-11':'nov26','2026-12':'dez26'};
+const AA={emp:null,per:'2026-11',tab:'deb',sit:'all'};
+const AA_KEY='argos.aa.v1';
+let AA_DB=(()=>{try{return JSON.parse(localStorage.getItem(AA_KEY)||'null')||{}}catch(e){return {}}})();
+const aaSave=()=>{try{localStorage.setItem(AA_KEY,JSON.stringify(AA_DB))}catch(e){}};
+const AA_API=[{k:'deb',n:'Débitos',svc:'Consultar débitos (CBS)'},{k:'cred',n:'Créditos',svc:'Consultar créditos (CBS)'},{k:'pag',n:'Pagamentos',svc:'Consultar pagamentos (PCONT/RAD)'},{k:'rec',n:'Recolhimentos',svc:'Consultar recolhimentos (RAD)'}];
+const AA_SIT={DEVEDOR:['dev','Devedor'],EXTINTO_PAGAMENTO:['ext','Extinto · pagamento'],EXTINTO_SPLIT:['ext','Extinto · split payment'],EXTINTO_RAD:['ext','Extinto · recolhido pelo adquirente'],SUSPENSO:['sus','Suspenso'],CANCELADO:['can','Cancelado'],
+ APROPRIADO:['apr','Apropriado'],CONDICIONADO:['cond','Condicionado à extinção do débito do fornecedor']};
+/* Monta o retorno da API a partir dos documentos (amostra do Argos para as empresas de demonstração; série sintética para as demais) */
+function aaData(c,k){
+ let docs=VE_DOCS.filter(d=>d.idx===c.idx&&d.month===AA_VEM[k]);
+ const R=mulberry32(snHash('aa'+c.id+k));
+ if(!docs.length){ /* empresas fora da amostra: série sintética */
+  const n=14+Math.floor(R()*10);docs=Array.from({length:n},(_,i)=>{const dir=i%3===2?'e':'s',v=Math.round((1500+R()*42000)*100)/100,cbs=Math.round(v*.009*100)/100,f=R();
+   return {id:'S'+c.idx+k+i,dir,modelo:dir==='s'?(R()<.5?'NF-e':'NFS-e'):'NF-e',num:String(2000+i*7),dia:1+Math.floor(R()*27),partner:dir==='s'?'Cliente '+(i+1):'Fornecedor '+(i+1),valor:v,cbs,cbsRec:cbs,forma:f<.55?'EMITENTE':f<.8?'SPLIT_PAYMENT':f<.9?'RAD_ADQUIRENTE':'PENDENTE',lib:f<.8,chave:'3526 12'+String(c.idx).padStart(2,'0')+' '+String(i).padStart(4,'0')+' 5500 1000 0'+String(2000+i*7)+' 0001'};});
+ }
+ const deb=[],cred=[];
+ docs.forEach(d=>{
+  if(d.cbsRec==null) return;
+  const dt=k+'-'+String(d.dia||10).padStart(2,'0'),reg=k+'-'+String(Math.min(28,(d.dia||10)+1)).padStart(2,'0');
+  const base={chave:d.chave,tipoDocumento:d.modelo,numero:d.num,dataEmissao:dt,dataRegistro:reg,dataAtualizacao:reg,contraparte:d.partner||(d.pt&&d.pt.name)||'',valorOperacao:d.valor,valorCBS:d.cbsRec};
+  if(d.dir==='s'){
+   const sit=d.forma==='SPLIT_PAYMENT'?'EXTINTO_SPLIT':d.forma==='RAD_ADQUIRENTE'?'EXTINTO_RAD':d.forma==='PENDENTE'?'SUSPENSO':'DEVEDOR';
+   deb.push({...base,situacao:sit,valorExtinto:sit.startsWith('EXTINTO')?d.cbsRec:0,valorDevedor:sit==='DEVEDOR'?d.cbsRec:0});
+  } else {
+   const sit=d.lib||d.forma==='SPLIT_PAYMENT'||d.forma==='RAD_ADQUIRENTE'?'APROPRIADO':'CONDICIONADO';
+   cred.push({...base,situacao:sit,valorApropriado:sit==='APROPRIADO'?d.cbsRec:0,valorCondicionado:sit==='CONDICIONADO'?d.cbsRec:0,forma:d.forma});
+  }
+ });
+ const st=aaRec(c,k);
+ (st.rad||[]).forEach(r=>{const x=cred.find(y=>y.chave===r.chave);if(x&&x.situacao==='CONDICIONADO'){x.situacao='APROPRIADO';x.valorApropriado=x.valorCBS;x.valorCondicionado=0;x.rad=r.num}});
+ const sum=(a,f)=>Math.round(a.reduce((s,x)=>s+(x[f]||0),0)*100)/100;
+ const D={deb,cred,tDeb:sum(deb,'valorCBS'),tDev:sum(deb,'valorDevedor'),tExt:sum(deb,'valorExtinto'),tSus:sum(deb.filter(x=>x.situacao==='SUSPENSO'),'valorCBS'),tCred:sum(cred,'valorCBS'),tApr:sum(cred,'valorApropriado'),tCond:sum(cred,'valorCondicionado')};
+ D.saldo=Math.round((D.tDev-D.tApr)*100)/100;
+ D.pag=(st.pcont||[]).map(p=>({tipo:'PCONT',num:p.num,valor:p.valor,data:p.ts})).concat((st.rad||[]).map(r=>({tipo:'RAD',num:r.num,valor:r.valor,data:r.ts})));
+ return D;
+}
+const aaRec=(c,k)=>{const key=c.id+'|'+k;return AA_DB[key]||(AA_DB[key]={sync:{},pcont:[],rad:[],ajuste:null})};
+function aaPrazos(k){
+ const n=snMk(k,1),y=+n.slice(0,4),m=+n.slice(5)-1;
+ const last=new Date(y,m+1,0);while(last.getDay()===0||last.getDay()===6)last.setDate(last.getDate()-1);
+ return {apres:new Date(y,m,15),ajuste:last};
+}
+function openAA(empId){
+ crSeed(); const e=$('#aaEmp'),p=$('#aaPer');const list=crRegular().slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ if(!e.options.length){e.innerHTML=list.map(c=>`<option value="${c.id}">${c.name} — ${c.cnpj}</option>`).join('');p.innerHTML=AA_PERS.map(k=>`<option value="${k}">${snPerLbl(k)}${k==='2026-12'?' (em curso)':''}</option>`).join('');
+  e.addEventListener('change',()=>{AA.emp=e.value;renderAA()});p.addEventListener('change',()=>{AA.per=p.value;renderAA()});}
+ if(empId) AA.emp=empId; if(!AA.emp) AA.emp=(list.find(c=>crAA(c.id)&&c.idx<8)||list.find(c=>crAA(c.id))||list[0]).id;
+ e.value=AA.emp;p.value=AA.per; showView('viewAA'); renderAA();
+}
+function aaSyncCard(c,k){
+ const st=aaRec(c,k),today=new Date().toISOString().slice(0,10);
+ return `<div class="cx-sync">${AA_API.map(a=>{const s=st.sync[a.k];const used=(st.sync['q'+a.k]||{})[today]||0;
+  return `<div class="cx-api"><b>${a.n}</b><code>${a.svc}</code>${s?(s.status==='proc'?`<small>Tíquete ${s.ticket}<br><span style="color:#9a5a00;font-weight:700">Processando…</span></small>`:`<small>Concluída em ${fmtDT(s.done)}<br>${fmt(s.n)} registro(s) · tíquete ${s.ticket}</small>`):'<small>Nunca sincronizado neste período</small>'}
+   <div class="cx-quota" title="${used} de 4 solicitações hoje">${[0,1,2,3].map(i=>`<i class="${i<used?'u':''}"></i>`).join('')}</div></div>`}).join('')}</div>`;
+}
+function renderAA(){
+ const c=DOC_ALL.find(x=>x.id===AA.emp),k=AA.per,cr=crAA(c.id),pz=aaPrazos(k);
+ $('#aaCtx').innerHTML=`<b>${c.regime}</b> · CNPJ matriz ${c.cnpj}<br>Apresentação até <b>${snDt(pz.apres)}</b> · ajustes até <b>${snDt(pz.ajuste)}</b>`;
+ if(!cr){$('#aaBody').innerHTML=`<section class="panel"><div class="cx-empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#D6225A" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>Credencial da Apuração Assistida não informada</h3><p>Para sincronizar débitos, créditos, pagamentos e recolhimentos da CBS desta empresa, informe o identificador e a chave de acesso gerados no portal da Receita Federal pelo contribuinte ou pelo procurador (CNPJ matriz).</p><button class="sn-btn pri lg" data-aa="cred:${c.id}">Informar credencial</button></div></section>`;return}
+ const st=aaRec(c,k),synced=AA_API.some(a=>st.sync[a.k]&&st.sync[a.k].status==='done');
+ const D=aaData(c,k),test=k.startsWith('2026');
+ const pc=st.pcont.slice(-1)[0];
+ const syncPanel=`<section class="panel sn-card" aria-label="Sincronização"><div class="panel-head"><div><h2>Sincronização com a Receita</h2><p class="sn-sub" style="margin:2px 0 0">Credencial ${cr.clientId} · ${cr.ambiente==='beta'?'Produção (beta)':'Produção restrita'} · consultas incrementais</p></div><div class="sp"><button class="sn-btn pri" data-aa="sync" ${AA.busy?'disabled':''}>${AA.busy?'<span class="sn-spin"></span> Aguardando a Receita…':'Sincronizar agora'}</button></div></div>${aaSyncCard(c,k)}
+  <p class="sn-note">Cada API aceita até 4 solicitações por dia por credencial. A Receita devolve um tíquete, processa em até 4 horas e avisa pelo webhook; o arquivo JSON fica disponível por 48 horas.</p></section>`;
+ if(!synced){$('#aaBody').innerHTML=syncPanel+`<section class="panel"><div class="cx-empty"><h3>Nenhum dado sincronizado para ${snPerLbl(k)}</h3><p>Clique em “Sincronizar agora” para solicitar à Receita os débitos, créditos, pagamentos e recolhimentos do período.</p></div></section>`;return}
+ const fil=AA.tab==='deb'?D.deb:D.cred,sits=[...new Set(fil.map(x=>x.situacao))],rows=fil.filter(x=>AA.sit==='all'||x.situacao===AA.sit);
+ const pzN=Date.now()<pz.apres.getTime()?'apres':Date.now()<=pz.ajuste.getTime()+864e5?'ajuste':'fim';
+ const radCand=D.cred.filter(x=>x.situacao==='CONDICIONADO');
+ const barsDeb=[['DEVEDOR',D.tDev,'#D6225A'],['Extinto (split, RAD, pagamento)',D.tExt,'#025159'],['SUSPENSO',D.tSus,'#FB9A1E']],mxD=Math.max(D.tDeb,1);
+ $('#aaBody').innerHTML=`
+ ${test?'<div class="sn-alert i">2026 é o ano de teste da CBS (0,90%): os valores são informativos e compensáveis com PIS/Cofins. Os DARF são gerados em modo de simulação.</div>':''}
+ <div class="cx-g4">
+  <div class="cx-kpi"><small>Débitos de CBS</small><b>${brl2(D.tDeb)}</b><span>${fmt(D.deb.length)} documento(s) de saída</span></div>
+  <div class="cx-kpi"><small>Créditos apropriados</small><b style="color:#025159">${brl2(D.tApr)}</b><span>${brl2(D.tCond)} condicionados</span></div>
+  <div class="cx-kpi"><small>Débitos já extintos</small><b>${brl2(D.tExt)}</b><span>split payment, RAD e pagamentos</span></div>
+  <div class="cx-kpi dark"><small>Saldo apurado pela Receita</small><b>${brl2(Math.abs(D.saldo))}</b><span>${D.saldo>0?'a pagar (PCONT)':'saldo credor para o próximo período'}</span></div>
+ </div>
+ <div class="cx-g2">
+  ${syncPanel}
+  <section class="panel sn-card" aria-label="Prazos e ações"><div class="panel-head"><h2>Prazos e ações do período</h2></div>
+   <div class="cx-timeline">
+    <div class="cx-tl done"><b>${snPerLbl(k)}</b><small>Operações do período</small></div>
+    <div class="cx-tl ${pzN==='apres'?'now':'done'}"><b>${snDt(pz.apres)}</b><small>Receita apresenta a apuração</small></div>
+    <div class="cx-tl ${pzN==='ajuste'?'now':pzN==='fim'?'done':''}"><b>${snDt(pz.ajuste)}</b><small>Prazo para confirmar ou ajustar</small></div>
+    <div class="cx-tl ${pc?'done':''}"><b>${pc?'DARF gerado':'Pagamento'}</b><small>${pc?'PCONT nº '+pc.num:'Saldo devedor via DARF (PCONT)'}</small></div>
+   </div>
+   <div class="sn-status" style="margin-top:16px">
+    <div class="sn-st ${pc?'ok':D.saldo>0?'pend':''}"><h4>${pc?'✓ DARF de pagamento gerado':'Pagamento como contribuinte (PCONT)'}</h4><p>${pc?`${brl2(pc.valor)} · gerado em ${fmtDT(pc.ts)}`:D.saldo>0?`Saldo devedor de ${brl2(D.saldo)} após créditos apropriados.`:'Sem saldo devedor no período.'}</p><div class="acts">${pc?snFileBtn(pc.file,'DARF PCONT'):`<button class="sn-btn amb" data-aa="pcont" ${D.saldo>0?'':'disabled'}>Gerar DARF PCONT</button>`}</div></div>
+    <div class="sn-st ${radCand.length?'pend':'ok'}"><h4>Recolhimento como adquirente (RAD)</h4><p>${radCand.length?`${radCand.length} crédito(s) condicionado(s) — ${brl2(D.tCond)}. Recolher a CBS do fornecedor libera o crédito.`:'Nenhum crédito condicionado aguardando RAD.'}</p><div class="acts">${radCand.length?`<button class="sn-btn amb" data-aa="tab:cred|CONDICIONADO">Selecionar créditos</button>`:''}${(st.rad||[]).length?`<span class="sn-pill ok">${st.rad.length} DARF RAD gerado(s)</span>`:''}</div></div>
+   </div>
+   <p class="sn-note">Ajustes positivos e negativos são feitos no portal da Receita até o prazo. Sem manifestação, o saldo apresentado passa a ser considerado correto.</p></section>
+ </div>
+ <div class="cx-g2">
+  <section class="panel sn-card" aria-label="Débitos por situação"><div class="panel-head"><h2>Débitos por situação</h2></div>
+   <div class="cx-bars">${barsDeb.map(([s,v,col])=>`<div class="cx-bar"><span>${AA_SIT[s]?AA_SIT[s][1]:s}</span><span class="sn-track"><i style="width:${v/mxD*100}%;background:${col}"></i></span><span class="v">${brl2(v)}</span></div>`).join('')}</div>
+   <p class="sn-note">Origem: documentos fiscais emitidos no período e registrados na Receita.</p></section>
+  <section class="panel sn-card" aria-label="Conferência com o Argos"><div class="panel-head"><h2>Conferência com os XMLs do Argos</h2></div>
+   ${aaConcil(c,k,D)}</section>
+ </div>
+ <section class="panel" aria-label="Registros">
+  <div class="cx-tabs">${[['deb','Débitos ('+D.deb.length+')'],['cred','Créditos ('+D.cred.length+')'],['pag','Pagamentos e recolhimentos ('+D.pag.length+')']].map(([t,l])=>`<button class="${AA.tab===t?'on':''}" data-aa="tab:${t}|all">${l}</button>`).join('')}</div>
+  ${AA.tab==='pag'?aaPagTable(D):`<div class="cx-seg" style="margin-bottom:10px"><button class="${AA.sit==='all'?'on':''}" data-aa="tab:${AA.tab}|all">Todas</button>${sits.map(s=>`<button class="${AA.sit===s?'on':''}" data-aa="tab:${AA.tab}|${s}">${AA_SIT[s][1].split(' · ')[0].split(' à ')[0]}</button>`).join('')}</div>
+  <div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Documento</th><th>Chave de acesso</th><th>${AA.tab==='deb'?'Destinatário':'Fornecedor'}</th><th>Emissão</th><th>Registro</th><th class="n">Valor da operação</th><th class="n">CBS</th><th>Situação</th>${AA.tab==='cred'?'<th></th>':''}</tr></thead><tbody>
+  ${rows.map(x=>`<tr><td><b>${x.tipoDocumento}</b><br><span style="color:var(--muted);font-size:11.5px">nº ${x.numero}</span></td><td class="mono" style="font-size:10.5px;white-space:normal;min-width:170px">${x.chave}</td><td style="white-space:normal">${x.contraparte}</td><td>${crDate(x.dataEmissao)}</td><td>${crDate(x.dataRegistro)}</td><td class="n">${brl2(x.valorOperacao)}</td><td class="n">${brl2(x.valorCBS)}</td><td><span class="cx-st ${AA_SIT[x.situacao][0]}">${AA_SIT[x.situacao][1].replace('Condicionado à extinção do débito do fornecedor','Condicionado')}</span>${x.rad?'<br><span style="font-size:11px;color:var(--muted)">RAD '+x.rad+'</span>':''}</td>${AA.tab==='cred'?`<td>${x.situacao==='CONDICIONADO'?`<button class="sn-btn amb" data-aa="rad:${x.chave}">Gerar DARF RAD</button>`:''}</td>`:''}</tr>`).join('')||'<tr><td colspan="9" style="color:var(--muted)">Nenhum registro nesta situação.</td></tr>'}
+  </tbody></table></div>`}
+ </section>`;
+}
+function aaConcil(c,k,D){
+ const argos=VE_DOCS.filter(d=>d.idx===c.idx&&d.month===AA_VEM[k]&&d.cbsArgos!=null);
+ if(!argos.length) return `<p class="sn-sub">Esta empresa não tem XMLs na amostra do Argos para ${snPerLbl(k)}. Com os XMLs capturados, o Argos confronta cada documento com a apuração da Receita.</p><div class="sn-alert w">Ausência de XML no Argos não significa ausência de débito: os valores acima são os registrados pela Receita.</div>`;
+ const only=D.deb.concat(D.cred).filter(x=>!argos.some(a=>a.chave===x.chave)).length;
+ const div=argos.filter(a=>a.cbsRec!=null&&Math.abs(a.cbsArgos-a.cbsRec)>.01);
+ const ok=argos.length-div.length;
+ return `<div class="cx-bars">
+  <div class="cx-bar"><span>Iguais à Receita</span><span class="sn-track"><i style="width:${ok/argos.length*100}%;background:#025159"></i></span><span class="v">${fmt(ok)} doc.</span></div>
+  <div class="cx-bar"><span>CBS divergente</span><span class="sn-track"><i style="width:${div.length/argos.length*100}%;background:#D6225A"></i></span><span class="v">${fmt(div.length)} doc.</span></div>
+  <div class="cx-bar"><span>Só na Receita</span><span class="sn-track"><i style="width:${Math.min(100,only/argos.length*100)}%;background:#FB9A1E"></i></span><span class="v">${fmt(only)} doc.</span></div></div>
+  <p class="sn-note">O detalhe documento a documento fica na Inteligência Fiscal, visão por empresa.</p><div><button class="sn-btn" data-aa="intel">Abrir na Inteligência Fiscal</button></div>`;
+}
+function aaPagTable(D){
+ return D.pag.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Tipo</th><th>Documento</th><th>Gerado em</th><th class="n">Valor</th></tr></thead><tbody>${D.pag.map(p=>`<tr><td><span class="sn-pill">${p.tipo==='PCONT'?'Pagamento do contribuinte (PCONT)':'Recolhimento como adquirente (RAD)'}</span></td><td class="mono" style="font-size:11.5px">${p.num}</td><td>${fmtDT(p.data)}</td><td class="n">${brl2(p.valor)}</td></tr>`).join('')}</tbody></table></div>`
+  :'<div class="empty-note">Nenhum pagamento ou recolhimento registrado neste período.</div>';
+}
+function aaDarf(c,k,tipo,valor,ref){
+ const num=(tipo==='PCONT'?'PC':'RA')+String(snHash(c.id+k+tipo+Date.now())).padStart(10,'0');
+ const venc=aaPrazos(k).ajuste;
+ const file=snStoreFile(tipo==='PCONT'?'darf_pcont':'darf_rad',{nome:c.name,cnpj:c.cnpj,cnpjD:c.cnpj.replace(/\D/g,''),id:c.id,modalidade:c.regime},k,(tipo==='PCONT'?'darf_pcont_':'darf_rad_')+c.cnpj.replace(/\D/g,'')+'_'+snPa(k)+'.pdf',
+  snPdfDoc('DARF CBS - '+(tipo==='PCONT'?'Pagamento como contribuinte':'Recolhimento como adquirente'),'Simulação - ano de teste da CBS',{nome:c.name,cnpj:c.cnpj,modalidade:c.regime},k,[{h:'Documento de arrecadação'},['Número',num],['Tipo',tipo],['Período de apuração',snPerLbl(k)],...(ref?[['Documento de referência',ref]]:[]),['Vencimento',snDt(venc)],['Valor',brl2(valor)]]),{num});
+ snSave(); return {num,valor,ts:Date.now(),file,chave:ref};
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-aa]');if(!b||b.disabled)return;const [a,p]=b.dataset.aa.split(':');const c=DOC_ALL.find(x=>x.id===AA.emp),k=AA.per;
+ if(a==='cred'){openCred('aa');setTimeout(()=>crDrawerAA(p),50)}
+ else if(a==='sync'){const st=aaRec(c,k),today=new Date().toISOString().slice(0,10);
+  if(AA_API.some(x=>((st.sync['q'+x.k]||{})[today]||0)>=4)){toast('Limite de 4 solicitações por dia atingido para esta credencial.');return}
+  AA_API.forEach(x=>{const q=st.sync['q'+x.k]=st.sync['q'+x.k]||{};q[today]=(q[today]||0)+1;st.sync[x.k]={ticket:'TQ'+String(snHash(x.k+c.id+Date.now())).slice(0,8),status:'proc',req:Date.now()}});
+  AA.busy=true;renderAA();
+  setTimeout(()=>{const D=aaData(c,k);AA_API.forEach(x=>{const s=st.sync[x.k];s.status='done';s.done=Date.now();s.n=x.k==='deb'?D.deb.length:x.k==='cred'?D.cred.length:x.k==='pag'?D.pag.length:(st.rad||[]).length});AA.busy=false;aaSave();renderAA();toast('Apuração assistida sincronizada: arquivos JSON processados.')},1600)}
+ else if(a==='tab'){const [t,s]=p.split('|');AA.tab=t;AA.sit=s||'all';renderAA();if(s&&s!=='all')setTimeout(()=>{const el=document.querySelector('#aaBody .cx-tabs');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+ else if(a==='pcont'){const D=aaData(c,k);const r=aaDarf(c,k,'PCONT',D.saldo);aaRec(c,k).pcont.push(r);aaSave();renderAA();toast('DARF PCONT gerado (simulação).')}
+ else if(a==='rad'){const D=aaData(c,k),x=D.cred.find(y=>y.chave===p);const r=aaDarf(c,k,'RAD',x.valorCBS,x.chave);aaRec(c,k).rad.push(r);aaSave();renderAA();toast('DARF RAD gerado — o crédito passa a ser apropriado após o pagamento (simulação).')}
+ else if(a==='intel'){intF.empresa=c.id;intF.periodo=AA_VEM[k]||'dez26';openIntelPanel()}
+});
+/* Demonstração: períodos de Out e Nov já sincronizados para as empresas com credencial */
+function aaSeed(){
+ if(AA_DB.seeded) return; crSeed();
+ Object.keys(CRED.aa).forEach(id=>{const c=DOC_ALL.find(x=>x.id===id);['2026-10','2026-11'].forEach(k=>{const st=aaRec(c,k),D=aaData(c,k),t=new Date(+snMk(k,1).slice(0,4),+snMk(k,1).slice(5)-1,16,7,30).getTime();
+  AA_API.forEach(x=>st.sync[x.k]={ticket:'TQ'+String(snHash(x.k+id+k)).slice(0,8),status:'done',req:t-3*36e5,done:t,n:x.k==='deb'?D.deb.length:x.k==='cred'?D.cred.length:0});});});
+ AA_DB.seeded=1; aaSave();
+}
+
+/* ================= CALCULADORA DA REFORMA ================= */
+/* Base: Calculadora de Tributos da RFB (POST /calculadora/regime-geral; dados abertos de alíquotas, cClassTrib e versão da base).
+   Saída no leiaute do grupo IBSCBS (gIBSCBS, gIBSUF, gIBSMun, gCBS, gRed) e totais IBSCBSTot. Neste protótipo o motor é simulado no navegador. */
+const CALC_MUN=[[3550308,'São Paulo','SP'],[3304557,'Rio de Janeiro','RJ'],[3106200,'Belo Horizonte','MG'],[4106902,'Curitiba','PR'],[4314902,'Porto Alegre','RS'],[2927408,'Salvador','BA'],[5300108,'Brasília','DF']];
+/* Alíquotas por ano do fato gerador: 2026 teste; 2027+ com alíquotas de referência estimadas (sujeitas à fixação oficial) */
+function calcAliq(ano){
+ if(ano<=2026) return {cbs:.9,ibsUF:.1,ibsMun:0,ref:false};
+ const CBSR=8.8,IBSR=17.7,uf=IBSR*.6,mun=IBSR*.4;
+ if(ano<=2028) return {cbs:CBSR-.1,ibsUF:.05,ibsMun:.05,ref:true};
+ const f={2029:.1,2030:.2,2031:.3,2032:.4}[ano]||1;
+ return {cbs:CBSR,ibsUF:Math.round(uf*f*100)/100,ibsMun:Math.round(mun*f*100)/100,ref:true};
+}
+const CALC={emp:null,per:'2026-11',dt:'2026-11-15',mun:3550308,items:[{ncm:'34022000',desc:'Detergente líquido 500 ml',cc:'000001',base:1000},{ncm:'19059090',desc:'Biscoito recheado',cc:'200034',base:600}],res:null,src:''};
+const CALC_PERS=['2026-12','2026-11','2026-10','2026-09','2026-08','2027-01','2028-01','2029-01','2030-01','2031-01','2032-01','2033-01'];
+const calcPerLbl=k=>k>'2026-12'?'Jan/'+k.slice(0,4)+' (simulação)':snPerLbl(k);
+const calcMunOf=c=>CALC_MUN[[0,0,1,0,2,3,0,4,5,6][c.idx%10]][0];
+const calcLastDay=k=>new Date(+k.slice(0,4),+k.slice(5),0).getDate();
+function calcSetEmp(id){
+ const c=DOC_ALL.find(x=>x.id===id); CALC.emp=id; CALC.mun=calcMunOf(c); CALC.src='';
+ const d=VE_DOCS.find(x=>x.idx===c.idx&&x.month===AA_VEM[CALC.per]&&x.items&&x.items.length);
+ if(d){ CALC.items=d.items.map(it=>({ncm:it.isService?(it.nbs||'1.0101.10.00'):it.ncm,desc:it.d,cc:CCLASS[it.cc]?it.cc:'000001',base:it.base})); CALC.src=d.id; CALC.dt=CALC.per+'-'+String(Math.min(d.dia||15,calcLastDay(CALC.per))).padStart(2,'0'); }
+}
+function calcSetPer(k){ CALC.per=k; const day=Math.min(+(CALC.dt.slice(8,10))||15,calcLastDay(k)); CALC.dt=k+'-'+String(day).padStart(2,'0'); }
+function openCalc(){
+ const e=$('#calcEmp'),p=$('#calcPer');
+ if(!e.options.length){
+  e.innerHTML=DOC_ALL.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(c=>`<option value="${c.id}">${c.name} — ${c.cnpj}</option>`).join('');
+  p.innerHTML=CALC_PERS.map(k=>`<option value="${k}">${calcPerLbl(k)}</option>`).join('');
+  e.addEventListener('change',()=>{calcSetEmp(e.value);calcRun();renderCalc()});
+  p.addEventListener('change',()=>{calcSetPer(p.value);calcRun();renderCalc()});
+ }
+ if(!CALC.emp){ const c=DOC_ALL.find(x=>x.idx===1)||DOC_ALL[0]; calcSetEmp(c.id); calcRun(); }
+ e.value=CALC.emp; p.value=CALC.per;
+ showView('viewCalc'); renderCalc();
+}
+function calcRun(){
+ const ano=+CALC.dt.slice(0,4),al=calcAliq(ano),objs=[],tot={vBC:0,vIBSUF:0,vIBSMun:0,vCBS:0};
+ CALC.items.forEach((it,i)=>{
+  const cc=CCLASS[it.cc]||['','Tributação integral',0,0],rI=+cc[2]||0,rC=+cc[3]||0,b=Math.round((+it.base||0)*100)/100;
+  const eUF=al.ibsUF*(1-rI/100),eMun=al.ibsMun*(1-rI/100),eC=al.cbs*(1-rC/100);
+  const vUF=Math.round(b*eUF)/100,vMun=Math.round(b*eMun)/100,vC=Math.round(b*eC)/100;
+  tot.vBC+=b;tot.vIBSUF+=vUF;tot.vIBSMun+=vMun;tot.vCBS+=vC;
+  const g=(p,r,e)=>r?{gRed:{pRedAliq:+r.toFixed(4),pAliqEfet:+e.toFixed(4)}}:{};
+  objs.push({nObj:i+1,tribCalc:{IBSCBS:{CST:it.cc.slice(0,3),cClassTrib:it.cc,gIBSCBS:{vBC:b,gIBSUF:{pIBSUF:al.ibsUF,...g(al.ibsUF,rI,eUF),vIBSUF:vUF},gIBSMun:{pIBSMun:al.ibsMun,...g(al.ibsMun,rI,eMun),vIBSMun:vMun},vIBS:Math.round((vUF+vMun)*100)/100,gCBS:{pCBS:al.cbs,...g(al.cbs,rC,eC),vCBS:vC}}}},
+   memoriaCalculo:[`vBC = ${NF2.format(b)}`,`cClassTrib ${it.cc}: ${cc[1]}${rC||rI?` (redução CBS ${NF2.format(rC)}%, IBS ${NF2.format(rI)}%)`:''}`,`CBS = ${NF2.format(b)} × ${NF2.format(al.cbs)}%${rC?` × (1 − ${NF2.format(rC)}%)`:''} = ${NF2.format(vC)}`,`IBS UF = ${NF2.format(b)} × ${NF2.format(al.ibsUF)}%${rI?` × (1 − ${NF2.format(rI)}%)`:''} = ${NF2.format(vUF)}`,`IBS Mun = ${NF2.format(b)} × ${NF2.format(al.ibsMun)}%${rI?` × (1 − ${NF2.format(rI)}%)`:''} = ${NF2.format(vMun)}`]});
+ });
+ Object.keys(tot).forEach(x=>tot[x]=Math.round(tot[x]*100)/100);
+ const req={id:'argos-'+Date.now().toString(36),versao:'1.0.0',dhFatoGerador:CALC.dt+'T12:00:00-03:00',municipio:CALC.mun,uf:(CALC_MUN.find(m=>m[0]===CALC.mun)||[])[2],itens:CALC.items.map((it,i)=>({numero:i+1,[it.ncm.includes('.')?'nbs':'ncm']:it.ncm.replace(/\./g,''),cst:it.cc.slice(0,3),cClassTrib:it.cc,baseCalculo:+(+it.base).toFixed(2)}))};
+ const res={objetos:objs,total:{tribCalc:{IBSCBSTot:{vBCIBSCBS:tot.vBC,gIBS:{gIBSUF:{vDif:0,vDevTrib:0,vIBSUF:tot.vIBSUF},gIBSMun:{vDif:0,vDevTrib:0,vIBSMun:tot.vIBSMun},vIBS:Math.round((tot.vIBSUF+tot.vIBSMun)*100)/100,vCredPres:0,vCredPresCondSus:0},gCBS:{vDif:0,vDevTrib:0,vCBS:tot.vCBS,vCredPres:0,vCredPresCondSus:0}}}}};
+ CALC.res={req,res,tot,al,ano};
+}
+function calcTransicao(){
+ const anos=[2026,2027,2028,2029,2030,2031,2032,2033];
+ return anos.map(a=>{const al=calcAliq(a);let c=0,i=0;CALC.items.forEach(it=>{const cc=CCLASS[it.cc]||['','',0,0];const b=+it.base||0;c+=b*al.cbs*(1-(+cc[3]||0)/100)/100;i+=b*(al.ibsUF+al.ibsMun)*(1-(+cc[2]||0)/100)/100});return {a,c,i,ref:al.ref}});
+}
+function renderCalc(){
+ if(!CALC.res) calcRun();
+ const R=CALC.res,al=R.al,t=R.tot,ibs=t.vIBSUF+t.vIBSMun,trib=t.vCBS+ibs,mun=CALC_MUN.find(m=>m[0]===CALC.mun);
+ const ccOpts=sel=>Object.entries(CCLASS).map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${k} · ${String(v[0]).slice(0,70)}</option>`).join('');
+ const cE=DOC_ALL.find(x=>x.id===CALC.emp),isSN=/Simples/.test(cE.regime);
+ const samples=VE_DOCS.filter(d=>d.idx===cE.idx&&d.month===AA_VEM[CALC.per]&&d.items&&d.items.length).slice(0,20);
+ $('#calcCtx').innerHTML=`<b>${cE.regime}</b> · ${cE.sector} · ${mun[1]}/${mun[2]}<br>${samples.length?`${samples.length} XML(s) da empresa em ${calcPerLbl(CALC.per)} para preencher a operação`:`Sem XMLs da empresa na amostra para ${calcPerLbl(CALC.per)} — informe os itens manualmente`}`;
+ const tr=calcTransicao(),mx=Math.max(...tr.map(x=>x.c+x.i),1),W=560,H=150,bw=W/tr.length;
+ $('#calcBody').innerHTML=`
+ <div class="cx-gw">
+  <section class="panel sn-card" aria-label="Operação">
+   <div class="panel-head"><h2>Operação</h2><div class="sp"><select class="sn-in" id="calcSrc" aria-label="Preencher com um XML do Argos"><option value="">${samples.length?'Preencher com um XML da empresa…':'Sem XML da empresa no período'}</option>${samples.map(d=>`<option value="${d.id}" ${CALC.src===d.id?'selected':''}>${d.modelo} ${d.num} · ${d.dir==='s'?'saída':'entrada'} · ${d.partner} · ${brl2(d.valor)}</option>`).join('')}</select></div></div>
+   <div class="cx-form" style="margin-bottom:12px">
+    <div class="cx-f"><label for="calcDt">Data do fato gerador</label><input type="date" id="calcDt" value="${CALC.dt}" min="${CALC.per}-01" max="${CALC.per}-${String(calcLastDay(CALC.per)).padStart(2,'0')}"><small>Dentro do período selecionado</small></div>
+    <div class="cx-f"><label for="calcMun">Município do fato gerador</label><select id="calcMun">${CALC_MUN.map(m=>`<option value="${m[0]}" ${m[0]===CALC.mun?'selected':''}>${m[1]}/${m[2]} · ${m[0]}</option>`).join('')}</select></div>
+   </div>
+   <div style="overflow-x:auto"><table class="cx-items"><thead><tr><th style="width:110px">NCM / NBS</th><th style="min-width:180px">Descrição</th><th style="width:230px">cClassTrib</th><th class="n" style="width:120px">Base de cálculo</th><th style="width:34px"></th></tr></thead><tbody>
+   ${CALC.items.map((it,i)=>`<tr><td><input data-ci="${i}|ncm" value="${it.ncm}" aria-label="NCM ou NBS do item ${i+1}"></td><td><input data-ci="${i}|desc" value="${it.desc}" aria-label="Descrição do item ${i+1}"></td><td><select data-ci="${i}|cc" aria-label="cClassTrib do item ${i+1}">${ccOpts(it.cc)}</select></td><td><input data-ci="${i}|base" value="${NF2.format(it.base)}" inputmode="decimal" style="text-align:right" aria-label="Base do item ${i+1}"></td><td>${CALC.items.length>1?`<button class="cx-x" data-calc="del:${i}" aria-label="Remover item ${i+1}">✕</button>`:''}</td></tr>`).join('')}
+   </tbody></table></div>
+   <div class="sn-foot"><button class="sn-btn" data-calc="add">+ Adicionar item</button><div style="display:flex;gap:8px"><button class="sn-btn" data-calc="json">Ver requisição e retorno</button><button class="sn-btn pri lg" data-calc="run">Calcular</button></div></div>
+   <p class="sn-note" style="margin-top:auto;padding-top:10px">Entrada no padrão do <code>POST /calculadora/regime-geral</code>: data do fato gerador, município e, por item, NCM ou NBS, CST, cClassTrib e base de cálculo. O CST vem dos três primeiros dígitos do cClassTrib.</p>
+  </section>
+  <section class="panel sn-card" aria-label="Alíquotas vigentes"><div class="panel-head"><h2>Alíquotas vigentes</h2></div>
+   <p class="sn-sub">Dados abertos da calculadora para ${snDt(new Date(CALC.dt+'T12:00'))} em ${mun[1]}/${mun[2]}</p>
+   <div class="cx-rate"><span>CBS<small>União</small></span><b>${pct2(al.cbs)}</b></div>
+   <div class="cx-rate"><span>IBS estadual<small>${mun[2]}</small></span><b>${pct2(al.ibsUF)}</b></div>
+   <div class="cx-rate"><span>IBS municipal<small>${mun[1]}</small></span><b>${pct2(al.ibsMun)}</b></div>
+   <div class="cx-rate" style="border:0"><span><b style="font-size:13px">Total</b></span><b>${pct2(al.cbs+al.ibsUF+al.ibsMun)}</b></div>
+   ${isSN?`<div class="sn-alert i" style="margin-top:8px">Empresa do Simples Nacional: ${R.ano<=2026?'em 2026 a CBS e o IBS de teste não são cobrados do Simples.':'a CBS e o IBS são recolhidos no DAS, ou fora dele no Simples Híbrido.'} O cálculo abaixo mostra o regime geral — útil para o crédito do cliente que compra da empresa.</div>`:''}
+   ${al.ref?'<div class="sn-alert w" style="margin-top:auto">Ano com alíquotas de referência estimadas (8,80% CBS e 17,70% IBS) — sujeitas à fixação oficial.</div>':'<div class="sn-alert i" style="margin-top:auto">2026: ano de teste — CBS 0,90% e IBS 0,10%, compensáveis com PIS/Cofins.</div>'}
+   <p class="sn-note">Versão da base da calculadora: V0074 (simulada).</p></section>
+ </div>
+ <div class="cx-g4">
+  <div class="cx-kpi"><small>Base de cálculo</small><b>${brl2(t.vBC)}</b><span>${CALC.items.length} item(ns)</span></div>
+  <div class="cx-kpi"><small>CBS</small><b style="color:#025159">${brl2(t.vCBS)}</b><span>gCBS · vCBS</span></div>
+  <div class="cx-kpi"><small>IBS</small><b style="color:#CB2C92">${brl2(ibs)}</b><span>UF ${brl2(t.vIBSUF)} · Mun ${brl2(t.vIBSMun)}</span></div>
+  <div class="cx-kpi dark"><small>Total de CBS + IBS</small><b>${brl2(trib)}</b><span>carga efetiva ${pct2(t.vBC?trib/t.vBC*100:0)}</span></div>
+ </div>
+ <div class="cx-gw">
+  <section class="panel sn-card" aria-label="Resultado por item"><div class="panel-head"><h2>Resultado por item</h2></div>
+   <div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Item</th><th>CST · cClassTrib</th><th class="n">Base</th><th class="n">CBS</th><th class="n">IBS UF</th><th class="n">IBS Mun</th><th class="n">Alíq. efetiva</th></tr></thead><tbody>
+   ${R.res.objetos.map((o,i)=>{const g=o.tribCalc.IBSCBS.gIBSCBS,it=CALC.items[i],e=g.vBC?(g.gCBS.vCBS+g.vIBS)/g.vBC*100:0;return `<tr><td style="white-space:normal"><b>${it.desc}</b><br><span style="color:var(--muted);font-size:11.5px">${it.ncm}</span></td><td style="white-space:normal;font-size:12px">${o.tribCalc.IBSCBS.CST} · ${it.cc}<br><span style="color:var(--muted)">${(CCLASS[it.cc]||['',''])[1]}</span></td><td class="n">${brl2(g.vBC)}</td><td class="n">${brl2(g.gCBS.vCBS)}</td><td class="n">${brl2(g.gIBSUF.vIBSUF)}</td><td class="n">${brl2(g.gIBSMun.vIBSMun)}</td><td class="n">${pct2(e)}</td></tr>`}).join('')}
+   </tbody></table></div>
+   <details style="margin-top:12px"><summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#025159">Memória de cálculo</summary>${R.res.objetos.map((o,i)=>`<div class="cx-mem" style="margin-top:8px">Item ${i+1}\n${o.memoriaCalculo.join('\n')}</div>`).join('')}</details></section>
+  <section class="panel sn-card" aria-label="Transição 2026 a 2033"><div class="panel-head"><h2>Mesma operação na transição</h2></div>
+   <p class="sn-sub">CBS e IBS desta operação por ano do fato gerador (2027 em diante com alíquotas de referência estimadas)</p>
+   <svg viewBox="0 0 ${W} ${H+20}" width="100%" role="img" aria-label="CBS e IBS por ano de 2026 a 2033">${tr.map((x,i)=>{const hc=x.c/mx*H,hi=x.i/mx*H;return `<rect x="${i*bw+8}" y="${H-hc}" width="${bw-16}" height="${hc}" fill="#025159" opacity="${x.ref?.85:1}"><title>${x.a} · CBS ${brl2(x.c)}</title></rect><rect x="${i*bw+8}" y="${H-hc-hi}" width="${bw-16}" height="${hi}" fill="#CB2C92" opacity="${x.ref?.85:1}"><title>${x.a} · IBS ${brl2(x.i)}</title></rect><text x="${i*bw+bw/2}" y="${H+14}" font-size="11" text-anchor="middle" fill="${x.a===R.ano?'#D6225A':'#6b7a82'}" font-weight="${x.a===R.ano?700:400}">${x.a}</text>`}).join('')}</svg>
+   <div class="sn-leg"><span><i style="background:#025159"></i>CBS</span><span><i style="background:#CB2C92"></i>IBS</span></div>
+   <p class="sn-note" style="margin-top:auto">No Argos, a mesma regra confere o CBS/IBS destacado em cada item dos XMLs (DNA Fiscal e Inteligência Fiscal) e a CBS da Apuração Assistida.</p></section>
+ </div>`;
+ $('#calcDt').addEventListener('change',e=>{const v=e.target.value;CALC.dt=v&&v.slice(0,7)===CALC.per?v:CALC.dt;calcRun();renderCalc()});
+ $('#calcMun').addEventListener('change',e=>{CALC.mun=+e.target.value;calcRun();renderCalc()});
+ $('#calcSrc').addEventListener('change',e=>{const d=VE_DOCS.find(x=>x.id===e.target.value);CALC.src=e.target.value;if(d){CALC.items=d.items.map(it=>({ncm:it.isService?(it.nbs||'1.0101.10.00'):it.ncm,desc:it.d,cc:CCLASS[it.cc]?it.cc:'000001',base:it.base}));CALC.dt=CALC.per+'-'+String(Math.min(d.dia||10,calcLastDay(CALC.per))).padStart(2,'0')}calcRun();renderCalc();toast('Itens do XML carregados na calculadora.')});
+}
+document.addEventListener('change',e=>{const el=e.target.closest('[data-ci]');if(!el)return;const [i,f]=el.dataset.ci.split('|');const it=CALC.items[+i];it[f]=f==='base'?(parseFloat(el.value.replace(/\./g,'').replace(',','.'))||0):el.value;});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-calc]');if(!b)return;const [a,p]=b.dataset.calc.split(':');
+ if(a==='add'){CALC.items.push({ncm:'',desc:'Novo item',cc:'000001',base:0});renderCalc()}
+ else if(a==='del'){CALC.items.splice(+p,1);calcRun();renderCalc()}
+ else if(a==='run'){calcRun();renderCalc();toast('Cálculo concluído.')}
+ else if(a==='json'){calcRun();openDrawer({icon:'<span style="color:#fff">'+SICO.search+'</span>',bg:'#00202D',title:'Requisição e retorno',sub:'POST /calculadora/regime-geral',html:`<p class="sn-sub">Leiaute de saída no padrão do grupo IBSCBS dos documentos fiscais. Motor simulado neste protótipo.</p><h4 style="margin:6px 0;font-size:13px">Requisição</h4><pre class="sn-pre">${JSON.stringify(CALC.res.req,null,1)}</pre><h4 style="margin:12px 0 6px;font-size:13px">Retorno</h4><pre class="sn-pre">${JSON.stringify(CALC.res.res,null,1)}</pre>`})}
+});
+
+
+/* ================= RELATÓRIOS EXECUTIVOS — versão consolidada (dez/2026) =================
+   Mesmo leiaute aprovado (DNA e Inteligência Fiscal) aplicado a todos os relatórios, com os indicadores
+   atualizados das telas: Análise de Documentos, DNA Fiscal, Inteligência Fiscal, Impacto Econômico,
+   Apuração do Simples Nacional, Apuração Assistida/RAD e Split Payment. */
+function rxDelta(v, goodWhenUp, suffix, ref){
+  if (v==null || !isFinite(v)) return `<div class="d neu">— <span>${ref||"sem base comparável"}</span></div>`;
+  const cls = Math.abs(v)<0.005 ? "neu" : ((v>0)===goodWhenUp ? (v>0?"up-good":"dn-good") : (v>0?"up-bad":"dn-bad"));
+  return `<div class="d ${cls}">${v>0?"▲":v<0?"▼":"●"} ${rxSign(v)}${NF2.format(Math.abs(v))}${suffix||"%"} <span>${ref||""}</span></div>`;
+}
+const rxHL = items => `<div class="rx-hl">${items.map(([c,t,p])=>`<div style="--c:${c}"><small>${t}</small><p>${p}</p></div>`).join("")}</div>`;
+const rxCover = (h1,lead) => `<div><div class="rx-kick">Relatório executivo inteligente</div><div class="rx-h1">${h1}</div><p class="rx-lead">${lead}</p></div>`;
+const rxVerdict = t => `<div class="rx-verdict"><small>Parecer em destaque</small><p>${t}</p></div>`;
+const rxH2 = (n,t,lead) => `<div class="rx-h2"><span class="n">${n}</span>${t}</div>${lead?`<p class="rx-lead">${lead}</p>`:""}`;
+const rxShort = n => n.replace(/^Empresa /,"").replace(/ (Ltda\.|S\.A\.|Eireli)$/,"");
+const rxNum = v => NF2.format(v);
+const rxK = v => Math.abs(v)>=1000 ? compactValor(v) : brl2(v);
+function rxAnexo(kind, metod, rast, termos){
+  return `${rxH2("A","Anexo técnico — metodologia e rastreabilidade","Detalhamento para o contador: como cada indicador foi calculado, de onde vêm os dados e quais são os limites da análise.")}
+    <div class="rx-grid2"><div class="rx-tech">${metod.slice(0,Math.ceil(metod.length/2)).map(([h,p])=>`<h5>${h}</h5><p>${p}</p>`).join("")}</div><div class="rx-tech">${metod.slice(Math.ceil(metod.length/2)).map(([h,p])=>`<h5>${h}</h5><p>${p}</p>`).join("")}</div></div>
+    <div class="rx-card"><h4>Rastreabilidade</h4><div class="cs">Informações que fundamentam este relatório</div><table class="rx-tbl"><tbody>${rast.concat([["Emissão",`${RX.gen} · Plano ${PLAN_NAME[PLAN]} · dados demonstrativos do protótipo`]]).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join("")}</tbody></table></div>
+    ${termos?`<div class="rx-card"><h4>Termos utilizados</h4><div class="rx-tech" style="display:grid;grid-template-columns:1fr 1fr;gap:1mm 6mm;margin-top:1.6mm">${termos.map(([k,v])=>`<p><b>${k}</b> — ${v}</p>`).join("")}</div></div>`:""}`;
+}
+
+/* ---------- Configuração por relatório ---------- */
+const RXK = {
+  exec:{t:"Resumo executivo do Ritual",base:"4 dimensões do Ritual",scope:"cart",per:[["dez26","Dez/2026 · situação atual"]],ref:"situação do dia"},
+  docs:{t:"Análise de Documentos",base:"XMLs, consultas SEFAZ, fila de chaves e Argos Sync",scope:"both",per:[["nov26","Nov/2026"],["out26","Out/2026"],["set26","Set/2026"],["tri","Últimos 3 meses (Set a Nov/2026)"]],ref:"documentos do período"},
+  dna:{t:"DNA Fiscal",base:"XMLs e cadastros",scope:"both",per:[["mes","Nov/2026"],["tri","Últimos 3 meses (Out a Dez/2026)"],["sem6","Últimos 6 meses (Jul a Dez/2026)"]],ref:"documentos do período"},
+  intel:{t:"Inteligência Fiscal",base:"XMLs, regras tributárias e Painel de Riscos",scope:"both",per:[["dez26","Dez/2026"],["nov26","Nov/2026"],["out26","Out/2026"],["set26","Set/2026"],["ago26","Ago/2026"]],ref:"análise mensal"},
+  imp:{t:"Impacto Econômico",base:"XMLs, custos e preços das notas",scope:"both",per:[["12","Últimas 12 semanas"],["8","Últimas 8 semanas"],["4","Últimas 4 semanas"]],ref:"semanas do recorte"},
+  sn:{t:"Apuração do Simples Nacional",base:"XMLs, motor de classificação e Integra Contador",scope:"emp",filter:c=>/Simples/.test(c.regime),per:SN_PERS.map(k=>[k,snPerLbl(k)]),ref:"período de apuração"},
+  ref:{t:"Apuração Assistida da CBS e RAD",base:"API da Apuração Assistida e XMLs do Argos",scope:"both",filter:c=>!/Simples/.test(c.regime),per:AA_PERS.map(k=>[k,snPerLbl(k)+(k==="2026-12"?" (em curso)":"")]),ref:"período de apuração"},
+  split:{t:"Split Payment e o caixa da empresa",base:"XMLs, meios de pagamento e Apuração Assistida",scope:"emp",filter:c=>c.idx<8,per:[["nov26","Nov/2026 · último mês fechado"]],ref:"último mês fechado"},
+  cli:{t:"Relatório ao cliente",base:"Prioridades das 4 dimensões do Ritual",scope:"emp",per:[["nov26","Nov/2026"]],ref:"situação atual"}
+};
+Object.keys(RXK).forEach(k=>{ if(!RX.periodo[k]) RX.periodo[k]=RXK[k].per[0][0]; });
+RX.periodo.sn="2026-11"; RX.periodo.ref="2026-11";
+RX.periodo.dna = RX.periodo.dna||"tri"; RX.periodo.intel = RXK.intel.per.some(p=>p[0]===RX.periodo.intel)?RX.periodo.intel:"dez26";
+RX.emp = {};
+function rxPeriodLabel(kind){ const p=(RXK[kind]||RXK.dna).per.find(x=>x[0]===RX.periodo[kind]); return p?p[1]:""; }
+function rxIdBlock(kind){
+  const c = rxCompany(), K=RXK[kind];
+  if (c) return `<div class="rx-id">
+    <div><small>Empresa</small><b>${c.name}</b><span>CNPJ ${c.cnpj}</span></div>
+    <div><small>Regime</small><b>${c.regime}</b><span>${c.sector}</span></div>
+    <div><small>Período</small><b>${rxPeriodLabel(kind)}</b><span>Referência: ${K.ref}</span></div>
+    <div><small>Emissão</small><b>${RX.gen}</b><span>Plano ${PLAN_NAME[PLAN]}</span></div></div>`;
+  const list = K.filter?DOC_ALL.filter(K.filter):DOC_ALL;
+  const reg = ["Simples Nacional","Lucro Presumido","Lucro Real"].map(r=>list.filter(x=>x.regime===r).length);
+  return `<div class="rx-id">
+    <div><small>Abrangência</small><b>Carteira consolidada — ${list.length} empresas</b><span>${reg.map((n,i)=>n?`${n} ${["Simples Nacional","Lucro Presumido","Lucro Real"][i]}`:"").filter(Boolean).join(" · ")}</span></div>
+    <div><small>Responsável</small><b>Contador</b><span>Ritual Argos</span></div>
+    <div><small>Período</small><b>${rxPeriodLabel(kind)}</b><span>${K.ref}</span></div>
+    <div><small>Emissão</small><b>${RX.gen}</b><span>Plano ${PLAN_NAME[PLAN]}</span></div></div>`;
+}
+function rxPage(kind, body){
+  const c = rxCompany(), K=RXK[kind];
+  const list = K.filter?DOC_ALL.filter(K.filter):DOC_ALL;
+  return `<article class="rx-page">
+    <header><div class="rx-head"><span class="lg" role="img" aria-label="Argos"></span><span class="ttl"><b>Relatório Executivo · ${K.t}</b><span>${c?c.name+" · CNPJ "+c.cnpj:"Carteira consolidada · "+list.length+" empresas"}</span></span></div>
+    <div class="rx-sub"><span>Período: <b>${rxPeriodLabel(kind)}</b></span><span>Emitido em <b>${RX.gen}</b></span><span>Base: <b>${K.base}</b></span></div></header>
+    <div class="rx-body">${body}</div>
+    <footer class="rx-foot"><i></i><span>Argos · Ritual Argos — dados demonstrativos · uso restrito do escritório e do cliente</span><span class="pg">Página {P} de {N}</span></footer>
+  </article>`;
+}
+/* Junta páginas consecutivas quando o conteúdo cabe numa única folha A4 (evita páginas meio vazias) */
+function rxPack(bodies){
+  const host=document.createElement("div"); host.className="rx-pages"; host.style.cssText="position:absolute;left:-10000px;top:0;visibility:hidden";
+  document.body.appendChild(host);
+  const fits=body=>{ host.innerHTML=rxPage(RX.kind,body); const b=host.querySelector(".rx-body"); return b.scrollHeight<=b.clientHeight+1; };
+  const out=[bodies[0]];
+  for(let i=1;i<bodies.length;i++){
+    const b=bodies[i], last=out.length-1, isAnexo=/<span class="n">A<\/span>/.test(b);
+    if(last>0 && !isAnexo && fits(out[last]+b)) out[last]+=b; else out.push(b);
+  }
+  host.remove(); return out;
+}
+function rxAllowed(kind){ const K=RXK[kind]; return (K.filter?DOC_ALL.filter(K.filter):DOC_ALL); }
+function openExecReport(kind){
+  RX.kind = kind; const K=RXK[kind];
+  const list = rxAllowed(kind).slice().sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+  let emp = RX.emp[kind] ?? (K.scope==="emp" ? (kind==="sn"?(snCos()[0]||{}).id:list[0].id) : "all");
+  if (emp!=="all" && !list.some(c=>c.id===emp)) emp = K.scope==="emp"?list[0].id:"all";
+  if (K.scope==="emp" && emp==="all") emp = list[0].id;
+  RX.emp[kind]=emp; RX.empresa=emp;
+  if (K.scope==="cart") emp="all";
+  $("#rxEmpresa").innerHTML = (K.scope==="emp"?"":`<option value="all">Carteira consolidada (${list.length} empresas)</option>`) + (K.scope==="cart"?"":list.map(c=>`<option value="${c.id}">${c.name}</option>`).join(""));
+  $("#rxEmpresa").disabled = K.scope==="cart";
+  $("#rxEmpresa").value = emp;
+  $("#rxPeriodo").innerHTML = K.per.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+  if(!K.per.some(p=>p[0]===RX.periodo[kind])) RX.periodo[kind]=K.per[0][0];
+  $("#rxPeriodo").value = RX.periodo[kind];
+  $("#rxPeriodo").disabled = K.per.length<2;
+  $("#rxAnexo").checked = RX.anexo;
+  $("#rxCrumbTitle").textContent = "Relatório executivo — "+K.t;
+  renderExecReport(); showView("viewExecReport");
+}
+function renderExecReport(){
+  const now = new Date();
+  RX.gen = now.toLocaleDateString("pt-BR") + " às " + String(now.getHours()).padStart(2,"0") + "h" + String(now.getMinutes()).padStart(2,"0");
+  RX.empresa = $("#rxEmpresa").value || RX.emp[RX.kind] || "all"; RX.emp[RX.kind]=RX.empresa;
+  const fn = {exec:rxExecPages,docs:rxDocsPages,dna:rxDnaPages,intel:rxIntelPages,imp:rxImpPages,sn:rxSnPages,ref:rxRefPages,split:rxSplitPages,cli:rxCliPages}[RX.kind];
+  const bodies = rxPack(fn());
+  $("#rxPages").innerHTML = bodies.map((b,i)=>rxPage(RX.kind,b).replace("{P}",i+1).replace("{N}",bodies.length)).join("");
+}
+
+/* ---------- Análise de Documentos ---------- */
+function rxDocsData(){
+  const save={...docF}; Object.assign(docF,{empresa:RX.empresa,periodo:RX.periodo.docs,origem:"all",tipo:"all"});
+  const scope=computeScope(); Object.assign(docF,save);
+  const c=scope.company, list=c?[c]:DOC_ALL, proc=processKinds(list);
+  const bc=list.reduce((a,x)=>{const d=bcData(x);a.tot+=d.tot;a.sem+=d.sem;return a},{tot:0,sem:0});
+  const P=DOC_PERIODS[RX.periodo.docs], endIdx=P.endIdx, months=DOC_EVO_MONTHS.slice(0,endIdx+1);
+  const delta=scope.regGeral-DOC_EVO_MONTHS[endIdx].reg, evo=months.map(m=>Math.max(70,Math.min(99.5,Math.round((m.reg+delta)*10)/10)));
+  const regPrev=evo.length>1?evo[evo.length-2]:null;
+  const rank=DOC_ALL.map(x=>({c:x,reg:companyReg(x),pend:x.pend,flags:[x.falhaBusca&&"Falha nas buscas",x.quebra&&"Quebra de sequência",x.certDias!=null&&`Certificado vence em ${x.certDias} dias`,x.pendRecup>0&&`${fmt(x.pendRecup)} chave(s) na fila sem retorno`,x.falhaIntegracao&&"Falha de integração"].filter(Boolean)})).sort((a,b)=>b.pend-a.pend);
+  return {scope,c,list,proc,bc,P,months,evo,regPrev,rank};
+}
+function rxDocsPages(){
+  const d=rxDocsData(), s=d.scope, c=d.c, pages=[];
+  const reg=s.reg, pSem=d.bc.tot?d.bc.sem/d.bc.tot*100:0;
+  const procAtivos=d.proc.filter(p=>(+String(p.val).replace(/\D/g,""))>0);
+  const fila=d.proc.find(p=>p.kind==="recup"), falhas=d.proc.find(p=>p.kind==="falhas");
+  const verdict = c
+    ? `<b>${rxShort(c.name)}</b> teve <b>${rxPct(reg)}</b> dos ${fmt(s.docs)} documentos sem alertas em ${d.P.label}${d.regPrev!=null?` (${rxSign(reg-d.regPrev)}${rxNum(Math.abs(reg-d.regPrev))} p.p. em relação ao mês anterior)`:""}. ${procAtivos.length?`Há <b>${procAtivos.length} ocorrência(s) de captura</b> — ${procAtivos.map(p=>p.lbl.toLowerCase()).join(", ")} — que podem esconder notas que ainda não chegaram.`:"Não há ocorrências de captura ativas."} ${pSem>20?`<b>${rxPct(pSem)}</b> dos produtos vendidos estão sem código de barras.`:""}`
+    : `A carteira fechou ${d.P.label} com <b>${rxPct(s.regGeral)}</b> de regularidade documental (${fmt(s.pend)} documentos com pendência em ${fmt(s.docs)}). O ponto de atenção está na captura: <b>${falhas.val} empresa(s) com falhas nas buscas</b> e <b>${fila.valFmt||fila.val} chave(s) na fila sem retorno do XML</b> — notas que podem existir sem estar na base. <b>Regularidade alta não comprova completude</b>: o que não foi capturado não entra no índice.`;
+  pages.push(`${rxCover(`Análise de Documentos${c?" da empresa":" da carteira"}`,`Integridade, disponibilidade e consistência dos documentos fiscais — a base de tudo o que o Ritual analisa. <b>“Sem alertas” não comprova conformidade fiscal nem completude documental</b>: documentos não capturados aparecem nas ocorrências de captura.`)}
+    ${rxIdBlock("docs")}${rxVerdict(verdict)}
+    <div class="rx-kpis">
+      ${rxKpi(rxPct(reg),"Regularidade documental",rxDelta(d.regPrev!=null?reg-d.regPrev:null,true," p.p.","vs. mês anterior"),"doc")}
+      ${rxKpi(compactDocs(s.docs),"Documentos analisados",`<div class="d neu">● <span>${c?"da empresa":fmt(s.empresas)+" empresas"}</span></div>`,"doc")}
+      ${rxKpi(compactDocs(s.sem),"Documentos sem alertas",`<div class="d neu">● <span>${rxPct(s.sem/s.docs*100)} do recorte</span></div>`,"doc")}
+      ${rxKpi(compactDocs(s.pend),"Documentos com pendências",`<div class="d neu">● <span>${rxPct(s.pend/s.docs*100)} do recorte</span></div>`,"doc")}
+    </div>
+    ${rxHL([["#13875f","Ponto forte",`Regularidade de <b>${rxPct(reg)}</b>${d.regPrev!=null&&reg>=d.regPrev?`, em alta sobre o mês anterior`:""}: a maior parte das notas chegou íntegra e consistente.`],
+      ["#d0302f","Ponto de atenção",`${falhas.val?`<b>Falhas nas buscas</b> ${c?"ativas nesta empresa":`em ${falhas.val} empresa(s)`}: documentos podem estar ausentes da base sem terem deixado de ser emitidos.`:`<b>${fila.valFmt||fila.val} chave(s)</b> na fila sem retorno do XML — o documento existe, mas o arquivo ainda não foi armazenado.`}`],
+      ["#D6225A","Cadastro de produtos",`<b>${rxPct(pSem)}</b> dos produtos vendidos estão sem código de barras (GTIN)${pSem>20?" — acima da faixa de referência de 20,00%":" — dentro da faixa de referência"}.`]])}
+    ${rxOwner(c?`Recebemos e conferimos ${fmt(s.docs)} notas fiscais da sua empresa no período; ${rxPct(reg)} estão em ordem. ${procAtivos.length?"Algumas notas podem não ter chegado até nós — estamos verificando com a Receita e, se precisar, pediremos que você nos envie os arquivos.":"Não identificamos falhas na captura das notas."}`
+      :`Quase todas as notas das empresas estão chegando corretas. O cuidado agora é com as que ainda não chegaram: são elas que podem esconder impostos ou créditos esquecidos.`)}`);
+  /* Página 2 — captura e processo */
+  const what={falhas:"Busca SEFAZ interrompida ou sem retorno completo",quebra:"Lacuna de numeração entre documentos recebidos",cert:"Certificado digital vencendo em até 15 dias",recup:"Chaves na fila sem XML retornado ou armazenado",integ:"Falhas recentes do Argos Sync / ERP"};
+  pages.push(`${rxH2(1,"Captura e processo","Ocorrências que afetam a chegada dos documentos. Cada uma deve ter a situação verificada no Argos, no módulo indicado.")}
+    <div class="rx-card"><h4>Ocorrências de captura e processo</h4><div class="cs">${c?"Empresa":"Empresas afetadas"} · ${d.P.label}</div>
+      <table class="rx-tbl"><thead><tr><th>Ocorrência</th><th class="r">${c?"Situação":"Quantidade"}</th><th>Natureza</th><th>O que indica</th><th>Verificar no Argos</th></tr></thead><tbody>
+      ${d.proc.map(p=>`<tr><td><b>${p.lbl}</b></td><td class="r"><b>${c?(p.kind==="recup"?(p.valFmt||p.val)+" chave(s)":p.val?"Ativa":"—"):(p.valFmt||p.val)}</b></td><td>${p.natLbl}</td><td>${what[p.kind]}</td><td>${(ARGOS_CHK[p.kind]||[""])[0]}</td></tr>`).join("")}
+      </tbody></table></div>
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Produtos vendidos sem código de barras</h4><div class="cs">Itens de NF-e/NFC-e de saída com cEAN “SEM GTIN” · produtos distintos</div>
+        <div style="display:flex;gap:4mm;align-items:center">${rxDonut([{v:d.bc.tot-d.bc.sem,c:"#025159"},{v:d.bc.sem,c:pSem>20?"#D6225A":"#FB9A1E"}],rxPct(pSem,0),"sem código")}
+        <div style="flex:1;font-size:8.6pt;line-height:1.55"><b>${fmt(d.bc.tot-d.bc.sem)}</b> com código · <b>${fmt(d.bc.sem)}</b> sem código<br>Referência: até 20,00% tudo certo; até 40,00% atenção; acima, crítico.${c?"":`<br><b>${fmt(DOC_ALL.filter(x=>{const b=bcData(x);return b.sem/b.tot>.2}).length)}</b> empresa(s) acima de 20,00%.`}</div></div></div>
+      <div class="rx-card"><h4>Evolução da regularidade</h4><div class="cs">% de documentos sem alertas · ${d.months[0].label} a ${d.months[d.months.length-1].label}</div>
+        ${rxLine(d.months.map(m=>m.label),[{vals:d.evo,c:"#0e9484"}],{yMax:100})}</div>
+    </div>
+    ${rxInsight(`<b>A fila de chaves pede atenção:</b> ${fila.valFmt||fila.val} chave(s) foram enviadas à fila, mas o XML ainda não retornou nem foi armazenado. Até o retorno, essas notas não entram nas análises de risco, DNA e impacto.`)}
+    ${rxInsight(`<b>Código de barras é dado de cadastro, não de imposto</b> — mas itens sem GTIN dificultam comparar preços entre fornecedores (Impacto Econômico) e identificar o produto com segurança na Reforma.`,"neutral")}`);
+  /* Página 3 — onde estão as pendências */
+  const types=DOC_TYPES.map(t=>({n:t.label,v:s.pendByType[t.key]||0}));
+  pages.push(`${rxH2(2,"Onde estão as pendências",c?"Pendências por tipo de documento e o histórico recente de buscas da empresa.":"Pendências por tipo de documento e as empresas que mais pedem intervenção.")}
+    <div class="rx-card"><h4>Pendências por tipo de documento</h4><div class="cs">Quantidade · ${d.P.label} · soma = documentos com pendências</div>
+      ${rxBars(types.map((t,i)=>({n:t.n,v:t.v,c:["#EB5B1B","#FB9A1E","#f5b342","#f2c76b","#e8d39a"][i]||"#97a5ac",lbl:`${fmt(t.v)} <span>${rxPct(t.v/(s.pend||1)*100)}</span>`})),{cols:"40mm 1fr 26mm"})}</div>
+    ${c?`<div class="rx-card"><h4>Histórico de buscas</h4><div class="cs">Últimos eventos de captura da empresa</div><table class="rx-tbl"><tbody>
+      <tr><td><b>Consulta SEFAZ</b></td><td>${c.falhaBusca?"Retorno parcial (timeout em parte da janela)":"Janela completa processada sem erros"}</td><td>${fmtDT(c.lastTs)}</td></tr>
+      <tr><td><b>Argos Sync</b></td><td>${c.falhaIntegracao?"Falhas e retentativas registradas":"Sincronização concluída, fila zerada"}</td><td>Ontem, 18h37</td></tr>
+      <tr><td><b>Manifestação do destinatário</b></td><td>Confirmações de operação registradas</td><td>Ontem, 16h20</td></tr>
+      <tr><td><b>Fila de chaves</b></td><td>${c.pendRecup>0?fmt(c.pendRecup)+" chave(s) na fila sem retorno do XML":"Nenhuma chave pendente"}</td><td>05/12/2026, 09h12</td></tr></tbody></table></div>`
+     :`<div class="rx-card"><h4>Empresas com maior necessidade de intervenção</h4><div class="cs">Ordenadas pelo número de documentos com pendência · ${d.P.label}</div>
+      <table class="rx-tbl"><thead><tr><th>Empresa</th><th class="r">Regularidade</th><th class="r">Pendências</th><th>Ocorrências de captura</th></tr></thead><tbody>
+      ${d.rank.slice(0,8).map(r=>`<tr><td><b>${rxShort(r.c.name)}</b></td><td class="r">${rxPct(r.reg)}</td><td class="r"><b>${fmt(r.pend)}</b></td><td>${r.flags.join(" · ")||"—"}</td></tr>`).join("")}</tbody></table></div>`}
+    ${rxInsight(`<b>${types.slice().sort((a,b)=>b.v-a.v)[0].n} concentra a maior parte das pendências.</b> Começar por esse tipo de documento reduz mais rapidamente o volume pendente.`,"neutral")}`);
+  pages.push(`${rxH2(3,"Parecer inteligente","Conclusão executiva com base nos documentos do período. Ausência de dados não é tratada como ausência de risco.")}
+    ${rxParecer({ident:c?`${rxPct(reg)} de regularidade, ${fmt(s.pend)} documento(s) com pendência e ${procAtivos.length} ocorrência(s) de captura ativa(s); ${rxPct(pSem)} dos produtos vendidos sem código de barras.`:`Regularidade de ${rxPct(s.regGeral)}, ${fmt(s.pend)} documentos com pendência, ${falhas.val} empresa(s) com falhas nas buscas e ${fila.valFmt||fila.val} chave(s) na fila sem retorno do XML.`,
+      relev:`Os documentos alimentam DNA Fiscal, Inteligência Fiscal, Impacto Econômico e as apurações. Nota que não chegou não aparece em nenhuma análise — e o risco que ela carrega fica invisível.`,
+      imp:`Notas não capturadas podem gerar <b>débitos não declarados</b>, <b>créditos não aproveitados</b> e divergências com a <b>Apuração Assistida</b> e o <b>PGDAS-D</b>, que a Receita monta a partir dos documentos que ela recebe.`,
+      aten:[`Verificar no Argos a situação das ocorrências de captura (histórico de consultas, auditoria, certificados, fila de chaves e Argos Sync).`,`Chaves na fila sem retorno do XML: o documento existe, mas não está armazenado.`,`Certificados próximos do vencimento interrompem buscas e manifestação.`,`Regularidade calculada só sobre os documentos submetidos às verificações.`]})}
+    <div class="rx-h2" style="font-size:11pt">Ações recomendadas</div>
+    ${rxActs([{t:"Verificar as falhas e a fila de chaves no Argos",d:"Conferir o histórico de consultas SEFAZ e a fila de chaves; refazer as buscas incompletas.",quem:"Equipe fiscal",prazo:"Hoje"},
+      {t:"Renovar certificados a vencer",d:"Evitar a interrupção das buscas e da manifestação do destinatário.",quem:"Contador responsável",prazo:"Antes do vencimento"},
+      {t:"Completar o cadastro de GTIN",d:"Corrigir na origem (ERP/emissor) os produtos vendidos sem código de barras.",quem:c?"Cliente":"Clientes com mais de 20,00%",prazo:"Este mês"}])}`);
+  if (RX.anexo) pages.push(rxAnexo("docs",[
+    ["Regularidade documental","Documentos sem alertas ÷ documentos submetidos às verificações de integridade, disponibilidade e consistência do período."],
+    ["Pendências por tipo","Documentos com ao menos uma pendência, por tipo; a soma é igual ao indicador “Documentos com pendências”."],
+    ["Ocorrências de captura","Falhas nas buscas, quebras de sequência, certificados a vencer em até 15 dias, chaves na fila sem retorno do XML e falhas de integração."],
+    ["Produtos sem código de barras","Produtos distintos nos itens de saída com cEAN/cEANTrib “SEM GTIN”. Faixas: até 20,00%, até 40,00% e acima."]],
+    [["Recorte",`${c?c.name+" (CNPJ "+c.cnpj+")":"Carteira consolidada, "+DOC_ALL.length+" empresas"} · ${rxPeriodLabel("docs")}`],["Documentos",`${fmt(s.docs)} analisados · ${fmt(s.pend)} com pendência`],["Fontes","Captura de XMLs, consultas SEFAZ, manifestação, fila de chaves, certificados digitais e Argos Sync"],["Natureza dos dados","Contagens e situações: documentadas. Ocorrências de captura: indícios a verificar no Argos."]]));
+  return pages;
+}
+
+/* ---------- Impacto Econômico ---------- */
+function rxImpData(){
+  const save={...impF}; Object.assign(impF,{empresa:RX.empresa,periodo:+RX.periodo.imp,natureza:"all",segmento:"all",regime:"all"});
+  const occ=impFiltered(false); Object.assign(impF,save);
+  const op=occ.filter(o=>o.tipo==="oportunidade"), ex=occ.filter(o=>o.tipo==="exposicao");
+  const sum=a=>a.reduce((s,o)=>s+(o.valor||0),0);
+  const cats=Object.entries(IMP_CATS).map(([k,v])=>({k,...v,v:sum(op.filter(o=>o.categoria===k))}));
+  const st=Object.entries(IMP_STATUS).map(([k,v])=>({k,...v,n:occ.filter(o=>o.status===k).length}));
+  const real=occ.filter(o=>o.status==="realizado").reduce((s,o)=>s+(o.realizadoValor||0),0);
+  return {occ,op,ex,sumO:sum(op),sumE:sum(ex),cats,st,prio:occ.filter(o=>o.conf>=80).length,real,c:rxCompany()};
+}
+function rxImpPages(){
+  const d=rxImpData(), c=d.c, pages=[], per=RXK.imp.per.find(p=>p[0]===RX.periodo.imp)[1];
+  const topO=d.op.slice().sort((a,b)=>b.valor-a.valor), topE=d.ex.slice().sort((a,b)=>b.valor-a.valor);
+  const maxCat=d.cats.slice().sort((a,b)=>b.v-a.v)[0];
+  pages.push(`${rxCover(`Impacto Econômico${c?" da empresa":" da carteira"}`,`Quanto dinheiro está em jogo — a ganhar (oportunidades) e a proteger (exposições). <b>Oportunidades e exposições têm naturezas diferentes e nunca são somadas.</b> Margens são indicativas, não lucro.`)}
+    ${rxIdBlock("imp")}
+    ${rxVerdict(d.occ.length?`${c?`<b>${rxShort(c.name)}</b> tem`:"A carteira tem"} <b>${rxK(d.sumO)}</b> em oportunidades estimadas — a maior parte em <b>${maxCat.short.toLowerCase()}</b> (${rxK(maxCat.v)}) — e, separadamente, <b>${rxK(d.sumE)}</b> em exposições a investigar. ${d.prio} item(ns) têm confiança alta das evidências e podem ser tratados primeiro.`:`Não há oportunidades nem exposições quantificadas ${c?"para a empresa ":""}no recorte. Isso não significa ausência de impacto: a análise depende da cobertura dos XMLs.`)}
+    <div class="rx-kpis">
+      ${rxKpi(rxK(d.sumO),"Oportunidades estimadas",`<div class="d neu">● <span>${d.op.length} item(ns)</span></div>`,"opo")}
+      ${rxKpi(rxK(d.sumE),"Exposições a investigar",`<div class="d neu">● <span>sem multas e encargos</span></div>`,"est")}
+      ${rxKpi(String(d.prio),"Itens prioritários",`<div class="d neu">● <span>confiança ≥ 80</span></div>`,"ind")}
+      ${rxKpi(rxK(d.real),"Resultado já realizado",`<div class="d neu">● <span>${d.st.find(x=>x.k==="realizado").n} item(ns) realizados</span></div>`,"doc")}
+    </div>
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Oportunidades por categoria</h4><div class="cs">R$ estimados · ${per}</div>
+        <div style="display:flex;gap:4mm;align-items:center">${rxDonut(d.cats.map(x=>({v:x.v,c:x.color})),String(d.op.length),"oportunidades")}
+        <div style="flex:1">${d.cats.map(x=>`<div class="rx-bar" style="grid-template-columns:1fr auto;margin:1.2mm 0"><span class="nm"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${x.color};margin-right:5px"></i>${x.short}</span><span class="vl">${rxK(x.v)}</span></div>`).join("")}</div></div></div>
+      <div class="rx-card"><h4>Situação dos itens</h4><div class="cs">Quantidade · oportunidades e exposições</div>
+        ${rxBars(d.st.map(x=>({n:x.label,v:x.n,c:x.color,lbl:String(x.n)})),{max:Math.max(d.occ.length,1)})}</div>
+    </div>
+    ${rxOwner(c?`Encontramos formas de a sua empresa economizar ou recuperar cerca de <b>${rxK(d.sumO)}</b> — por exemplo, comprando melhor ou aproveitando créditos de imposto. São estimativas que vamos confirmar com você antes de qualquer decisão.`
+      :`Há dinheiro a ganhar nas empresas que acompanhamos — principalmente em ${maxCat.short.toLowerCase()} — e alguns riscos a investigar. Os dois são tratados separadamente: um não compensa o outro.`)}`);
+  pages.push(`${rxH2(1,"Onde está o dinheiro","As maiores oportunidades e exposições do recorte, com a ação recomendada e o nível de confiança das evidências.")}
+    <div class="rx-card"><h4>Maiores oportunidades</h4><div class="cs">Estimativas sujeitas à validação · ${per}</div>
+      ${topO.length?`<table class="rx-tbl"><thead><tr>${c?"":"<th>Empresa</th>"}<th>Oportunidade</th><th>Categoria</th><th class="r">Valor estimado</th><th class="r">Confiança</th><th>Situação</th></tr></thead><tbody>
+      ${topO.slice(0,6).map(o=>`<tr>${c?"":`<td><b>${rxShort(DOC_ALL[o.companyIdx].name)}</b></td>`}<td>${o.title}</td><td>${IMP_CATS[o.categoria].short}</td><td class="r"><b>${brl2(o.valor)}</b></td><td class="r">${o.conf}</td><td>${IMP_STATUS[o.status].label}</td></tr>`).join("")}</tbody></table>`:`<div class="rx-empty">Nenhuma oportunidade no recorte.</div>`}</div>
+    <div class="rx-card"><h4>Exposições a investigar</h4><div class="cs">Riscos e possíveis perdas · sem multas e encargos · nunca compensadas com oportunidades</div>
+      ${topE.length?`<table class="rx-tbl"><thead><tr>${c?"":"<th>Empresa</th>"}<th>Exposição</th><th class="r">Valor estimado</th><th class="r">Confiança</th><th>Situação</th></tr></thead><tbody>
+      ${topE.slice(0,5).map(o=>`<tr>${c?"":`<td><b>${rxShort(DOC_ALL[o.companyIdx].name)}</b></td>`}<td>${o.title}</td><td class="r"><b>${brl2(o.valor)}</b></td><td class="r">${o.conf}</td><td>${IMP_STATUS[o.status].label}</td></tr>`).join("")}</tbody></table>`:`<div class="rx-empty">Nenhuma exposição no recorte.</div>`}</div>
+    ${rxInsight(`<b>Margens são indicativas:</b> preço de venda menos custo de aquisição (XML) e tributos — não incluem despesas operacionais, fretes não destacados, perdas ou estrutura.`,"neutral")}`);
+  if (c && PLAN==="prime" && c.idx<8) pages.push(rxSplitBlock(c,true));
+  pages.push(`${rxH2(c&&PLAN==="prime"&&c.idx<8?3:2,"Parecer inteligente","Conclusão executiva com base nas estimativas do recorte. Valores sujeitos à validação antes de qualquer decisão.")}
+    ${rxParecer({ident:`${rxK(d.sumO)} em oportunidades (${d.cats.filter(x=>x.v).map(x=>x.short.toLowerCase()+" "+rxK(x.v)).join(", ")}) e ${rxK(d.sumE)} em exposições a investigar; ${d.prio} item(ns) com confiança alta.`,
+      relev:`O impacto econômico traduz os achados fiscais em dinheiro: o que pode ser economizado, recuperado ou protegido. É a linguagem que o empresário usa para decidir.`,
+      imp:`Sem ação, as oportunidades se perdem no tempo (créditos com prazo, preços que se repetem nas compras seguintes) e as exposições podem virar <b>cobrança com multa e juros</b>.`,
+      aten:[`Oportunidades são estimativas e dependem de validação documental e comercial.`,`Exposição não inclui multas, juros ou encargos.`,`Itens com confiança abaixo de 80 pedem mais evidências antes de levar ao cliente.`]})}
+    <div class="rx-h2" style="font-size:11pt">Ações recomendadas</div>
+    ${rxActs([{t:"Validar os itens prioritários",d:"Começar pelas oportunidades e exposições com confiança alta e maior valor.",quem:"Analista fiscal",prazo:"Esta semana"},
+      {t:"Apresentar ao cliente",d:"Levar as oportunidades validadas com o resultado esperado e a ação necessária.",quem:"Contador responsável",prazo:"Próximos 15 dias"},
+      {t:"Registrar o realizado",d:"Marcar como realizado o que foi capturado, para medir o retorno do Ritual.",quem:"Equipe",prazo:"Mensal"}])}`);
+  if (RX.anexo) pages.push(rxAnexo("imp",[["Oportunidades em compras",IMP_TPL.compras.formula],["Créditos tributários",IMP_TPL.creditos.formula],["Margens indicativas",IMP_TPL.margens.formula],["Exposição estimada",IMP_TPL.exposicao.formula]],
+    [["Recorte",`${c?c.name+" (CNPJ "+c.cnpj+")":"Carteira consolidada"} · ${per}`],["Itens",`${d.op.length} oportunidade(s) · ${d.ex.length} exposição(ões)`],["Fontes",PLAN==="prime"?"XMLs de entrada e saída, Apuração Assistida, RAD e Split Payment":"XMLs de entrada e saída, custos e preços das notas"],["Natureza dos dados","Oportunidades: a validar. Exposições: estimativas. Realizado: documentado."]]));
+  return pages;
+}
+
+/* ---------- Split Payment e RAD (bloco e relatório) ---------- */
+function rxSplitCalc(c){
+  const m="nov26", docs=veDocs(c.idx,[m]).filter(d=>!d.onlyRec), st=radStatsFor(docs);
+  const sales=docs.filter(d=>d.dir==="s"), buys=docs.filter(d=>d.dir==="e");
+  const vendas=sales.reduce((s,d)=>s+d.valor,0), compras=buys.reduce((s,d)=>s+d.valor,0), trib=sales.reduce((s,d)=>s+d.cbs+d.ibs,0), aliq=vendas?trib/vendas:0;
+  const mix={pix:{label:"Pix",share:40+(c.idx*3)%14},boleto:{label:"Boleto",share:26+(c.idx*5)%10},cartao:{label:"Cartão / outros",share:0}}; mix.cartao.share=100-mix.pix.share-mix.boleto.share;
+  const selShare=Object.entries(mix).reduce((s,[k,v])=>s+(IMP_SPLIT[k]?v.share:0),0);
+  const retido=vendas*selShare/100*aliq, antecipado=retido*IMP_SPLIT.dias/30, diasCaixa=compras?retido*IMP_SPLIT.dias/compras:0;
+  const splitReal=sales.filter(d=>d.forma==="SPLIT_PAYMENT").reduce((s,d)=>s+(d.cbsRec??d.cbsArgos??0),0);
+  const anos=[2026,2027,2029,2031,2033].map(a=>{const al=calcAliq(a);return {a,ret:vendas*selShare/100*(al.cbs+al.ibsUF+al.ibsMun)/100,ref:al.ref}});
+  return {st,vendas,compras,aliq,mix,selShare,retido,antecipado,diasCaixa,splitReal,anos};
+}
+function rxSplitBlock(c,inImp){
+  const s=rxSplitCalc(c), mx=Math.max(...s.anos.map(x=>x.ret),1);
+  return `${rxH2(inImp?2:1,"RAD e Split Payment — efeito no caixa","Quem quitou a CBS das operações da empresa (emitente, Split Payment ou RAD do adquirente) e quanto caixa o Split Payment deixa de deixar disponível.")}
+    <div class="rx-kpis">
+      ${rxKpi(rxK(s.splitReal),"CBS retida via Split Payment",`<div class="d neu">● <span>${s.st.nSplit} venda(s)</span></div>`,"doc")}
+      ${rxKpi(rxK(s.st.clientesRad),"CBS recolhida por clientes (RAD)",`<div class="d neu">● <span>${s.st.nRadSai} venda(s)</span></div>`,"doc")}
+      ${rxKpi(rxK(s.st.condicionado),"Crédito condicionado em compras",`<div class="d neu">● <span>${s.st.nCond} compra(s)</span></div>`,"ind")}
+      ${rxKpi(rxK(s.st.liberadoRad),"Crédito liberado via RAD",`<div class="d neu">● <span>${s.st.nRadEnt} compra(s)</span></div>`,"doc")}
+    </div>
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Relógio do Split Payment</h4><div class="cs">Nov/2026 · vendas ${brl2(s.vendas)} · alíquota efetiva destacada ${rxPct(s.aliq*100)}</div>
+        ${rxBars(Object.values(s.mix).map((m,i)=>({n:m.label,v:m.share,c:["#025159","#0e9484","#9fb0b6"][i],lbl:rxPct(m.share)})),{max:100})}
+        <table class="rx-tbl" style="margin-top:2mm"><tbody><tr><td>Retido por mês</td><td class="r"><b>${brl2(s.retido)}</b></td></tr><tr><td>Caixa antecipado ao governo (${IMP_SPLIT.dias} dias)</td><td class="r"><b>${brl2(s.antecipado)}</b></td></tr><tr><td>Dias de compras consumidos</td><td class="r"><b>${rxNum(s.diasCaixa)} dias</b></td></tr></tbody></table></div>
+      <div class="rx-card"><h4>Retenção mensal na transição</h4><div class="cs">Mesmo volume e mix de pagamentos · 2027 em diante com alíquotas de referência estimadas</div>
+        ${rxBars(s.anos.map(x=>({n:String(x.a),v:x.ret,c:x.ref?"#CB2C92":"#025159",lbl:rxK(x.ret)})),{max:mx,cols:"14mm 1fr 24mm"})}</div>
+    </div>
+    ${rxInsight(`<b>Com ${rxPct(s.selShare)} das vendas por meios sujeitos ao Split</b> (${Object.entries(s.mix).filter(([k])=>IMP_SPLIT[k]).map(([,v])=>v.label).join(" e ")}), cerca de <b>${brl2(s.retido)}</b> por mês ficariam retidos na liquidação. Em 2026 o efeito é pequeno; na transição ele cresce com as alíquotas plenas.`)}
+    ${s.st.condicionado?rxInsight(`<b>${brl2(s.st.condicionado)} de crédito aguardam a quitação do fornecedor.</b> O recolhimento como adquirente (RAD) libera o crédito na hora — compare o custo financeiro com o prazo do fornecedor.`,"neutral"):""}`;
+}
+function rxSplitPages(){
+  const c=rxCompany(), pages=[], s=rxSplitCalc(c);
+  if (PLAN!=="prime") return [`${rxCover("Split Payment e o caixa da empresa","Disponível somente no plano Prime.")}${rxIdBlock("split")}<div class="rx-empty">Este relatório usa a Apuração Assistida, o RAD e os meios de pagamento das notas — recursos do plano Prime.</div>`];
+  pages.push(`${rxCover("Split Payment e o caixa da empresa","Como a retenção do IBS e da CBS na liquidação das vendas (Split Payment) e o recolhimento pelo adquirente (RAD) afetam o caixa e os créditos da empresa. <b>Estimativas</b> com as alíquotas de teste de 2026 e de referência a partir de 2027.")}
+    ${rxIdBlock("split")}
+    ${rxVerdict(`Com o mix de pagamentos atual, o Split Payment reteria cerca de <b>${brl2(s.retido)}</b> por mês das vendas de <b>${rxShort(c.name)}</b> — o equivalente a <b>${rxNum(s.diasCaixa)} dias de compras</b>. Em 2026 o efeito é pequeno, mas com as alíquotas plenas a retenção passaria de <b>${rxK(s.anos[s.anos.length-1].ret)}</b> por mês: o capital de giro precisa ser planejado agora.`)}
+    ${rxSplitBlock(c,false).replace(/<div class="rx-h2">.*?<\/p>/s,"")}`);
+  pages.push(`${rxH2(1,"Parecer inteligente","Leitura do efeito no caixa e no crédito — estimativas, não fluxo de caixa completo.")}
+    ${rxParecer({ident:`Retenção estimada de ${brl2(s.retido)} por mês pelo Split (${rxPct(s.selShare)} das vendas por Pix e boleto), ${brl2(s.st.condicionado)} de crédito condicionado em compras e ${brl2(s.st.clientesRad)} de CBS de vendas recolhida pelos clientes via RAD.`,
+      relev:`O Split Payment antecipa o imposto para o momento do recebimento. Empresas com margem apertada ou prazo de compra curto sentem o efeito primeiro.`,
+      imp:`Sem planejamento, a retenção reduz o capital de giro; créditos condicionados atrasam o aproveitamento até a quitação do fornecedor.`,
+      aten:[`Estimativa baseada no mix de meios de pagamento das notas (detPag) e na alíquota destacada nas saídas.`,`Alíquotas a partir de 2027 são de referência estimadas, sujeitas à fixação oficial.`,`Não considera prazos de recebimento, antecipações bancárias nem sazonalidade.`]})}
+    <div class="rx-h2" style="font-size:11pt">Ações recomendadas</div>
+    ${rxActs([{t:"Simular o capital de giro",d:"Projetar a retenção mês a mês na transição e ajustar a política de prazos.",quem:"Contador e empresário",prazo:"Próximos 30 dias"},{t:"Avaliar o RAD nas compras",d:"Comparar o custo de recolher como adquirente com o prazo dos fornecedores que deixam crédito condicionado.",quem:"Contador responsável",prazo:"Este mês"},{t:"Rever o mix de recebimentos",d:"Entender o peso de Pix, boleto e cartão nas vendas e o efeito de cada meio no caixa.",quem:"Empresário",prazo:"Próximo trimestre"}])}
+    ${rxOwner(`A partir das novas regras, parte do imposto das suas vendas será separada automaticamente no momento em que o cliente paga. Hoje isso é pouco, mas vai crescer: vale planejar o caixa desde já para não faltar dinheiro para pagar fornecedores.`)}`);
+  if (RX.anexo) pages.push(rxAnexo("split",[["Retenção do Split","Vendas do mês × participação dos meios sujeitos ao Split × alíquota efetiva de CBS e IBS destacada nas saídas."],["Caixa antecipado","Retenção mensal × prazo médio de recolhimento (dias) ÷ 30."],["Dias de compras","Retenção × prazo ÷ compras do mês."],["Transição","Mesma base com as alíquotas de cada ano (2026 teste; 2027 em diante, referência estimada de 8,80% CBS e 17,70% IBS)."]],
+    [["Recorte",`${c.name} (CNPJ ${c.cnpj}) · Nov/2026`],["Premissas",`Meios: ${Object.entries(s.mix).filter(([k])=>IMP_SPLIT[k]).map(([,v])=>v.label).join(", ")} · prazo ${IMP_SPLIT.dias} dias`],["Fontes","XMLs (detPag e destaques de CBS/IBS), Apuração Assistida e RAD"],["Natureza dos dados","Estimativas. Quitações (Split, RAD, emitente): documentadas pela Apuração Assistida."]]));
+  return pages;
+}
+
+/* ---------- Apuração do Simples Nacional ---------- */
+function rxSnPages(){
+  const c=rxCompany(), k=RX.periodo.sn, pages=[];
+  const save={emp:SN.emp,per:SN.per}; snSeed(); SN.emp=c.id; SN.per=k; snCompute();
+  const S=snState(), R=SN.R, a=S.a, co=S.co; SN.emp=save.emp; SN.per=save.per;
+  const ativs=Object.entries(R.porAtiv).sort((x,y)=>y[1].v-x[1].v);
+  const das=a?a.das:R.das, T=a?a.T:R.T, tx=S.txAfter?S.lastTx:null;
+  const status=!a?"Apuração ainda não realizada":S.stale?"Apuração desatualizada":!tx?"Apurada · declaração não transmitida":!S.dasCur?"Declaração transmitida · DAS não gerado":"Declaração transmitida e DAS gerado";
+  const miss=snPrior(k).filter(m=>!snFolhaMes(co,m));
+  pages.push(`${rxCover("Apuração do Simples Nacional","Receita do período classificada a partir dos XMLs, valor do DAS e situação da declaração do PGDAS-D. Valores de DAS vêm do retorno do Integra Contador quando a apuração foi realizada; antes disso, são prévia do motor do Argos.")}
+    ${rxIdBlock("sn")}
+    ${rxVerdict(`Em ${snPerLbl(k)}, a receita classificada foi de <b>${brl2(R.rpa)}</b> e o DAS ${a?"apurado":"estimado (prévia)"} é de <b>${brl2(das)}</b> — alíquota efetiva de <b>${rxPct((a?a.efReal:R.efReal)*100)}</b> na ${R.fi+1}ª faixa do Anexo ${R.main}. Situação: <b>${status.toLowerCase()}</b>${tx?` (nº ${tx.id}, ${fmtDT(tx.ts)})`:""}. ${R.pendN?`<b>${R.pendN} receita(s) não classificada(s)</b> (${brl2(R.pend)}) ficam fora da apuração até a decisão.`:"Toda a receita do período está classificada."}`)}
+    <div class="rx-kpis">
+      ${rxKpi(rxK(R.rpa),"Receita do período",`<div class="d neu">● <span>externa ${rxK(R.ext)}</span></div>`,"doc")}
+      ${rxKpi(brl2(das),a?"DAS apurado (Integra Contador)":"DAS estimado (prévia)",`<div class="d neu">● <span>vencimento ${snDt(snVenc(k))}</span></div>`,a?"doc":"est")}
+      ${rxKpi(rxPct((a?a.efReal:R.efReal)*100),"Alíquota efetiva",`<div class="d neu">● <span>${R.fi+1}ª faixa · Anexo ${R.main}</span></div>`,"doc")}
+      ${rxKpi(rxK(R.rbt),"RBT12 (12 meses)",`<div class="d neu">● <span>${rxPct(R.rbt/3.6e6*100)} do sublimite</span></div>`,"doc")}
+    </div>
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Receita por atividade</h4><div class="cs">Atividades do PGDAS-D · ${snPerLbl(k)}</div>
+        ${rxBars(ativs.map(([id,o])=>({n:`${id} · ${SN_ATIV[id]}`,v:Math.abs(o.v),c:SN_QC[Object.keys(o.q)[0]],lbl:rxK(o.v)})),{cols:"52mm 1fr 20mm"})}
+        <div class="rx-note" style="margin-top:2mm">Classificação automática: <b>${rxPct(R.cob*100)}</b> da receita.</div></div>
+      <div class="rx-card"><h4>Composição do DAS</h4><div class="cs">Valores devidos por tributo · ${a?"retorno da apuração":"prévia"}</div>
+        ${rxBars(SN_TRIB.filter(t=>T[t.k]>0).map(t=>({n:t.n,v:T[t.k],c:t.c,lbl:brl2(T[t.k])})),{cols:"24mm 1fr 26mm"})}</div>
+    </div>
+    ${rxOwner(`O imposto do Simples da sua empresa em ${snPerLbl(k)} ${a?"é":"deve ficar em torno de"} <b>${brl2(das)}</b>, com vencimento em ${snDt(snVenc(k))}. ${tx?"A declaração já foi entregue à Receita.":"Ainda vamos entregar a declaração à Receita."}${R.pendN?" Algumas vendas precisam de uma confirmação nossa antes de entrar no cálculo.":""}`)}`);
+  pages.push(`${rxH2(1,"Conferência e entrega","Pontos que sustentam o valor do DAS e a situação da declaração no período.")}
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Receita acumulada e sublimite</h4><div class="cs">RBT12 · sublimite R$ 3.600.000,00 · teto R$ 4.800.000,00</div>
+        <table class="rx-tbl"><tbody><tr><td>RBT12</td><td class="r"><b>${brl2(R.rbt)}</b></td></tr><tr><td>Margem até o sublimite</td><td class="r">${brl2(Math.max(3.6e6-R.rbt,0))}</td></tr><tr><td>Faixa · Anexo principal</td><td class="r">${R.fi+1}ª · ${R.main}</td></tr></tbody></table>
+        ${R.rbt>3.6e6?`<div class="rx-note" style="margin-top:2mm;color:#9a5a00">Acima do sublimite: ICMS e ISS fora do DAS.</div>`:""}</div>
+      <div class="rx-card"><h4>Folha e Fator R</h4><div class="cs">Folha com encargos dos 12 meses anteriores</div>
+        <table class="rx-tbl"><tbody><tr><td>FS12</td><td class="r"><b>${brl2(R.fs)}</b></td></tr><tr><td>Fator R</td><td class="r">${rxPct(R.fr*100)}${R.usesFR?` · ${R.fr>=.28?"Anexo III":"Anexo V"}`:" · não se aplica"}</td></tr><tr><td>Meses sem folha informada</td><td class="r">${miss.length?miss.map(snPerLbl).join(", "):"nenhum"}</td></tr></tbody></table></div>
+    </div>
+    <div class="rx-card"><h4>Declaração e documentos</h4><div class="cs">Arquivados em Automação Empresarial › PGDAS-D</div>
+      <table class="rx-tbl"><tbody>
+        <tr><td><b>Apuração</b></td><td>${a?`Realizada em ${fmtDT(a.ts)}${S.stale?" — desatualizada após manutenções":""}`:"Não realizada"}</td></tr>
+        <tr><td><b>Declaração</b></td><td>${tx?`${tx.tipoLbl} nº ${tx.id} · ${fmtDT(tx.ts)}${tx.maed?` · <b style="color:#b0164a">MAED ${brl2(tx.maed.valor)}</b>`:""}`:"Não transmitida"}</td></tr>
+        <tr><td><b>DAS</b></td><td>${S.dasCur?`Nº ${S.dasCur.num} · ${brl2(S.dasCur.valor)} · vencimento ${snDt(new Date(S.dasCur.venc))}`:"Não gerado"}</td></tr>
+        <tr><td><b>Credencial SERPRO</b></td><td>${S.cred.msg}</td></tr></tbody></table></div>
+    ${R.pendN?rxInsight(`<b>${R.pendN} receita(s) sem atividade definida (${brl2(R.pend)}).</b> ${SN.lines?"":""}Ficam fora da declaração até a classificação — revise antes de transmitir para não declarar receita a menor.`):rxInsight("<b>Toda a receita do período foi classificada</b> pelo motor ou por decisão registrada.","good")}
+    ${rxParecer({ident:`Receita de ${brl2(R.rpa)}, DAS ${a?"apurado":"estimado"} de ${brl2(das)} (${rxPct((a?a.efReal:R.efReal)*100)}), ${status.toLowerCase()}.`,relev:`A declaração do PGDAS-D confessa o débito. Receita não classificada ou folha incompleta alteram o valor devido e o anexo aplicado.`,imp:`Receita declarada a menor gera <b>diferença de imposto com multa</b>; atraso na entrega gera <b>MAED</b>; Fator R incorreto muda o anexo e a alíquota.`,aten:[`Valores de DAS antes da apuração são prévia do motor do Argos.`,miss.length?`Folha sem valor em ${miss.length} mês(es).`:`Folha informada nos 12 meses anteriores.`,`Vencimento do DAS em ${snDt(snVenc(k))}.`]})}`);
+  if (RX.anexo) pages.push(rxAnexo("sn",[["Classificação da receita","Cada item de NF-e/NFC-e/CT-e/NFS-e autorizado, do CNPJ e da competência, é ligado a uma atividade do PGDAS-D pelo CFOP, pela situação de ST e pelo CNAE; NFS-e pelo item da lista de serviços vinculado ao CNAE."],["Valor do DAS","Soma dos valores devidos por tributo no retorno do Integra Contador (TRANSDECLARACAO11, indicadorTransmissao false)."],["RBT12 e faixa","Receita bruta dos 12 meses anteriores; define a faixa e a alíquota efetiva de cada anexo."],["Fator R","Folha com encargos dos 12 meses anteriores ÷ RBT12; 28,00% ou mais leva os serviços do fator ao Anexo III."]],
+    [["Recorte",`${co.nome} (CNPJ ${co.cnpj}) · ${snPerLbl(k)}`],["Documentos",`${new Set(SN.lines.map(l=>l.doc.chave)).size} documento(s) recebidos`],["Fontes","XMLs do Argos, cadastro (CNAE e serviços), folha informada e Integra Contador"],["Natureza dos dados","Receita e retorno da apuração: documentados. Prévia: estimativa do motor."]]));
+  return pages;
+}
+
+/* ---------- Apuração Assistida e RAD ---------- */
+function rxRefPages(){
+  const c=rxCompany(), k=RX.periodo.ref, pages=[]; crSeed(); aaSeed();
+  if (PLAN!=="prime") return [`${rxCover("Apuração Assistida da CBS e RAD","Disponível somente no plano Prime.")}${rxIdBlock("ref")}<div class="rx-empty">Este relatório usa a API da Apuração Assistida — recurso do plano Prime.</div>`];
+  const comps=(c?[c]:DOC_ALL.filter(RXK.ref.filter)).filter(x=>crAA(x.id));
+  const semCred=(c?[c]:DOC_ALL.filter(RXK.ref.filter)).filter(x=>!crAA(x.id));
+  const rows=comps.map(x=>({c:x,D:aaData(x,k),st:aaRec(x,k)}));
+  const sum=f=>rows.reduce((s,r)=>s+r.D[f],0);
+  const tDeb=sum("tDeb"),tDev=sum("tDev"),tExt=sum("tExt"),tSus=sum("tSus"),tApr=sum("tApr"),tCond=sum("tCond"),saldo=rows.reduce((s,r)=>s+Math.max(0,r.D.saldo),0);
+  const nCond=rows.reduce((s,r)=>s+r.D.cred.filter(x=>x.situacao==="CONDICIONADO").length,0);
+  const pz=aaPrazos(k), synced=rows.filter(r=>AA_API.some(a=>r.st.sync[a.k]&&r.st.sync[a.k].status==="done")).length;
+  if (!rows.length) return [`${rxCover("Apuração Assistida da CBS e RAD","Débitos, créditos e quitações da CBS apurados pela Receita a partir dos documentos fiscais.")}${rxIdBlock("ref")}<div class="rx-empty">${c?"A empresa ainda não tem credencial da Apuração Assistida informada.":"Nenhuma empresa da carteira tem credencial da Apuração Assistida informada."} Informe as chaves em Configurações › Credenciais da Apuração Assistida.</div>`];
+  pages.push(`${rxCover("Apuração Assistida da CBS e RAD","Débitos, créditos, pagamentos e recolhimentos da CBS que a Receita Federal apura a partir dos documentos fiscais, sincronizados pela API e conferidos com os XMLs do Argos. 2026 é ano de teste: valores informativos e compensáveis com PIS/Cofins.")}
+    ${rxIdBlock("ref")}
+    ${rxVerdict(`Em ${snPerLbl(k)}, a Receita registrou <b>${brl2(tDeb)}</b> de débitos de CBS${c?"":` em ${rows.length} empresa(s) com credencial`}: <b>${brl2(tExt)}</b> já extintos (split payment, RAD e pagamentos) e <b>${brl2(tDev)}</b> devedores. Com <b>${brl2(tApr)}</b> de créditos apropriados, o saldo a pagar é de <b>${brl2(saldo)}</b>. Há <b>${brl2(tCond)}</b> em créditos condicionados à quitação dos fornecedores${nCond?` (${nCond} documento(s)) — o RAD pode liberá-los`:""}. Prazo para confirmar ou ajustar: <b>${snDt(pz.ajuste)}</b>.`)}
+    <div class="rx-kpis">
+      ${rxKpi(rxK(tDeb),"Débitos de CBS",`<div class="d neu">● <span>${brl2(tDev)} devedores</span></div>`,"doc")}
+      ${rxKpi(rxK(tApr),"Créditos apropriados",`<div class="d neu">● <span>${brl2(tCond)} condicionados</span></div>`,"doc")}
+      ${rxKpi(rxK(tExt),"Débitos já extintos",`<div class="d neu">● <span>split, RAD e pagamentos</span></div>`,"doc")}
+      ${rxKpi(rxK(saldo),"Saldo a pagar (PCONT)",`<div class="d neu">● <span>ajustes até ${snDt(pz.ajuste)}</span></div>`,"doc")}
+    </div>
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Débitos por situação</h4><div class="cs">CBS · ${snPerLbl(k)}</div>
+        ${rxBars([{n:"Devedor",v:tDev,c:"#D6225A",lbl:brl2(tDev)},{n:"Extinto",v:tExt,c:"#025159",lbl:brl2(tExt)},{n:"Suspenso",v:tSus,c:"#FB9A1E",lbl:brl2(tSus)}],{max:Math.max(tDeb,1),cols:"22mm 1fr 26mm"})}</div>
+      <div class="rx-card"><h4>Créditos por situação</h4><div class="cs">Crédito só é apropriado após a extinção do débito do fornecedor</div>
+        ${rxBars([{n:"Apropriado",v:tApr,c:"#025159",lbl:brl2(tApr)},{n:"Condicionado",v:tCond,c:"#FB9A1E",lbl:brl2(tCond)}],{max:Math.max(tApr+tCond,1),cols:"22mm 1fr 26mm"})}</div>
+    </div>
+    ${rxOwner(`A Receita já calcula a nova contribuição (CBS) da ${c?"sua empresa":"empresa"} a partir das notas. Neste ano de teste, os valores não são pagos de fato, mas servem para conferirmos tudo antes de o tributo valer para valer. ${tCond?"Alguns créditos só serão liberados quando o fornecedor pagar o imposto dele.":""}`)}`);
+  pages.push(`${rxH2(1,c?"Conferência e ações":"Situação por empresa",c?"Conferência com os XMLs do Argos e créditos que podem ser liberados pelo recolhimento como adquirente.":"Empresas com credencial, situação da sincronização e saldo do período.")}
+    ${c?(()=>{const D=rows[0].D,argos=VE_DOCS.filter(x=>x.idx===c.idx&&x.month===AA_VEM[k]&&x.cbsArgos!=null),div=argos.filter(x=>x.cbsRec!=null&&Math.abs(x.cbsArgos-x.cbsRec)>.01);
+      return `<div class="rx-card"><h4>Conferência com os XMLs do Argos</h4><div class="cs">Documento a documento · ${snPerLbl(k)}</div>${argos.length?`<table class="rx-tbl"><tbody><tr><td>Iguais à Receita</td><td class="r"><b>${argos.length-div.length}</b></td></tr><tr><td>CBS divergente</td><td class="r"><b>${div.length}</b></td></tr><tr><td>Só na Receita</td><td class="r"><b>${D.deb.concat(D.cred).filter(x=>!argos.some(a2=>a2.chave===x.chave)).length}</b></td></tr></tbody></table>`:`<div class="rx-empty">Sem XMLs da empresa na amostra para o período — ausência de XML não significa ausência de débito.</div>`}</div>
+      <div class="rx-card"><h4>Créditos condicionados (candidatos ao RAD)</h4><div class="cs">Fornecedor ainda não quitou a CBS</div>${D.cred.filter(x=>x.situacao==="CONDICIONADO").length?`<table class="rx-tbl"><thead><tr><th>Documento</th><th>Fornecedor</th><th class="r">CBS</th></tr></thead><tbody>${D.cred.filter(x=>x.situacao==="CONDICIONADO").slice(0,6).map(x=>`<tr><td>${x.tipoDocumento} ${x.numero}</td><td>${x.contraparte}</td><td class="r"><b>${brl2(x.valorCBS)}</b></td></tr>`).join("")}</tbody></table>`:`<div class="rx-empty">Nenhum crédito condicionado no período.</div>`}</div>`})()
+     :`<div class="rx-card"><h4>Empresas com credencial</h4><div class="cs">${synced} de ${rows.length} sincronizadas para ${snPerLbl(k)} · ${semCred.length} empresa(s) do regime regular sem credencial</div>
+      <table class="rx-tbl"><thead><tr><th>Empresa</th><th class="r">Débitos</th><th class="r">Créditos apropriados</th><th class="r">Condicionados</th><th class="r">Saldo</th></tr></thead><tbody>
+      ${rows.sort((x,y)=>y.D.saldo-x.D.saldo).map(r=>`<tr><td><b>${rxShort(r.c.name)}</b></td><td class="r">${brl2(r.D.tDeb)}</td><td class="r">${brl2(r.D.tApr)}</td><td class="r">${brl2(r.D.tCond)}</td><td class="r"><b>${brl2(r.D.saldo)}</b></td></tr>`).join("")}</tbody></table></div>`}
+    ${rxParecer({ident:`Débitos de ${brl2(tDeb)}, créditos apropriados de ${brl2(tApr)}, ${brl2(tCond)} condicionados e saldo de ${brl2(saldo)}.`,relev:`A apuração assistida passa a ser a confissão do débito: sem manifestação até o prazo, o saldo apresentado pela Receita é considerado correto.`,imp:`Débito de nota que não é da empresa ou crédito não apropriado viram <b>pagamento a maior</b>; divergência não ajustada no prazo fica <b>constituída</b>.`,aten:[`Ajustes positivos e negativos até ${snDt(pz.ajuste)}, no portal da Receita.`,`Créditos condicionados dependem da quitação do fornecedor ou do RAD.`,c?`Credencial ${crAA(c.id).clientId} · limite de 4 solicitações por dia por API.`:`${semCred.length} empresa(s) sem credencial — sem visão da apuração assistida.`]})}`);
+  if (RX.anexo) pages.push(rxAnexo("ref",[["Débitos","Consultar débitos (CBS): documentos de saída registrados na Receita, com situação devedor, extinto (split, RAD, pagamento), suspenso ou cancelado."],["Créditos","Consultar créditos (CBS): documentos de entrada; apropriado após a extinção do débito do fornecedor, condicionado até lá."],["Pagamentos e recolhimentos","PCONT (contribuinte) e RAD (adquirente), que extinguem débitos e liberam créditos."],["Saldo","Débitos devedores − créditos apropriados; positivo é pago por DARF PCONT, negativo segue como saldo credor."]],
+    [["Recorte",`${c?c.name+" (CNPJ "+c.cnpj+")":rows.length+" empresa(s) com credencial"} · ${snPerLbl(k)}`],["Sincronização",`Consultas assíncronas e incrementais · ${synced} empresa(s) sincronizadas`],["Fontes","API da Apuração Assistida da CBS e XMLs do Argos"],["Natureza dos dados","Registros da Receita: documentados. 2026: ano de teste, valores informativos."]]));
+  return pages;
+}
+
+/* ---------- Resumo executivo do Ritual ---------- */
+function rxExecPages(){
+  const pages=[]; RX.empresa="all";
+  const docs=(()=>{const save={...docF};Object.assign(docF,{empresa:"all",periodo:"nov26",origem:"all",tipo:"all"});const s=computeScope();Object.assign(docF,save);return s})();
+  const proc=processKinds(DOC_ALL), snap=INTEL_SNAPSHOTS.dez26, prev=INTEL_SNAPSHOTS.nov26;
+  const io=INTEL_OCC.filter(o=>o.month==="dez26"), exp=io.filter(o=>o.status!=="resolvido").reduce((s,o)=>s+(o.exposure||0),0);
+  const imp=(()=>{const save={...impF};Object.assign(impF,{empresa:"all",periodo:12,natureza:"all",segmento:"all",regime:"all"});const o=impFiltered(false);Object.assign(impF,save);return o})();
+  const sumO=imp.filter(o=>o.tipo==="oportunidade").reduce((s,o)=>s+o.valor,0), sumE=imp.filter(o=>o.tipo==="exposicao").reduce((s,o)=>s+o.valor,0);
+  const dnaSave={...dnaF};Object.assign(dnaF,{empresa:"all",periodo:"tri",atividade:"all",regime:"all"});const dsc=computeDnaScope(),ax=dnaAxesCurrent(dsc);Object.assign(dnaF,dnaSave);
+  const idMed=DNA_AXES.reduce((s,a)=>s+ax[a.key],0)/DNA_AXES.length;
+  const prio=snap.critico+snap.alto;
+  const top=INTEL_OCC.filter(o=>o.status!=="resolvido").sort((a,b)=>RX_LV_ORDER[a.level]-RX_LV_ORDER[b.level]||(b.exposure||0)-(a.exposure||0)).slice(0,5);
+  pages.push(`${rxCover("Resumo executivo do Ritual","A carteira em uma página: como estão os documentos, o perfil fiscal, os riscos e o dinheiro em jogo — e por onde começar. Cada dimensão tem o seu relatório detalhado.")}
+    ${rxIdBlock("exec")}
+    ${rxVerdict(`A base documental está <b>${rxPct(docs.regGeral)}</b> regular, mas <b>${proc[0].val} empresa(s)</b> têm falhas nas buscas. O risco tributário ${prio>prev.critico+prev.alto?"<b>cresceu</b>":"está estável"}: <b>${prio} empresas prioritárias</b> (${snap.critico} críticas) e <b>${rxK(exp)}</b> de exposição estimada em aberto. Do lado econômico, há <b>${rxK(sumO)}</b> em oportunidades — sem somar aos ${rxK(sumE)} de exposições. Comece pelas críticas.`)}
+    <div class="rx-kpis">
+      ${rxKpi(rxPct(docs.regGeral),"Regularidade documental",`<div class="d neu">● <span>${fmt(docs.pend)} docs. com pendência</span></div>`,"doc")}
+      ${rxKpi(rxPct(idMed),"Identificação fiscal média (DNA)",`<div class="d neu">● <span>5 eixos de cobertura</span></div>`,"doc")}
+      ${rxKpi(String(prio),"Empresas com risco prioritário",rxDelta(rxVar(prio,prev.critico+prev.alto),false,"%","vs. Nov/26"),"ind")}
+      ${rxKpi(rxK(sumO),"Oportunidades estimadas",`<div class="d neu">● <span>exposições ${rxK(sumE)}</span></div>`,"opo")}
+    </div>
+    ${rxHL([["#0e9484","Análise de Documentos",`${proc[0].val} empresa(s) com falhas nas buscas, ${proc[3].valFmt||proc[3].val} chave(s) na fila sem retorno do XML e ${proc[2].val} certificado(s) a vencer.`],
+      ["#CB2C92","DNA Fiscal",`Identificação média de ${rxPct(idMed)}; ${DNA_CHANGES.length} mudanças de padrão a investigar, como ${DNA_CHANGES[0].title.toLowerCase()}.`],
+      ["#D6225A","Inteligência Fiscal",`${snap.critico} empresas críticas e ${rxK(exp)} de exposição estimada em aberto em Dez/2026.`]])}
+    <div class="rx-card"><h4>Por onde começar</h4><div class="cs">Ocorrências em aberto de maior nível e exposição</div>
+      <table class="rx-tbl"><thead><tr><th>Empresa</th><th>Ocorrência</th><th>Nível</th><th class="r">Exposição</th></tr></thead><tbody>
+      ${top.map(o=>`<tr><td><b>${rxShort(DOC_ALL[o.companyIdx].name)}</b></td><td>${o.title}</td><td><span class="rx-lv" style="background:${INTEL_LEVELS[o.level].color}">${INTEL_LEVELS[o.level].label}</span></td><td class="r"><b>${o.exposure?brl2(o.exposure):"—"}</b></td></tr>`).join("")}</tbody></table></div>`);
+  pages.push(`${rxH2(1,"Jornada e parecer","O ritmo de tratamento do escritório e a leitura executiva do dia.")}
+    <div class="rx-kpis">
+      ${rxKpi(String(journey.a_tratar),"A tratar","","")}${rxKpi(String(journey.em_tratamento),"Em tratamento","","")}${rxKpi(String(journey.resolvidos_mes),"Resolvidos no mês","","")}${rxKpi(String(journey.clientes_orientados),"Clientes orientados","","")}
+    </div>
+    ${rxParecer({ident:`Regularidade de ${rxPct(docs.regGeral)}, ${prio} empresas prioritárias (${snap.critico} críticas), ${rxK(exp)} de exposição tributária em aberto e ${rxK(sumO)} em oportunidades econômicas.`,relev:`As quatro dimensões se conectam: documento que não chegou esconde risco; perfil fiscal desalinhado gera ocorrência; ocorrência não tratada vira custo.`,imp:`Sem tratar as críticas, a exposição se repete nas notas seguintes; sem levar as oportunidades ao cliente, o valor do Ritual não aparece.`,aten:[`Falhas nas buscas e fila de chaves: verificar no Argos.`,`${snap.critico} empresas críticas em Dez/2026.`,`Exposições e oportunidades são estimativas e nunca são somadas.`]})}
+    <div class="rx-h2" style="font-size:11pt">Ações recomendadas</div>
+    ${rxActs([{t:"Tratar as críticas",d:"Começar pelas ocorrências críticas de maior exposição.",quem:"Contador responsável",prazo:"Hoje"},{t:"Recuperar documentos",d:"Verificar no Argos as falhas nas buscas e a fila de chaves.",quem:"Equipe fiscal",prazo:"Esta semana"},{t:"Levar oportunidades ao cliente",d:"Apresentar as oportunidades validadas com o resultado esperado.",quem:"Sócio-contador",prazo:"Próximos 15 dias"}])}`);
+  return pages;
+}
+
+/* ---------- Relatório ao cliente ---------- */
+function rxCliPages(){
+  const c=rxCompany(), pages=[];
+  const reg=companyReg(c), proc=processKinds([c]).filter(p=>(+String(p.val).replace(/\D/g,""))>0);
+  const occ=INTEL_OCC.filter(o=>o.companyIdx===c.idx&&o.status!=="resolvido"), exp=occ.reduce((s,o)=>s+(o.exposure||0),0), lv=INTEL_LEVEL_OF[c.idx];
+  const imp=IMP_OCC.filter(o=>o.companyIdx===c.idx), op=imp.filter(o=>o.tipo==="oportunidade").reduce((s,o)=>s+o.valor,0);
+  const bc=bcData(c), pSem=bc.sem/bc.tot*100;
+  const isSN=/Simples/.test(c.regime);
+  let extra="";
+  if (isSN){ const save={emp:SN.emp,per:SN.per}; snSeed(); SN.emp=c.id; SN.per="2026-11"; snCompute(); const S=snState(); const das=S.a?S.a.das:SN.R.das; SN.emp=save.emp; SN.per=save.per;
+    extra=`<tr><td><b>Imposto do Simples (Nov/2026)</b></td><td>${S.txAfter?"Declaração entregue":"Declaração a entregar"} · DAS ${S.a?"":"estimado em "}${brl2(das)} · vence ${snDt(snVenc("2026-11"))}</td><td>${S.dasCur?"✓ Guia emitida":"Guia a emitir"}</td></tr>`; }
+  else if (PLAN==="prime" && crAA(c.id)){ const D=aaData(c,"2026-11"); extra=`<tr><td><b>Nova contribuição (CBS) — teste</b></td><td>Saldo apurado pela Receita: ${brl2(Math.max(0,D.saldo))} · créditos aguardando fornecedores: ${brl2(D.tCond)}</td><td>Valores informativos em 2026</td></tr>`; }
+  const sem=(ok,warn)=>ok?`<span class="rx-lv" style="background:#13875f">Em ordem</span>`:warn?`<span class="rx-lv" style="background:#f58a0a">Atenção</span>`:`<span class="rx-lv" style="background:#d0302f">Ação necessária</span>`;
+  pages.push(`${rxCover(`Relatório ao cliente`,`O que encontramos nas notas fiscais da sua empresa, o que isso significa e o que precisamos de você. Linguagem direta, sem termos técnicos.`)}
+    ${rxIdBlock("cli")}
+    ${rxVerdict(`Conferimos as notas fiscais da <b>${rxShort(c.name)}</b>: <b>${rxPct(reg)}</b> estão em ordem. ${occ.length?`Encontramos <b>${occ.length} ponto(s)</b> que podem gerar cobrança do Fisco ou perda de créditos — cerca de <b>${rxK(exp)}</b> em jogo, ainda em conferência.`:"Não encontramos pontos de risco fiscal no período."} ${op?`Também vimos formas de economizar ou recuperar cerca de <b>${rxK(op)}</b>.`:""}`)}
+    <div class="rx-card"><h4>Como está a sua empresa</h4><div class="cs">Situação em Nov/2026</div>
+      <table class="rx-tbl"><thead><tr><th>Tema</th><th>O que vimos</th><th>Situação</th></tr></thead><tbody>
+      <tr><td><b>Notas fiscais</b></td><td>${fmt(c.docs)} notas recebidas; ${rxPct(reg)} sem pendência${proc.length?`; ${proc.map(p=>p.lbl.toLowerCase()).join(", ")}`:""}</td><td>${sem(reg>=95&&!proc.length,reg>=90)}</td></tr>
+      <tr><td><b>Riscos fiscais</b></td><td>${occ.length?`${occ.length} ponto(s) em conferência · ${rxK(exp)} em jogo (estimativa, sem multas)`:"Nenhum ponto de risco nas notas do período"}</td><td>${sem(!occ.length,lv!=="critico")}</td></tr>
+      <tr><td><b>Dinheiro a ganhar</b></td><td>${op?`${rxK(op)} em economias e créditos possíveis`:"Nada identificado no período"}</td><td>${op?`<span class="rx-lv" style="background:#025159">Oportunidade</span>`:"—"}</td></tr>
+      <tr><td><b>Cadastro de produtos</b></td><td>${rxPct(pSem)} dos produtos vendidos sem código de barras</td><td>${sem(pSem<=20,pSem<=40)}</td></tr>
+      ${extra}</tbody></table></div>
+    <div class="rx-h2" style="font-size:11pt">O que precisamos de você</div>
+    ${rxActs([...(proc.length?[{t:"Enviar notas que possam estar faltando",d:"Vamos indicar quais notas não chegaram até nós para você confirmar.",quem:"Sua empresa",prazo:"Esta semana"}]:[]),
+      ...(occ.length?[{t:"Confirmar informações das operações",d:`Precisamos confirmar detalhes de ${occ.length===1?"uma operação":"algumas operações"} para corrigir antes do fechamento.`,quem:"Sua equipe",prazo:"Próximos 15 dias"}]:[]),
+      ...(pSem>20?[{t:"Completar o código de barras dos produtos",d:"Ajustar no sistema de vendas os produtos sem código de barras.",quem:"Sua equipe",prazo:"Este mês"}]:[]),
+      {t:"Conversar sobre a Reforma Tributária",d:"As novas regras mudam preço, crédito e caixa. Vamos planejar juntos a transição.",quem:"Nós e você",prazo:"Próximo trimestre"}].slice(0,3))}
+    ${rxOwner(`Seguimos acompanhando suas notas todos os dias. Quando algo precisar da sua atenção, avisaremos com a explicação e o que fazer.`)}`);
+  return pages;
+}
+
+/* ---------- Complementos do DNA Fiscal (regime, Reforma e fornecedores) ---------- */
+function rxDnaEmp(){
+  const save={...dnaF}; Object.assign(dnaF,{empresa:RX.empresa,periodo:RX.periodo.dna,atividade:"all",regime:"all"});
+  let D=null; try{ D=dnaEmpData(); }catch(e){ D=null; } Object.assign(dnaF,save); return D;
+}
+function rxDnaRegime(c){
+  if (!c){ const regs=["Simples Nacional","Lucro Presumido","Lucro Real"].map(r=>({n:r,v:DOC_ALL.filter(x=>x.regime===r).length}));
+    return `<div class="rx-card"><h4>Regime tributário da carteira</h4><div class="cs">Empresas por enquadramento · ${DOC_ALL.length} empresas</div>
+      ${rxBars(regs.map(r=>({n:r.n,v:r.v,c:REG_COLORS[r.n]||"#5d7480",lbl:`${r.v} <span>${rxPct(r.v/DOC_ALL.length*100)}</span>`})),{max:DOC_ALL.length,cols:"30mm 1fr 22mm"})}
+      <div class="rx-note" style="margin-top:2mm">O regime define como os tributos são apurados e, na Reforma, quanto crédito cada compra gera para o cliente.</div></div>`; }
+  const D=rxDnaEmp();
+  if (!D) return `<div class="rx-card"><h4>Regime de clientes e fornecedores</h4><div class="cs">Participação no valor das operações</div><div class="rx-empty">Detalhamento por documento disponível para as empresas da amostra demonstrativa.</div></div>`;
+  const grp=dir=>{const m=new Map();D.docs.filter(d=>d.dir===dir).forEach(d=>m.set(d.pt.regime,(m.get(d.pt.regime)||0)+d.valor));const t=[...m.values()].reduce((s,v)=>s+v,0)||1;return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(([r,v])=>({n:r,v:v/t*100,c:REG_COLORS[r]||"#97a5ac",lbl:rxPct(v/t*100)}));};
+  const f=grp("e"),cl=grp("s"),sn=f.filter(x=>["Simples Nacional","MEI"].includes(x.n)).reduce((s,x)=>s+x.v,0);
+  return `<div class="rx-card"><h4>Regime de clientes e fornecedores</h4><div class="cs">% do valor das operações · fornecedores (compras) e clientes (vendas)</div>
+    <div style="font-size:7.8pt;font-weight:800;color:#6b7a82;margin:1mm 0">FORNECEDORES</div>${rxBars(f.slice(0,4),{max:100,cols:"30mm 1fr 14mm"})}
+    <div style="font-size:7.8pt;font-weight:800;color:#6b7a82;margin:2mm 0 1mm">CLIENTES</div>${rxBars(cl.slice(0,4),{max:100,cols:"30mm 1fr 14mm"})}
+    ${sn>0?`<div class="rx-note" style="margin-top:2mm"><b>${rxPct(sn)}</b> das compras vêm do Simples/MEI — crédito de IBS/CBS limitado.</div>`:""}</div>`;
+}
+function rxDnaSide(c){
+  if (!c) return `<div class="rx-card"><h4>Mudanças de padrão no período</h4><div class="cs">Alterações recentes para investigar · indícios a validar</div>
+    <table class="rx-tbl"><tbody>${DNA_CHANGES.map(x=>`<tr><td style="width:30mm"><b>${x.delta}</b></td><td><b>${x.title}</b><br><span style="color:#6b7a82">${x.sub}</span></td></tr>`).join("")}</tbody></table></div>`;
+  const D=rxDnaEmp(); if(!D) return "";
+  const k=dnaEmpKpis(D);
+  return `<div class="rx-card"><h4>Perfil da empresa em números</h4><div class="cs">${DNA_PERIODS[RX.periodo.dna].label}</div>
+    <table class="rx-tbl"><tbody>${k.map(x=>`<tr><td><b>${x.lbl}</b><br><span style="color:#6b7a82">${x.sub}</span></td><td class="r" style="white-space:nowrap"><b>${x.num}</b></td></tr>`).join("")}</tbody></table></div>`;
+}
+function rxDnaReforma(c){
+  const D=rxDnaEmp(); if(!D) return null;
+  const pats=dnaNcmPatterns(D), sE=pats.filter(p=>p.dir==="e"), sS=pats.filter(p=>p.dir==="s");
+  const ent=D.items.filter(x=>x.d.dir==="e"&&x.it.hasGroup), sai=D.items.filter(x=>x.d.dir==="s"&&x.it.hasGroup);
+  const nom=x=>x.it.base*(VE_ALIQ.cbs+VE_ALIQ.ibs), exp=x=>x.it.cbsExp+x.it.ibsExp, dest=x=>x.it.cbs+x.it.ibs;
+  const credNom=ent.reduce((s,x)=>s+nom(x),0), credRed=ent.reduce((s,x)=>s+(nom(x)-exp(x)),0);
+  const credBlock=ent.filter(x=>x.d.forma==="PENDENTE"&&!x.d.lib).reduce((s,x)=>s+dest(x),0);
+  const semCred=ent.filter(x=>CCLASS[x.it.cc]&&CCLASS[x.it.cc][4]===0).reduce((s,x)=>s+dest(x),0);
+  const credApr=Math.max(0,ent.reduce((s,x)=>s+dest(x),0)-credBlock-semCred);
+  const debNom=sai.reduce((s,x)=>s+nom(x),0), debEco=sai.reduce((s,x)=>s+(nom(x)-exp(x)),0), debOver=sai.reduce((s,x)=>s+Math.max(0,dest(x)-exp(x)),0), debLiq=sai.reduce((s,x)=>s+dest(x),0);
+  const nb=D.items.filter(x=>x.it.isService).map(x=>nbsCheck(x.it)), nbOk=nb.filter(x=>x.status==="valid").length, nbNa=nb.filter(x=>x.status==="na").length;
+  const compras=D.docs.filter(d=>d.dir==="e"), totC=compras.reduce((s,d)=>s+d.valor,0), sup=new Map();
+  compras.forEach(d=>{ if(!sup.has(d.partner)) sup.set(d.partner,{n:d.partner,reg:d.pt.regime,v:0,comG:0,tot:0,bloq:0}); const s=sup.get(d.partner); s.v+=d.valor; d.items.forEach(it=>{s.tot++; if(it.hasGroup) s.comG++;}); if(d.forma==="PENDENTE"&&!d.lib) s.bloq+=d.cbs+d.ibs; });
+  const sups=[...sup.values()].map(s=>({...s,share:totC?s.v/totC*100:0,pctG:s.tot?s.comG/s.tot*100:0})).sort((a,b)=>b.v-a.v).slice(0,5);
+  return `${rxH2(3,"Reforma: classificação, reduções e fornecedores","Como a empresa está preparada para o IBS e a CBS: regras de imposto por categoria, reduções da tabela cClassTrib, códigos NBS dos serviços e fornecedores que afetam o crédito.")}
+    <div class="rx-hl">
+      <div style="--c:${sE.some(p=>p.div)||sS.some(p=>p.div)?"#d0302f":"#13875f"}"><small>Padronização NCM / NBS</small><p>Compras: <b>${sE.filter(p=>p.div).length} de ${sE.length}</b> categorias com regras diferentes. Vendas: <b>${sS.filter(p=>p.div).length} de ${sS.length}</b>. Mesma categoria deve usar a mesma regra (CST/cClassTrib).</p></div>
+      <div style="--c:${nb.length-nbOk-nbNa?"#d0302f":"#13875f"}"><small>Código NBS dos serviços</small><p>${nb.length?`<b>${nbOk}</b> válido(s), <b>${nb.length-nbOk-nbNa}</b> com problema e <b>${nbNa}</b> em leiaute sem o campo (tabela NBS 2.0).`:"Sem notas de serviço no período."}</p></div>
+      <div style="--c:${debOver?"#d0302f":"#13875f"}"><small>Redução na venda</small><p>${debOver?`<b>${brl2(debOver)}</b> cobrados a maior por redução de alíquota não aplicada nas vendas.`:"Reduções de alíquota aplicadas corretamente nas vendas."}</p></div>
+    </div>
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Crédito · compras</h4><div class="cs">cClassTrib · alíquotas de teste de 2026 (CBS 0,90% · IBS 0,10%)</div>
+        <table class="rx-tbl"><tbody><tr><td>Sem redução (nominal)</td><td class="r">${brl2(credNom)}</td></tr><tr><td>Redução aplicada</td><td class="r">${credRed>0.004?"− "+brl2(credRed):brl2(0)}</td></tr><tr><td>Condicionado (fornecedor sem quitação)</td><td class="r">${brl2(credBlock)}</td></tr><tr><td>cClassTrib sem direito a crédito</td><td class="r">${brl2(semCred)}</td></tr><tr><td><b>Crédito aproveitável</b></td><td class="r"><b>${brl2(credApr)}</b></td></tr></tbody></table></div>
+      <div class="rx-card"><h4>Débito · vendas</h4><div class="cs">Redução de alíquota aplicada nos itens vendidos</div>
+        <table class="rx-tbl"><tbody><tr><td>Sem redução (nominal)</td><td class="r">${brl2(debNom)}</td></tr><tr><td>Economia pela redução</td><td class="r">${debEco>0.004?"− "+brl2(debEco):brl2(0)}</td></tr><tr><td>Cobrado a maior</td><td class="r">${brl2(debOver)}</td></tr><tr><td><b>Débito líquido destacado</b></td><td class="r"><b>${brl2(debLiq)}</b></td></tr></tbody></table></div>
+    </div>
+    <div class="rx-card"><h4>Radar de fornecedores</h4><div class="cs">Maiores fornecedores do período e efeito no crédito de IBS/CBS</div>
+      <table class="rx-tbl"><thead><tr><th>Fornecedor</th><th>Regime</th><th class="r">Compras</th><th class="r">Itens com IBS/CBS</th><th class="r">Crédito condicionado</th></tr></thead><tbody>
+      ${sups.map(s=>`<tr><td><b>${s.n}</b></td><td>${s.reg}</td><td class="r">${brl2(s.v)} <span style="color:#6b7a82">(${rxPct(s.share)})</span></td><td class="r">${rxPct(s.pctG)}</td><td class="r">${brl2(s.bloq)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+/* ---------- Complemento Prime da Inteligência Fiscal (empresa) ---------- */
+function rxIntelPrime(c,m){
+  if (PLAN!=="prime" || c.idx>7) return null;
+  const docs=veDocs(c.idx,[m]), st=radStatsFor(docs.filter(d=>!d.onlyRec));
+  const iss=primeIssues().filter(x=>x.doc.idx===c.idx&&x.month===m&&x.sev!=="Informativo");
+  const cnt=t=>iss.filter(x=>x.type.startsWith(t)).length;
+  const sai=docs.filter(d=>d.dir==="s"), ent=docs.filter(d=>d.dir==="e");
+  const sumC=a=>a.reduce((s,d)=>s+(d.cbsRec??d.cbsArgos??0),0);
+  return `${rxH2(2,"Apuração Assistida, RAD e conciliação","A CBS destacada nos XMLs conferida documento a documento com a Apuração Assistida, e quem quitou cada operação (emitente, Split Payment ou RAD).")}
+    <div class="rx-kpis">
+      ${rxKpi(rxK(sumC(sai)),"CBS das saídas (débito)",`<div class="d neu">● <span>${sai.length} documento(s)</span></div>`,"doc")}
+      ${rxKpi(rxK(sumC(ent)),"CBS das entradas (crédito)",`<div class="d neu">● <span>${ent.length} documento(s)</span></div>`,"doc")}
+      ${rxKpi(rxK(st.condicionado),"Crédito condicionado",`<div class="d neu">● <span>${st.nCond} compra(s) · candidatas ao RAD</span></div>`,"ind")}
+      ${rxKpi(String(iss.length),"Divergências de conciliação",`<div class="d neu">● <span>XML × Apuração Assistida</span></div>`,"ind")}
+    </div>
+    <div class="rx-grid2">
+      <div class="rx-card"><h4>Conciliação XML × Apuração Assistida</h4><div class="cs">${VE_MLBL[m]||m}</div>
+        ${rxBars([{n:"Ausente na Receita",v:cnt("Ausente na Receita"),c:"#d0302f",lbl:String(cnt("Ausente na Receita"))},{n:"Ausente no Argos",v:cnt("Ausente no Argos"),c:"#f58a0a",lbl:String(cnt("Ausente no Argos"))},{n:"Valor divergente",v:cnt("Valor divergente"),c:"#D6225A",lbl:String(cnt("Valor divergente"))},{n:"Excedente",v:cnt("Excedente"),c:"#CB2C92",lbl:String(cnt("Excedente"))},{n:"Crédito bloqueado (RAD)",v:cnt("Crédito"),c:"#FB9A1E",lbl:String(cnt("Crédito"))}],{max:Math.max(iss.length,1),cols:"38mm 1fr 10mm"})}</div>
+      <div class="rx-card"><h4>Gestão RAD e Split Payment</h4><div class="cs">Destino da CBS das operações</div>
+        <table class="rx-tbl"><tbody><tr><td>CBS retida via Split Payment</td><td class="r"><b>${brl2(st.split)}</b></td></tr><tr><td>CBS recolhida por clientes (RAD)</td><td class="r">${brl2(st.clientesRad)}</td></tr><tr><td>Crédito liberado via RAD</td><td class="r">${brl2(st.liberadoRad)}</td></tr><tr><td>Crédito condicionado</td><td class="r"><b style="color:#b45f00">${brl2(st.condicionado)}</b></td></tr></tbody></table></div>
+    </div>
+    ${st.condicionado?rxInsight(`<b>${brl2(st.condicionado)} de crédito dependem da quitação dos fornecedores.</b> O recolhimento como adquirente (RAD) libera o crédito na hora; compare com o prazo de pagamento negociado.`,"neutral"):""}`;
+}
+
+/* Hub de relatórios — todos no formato executivo aprovado */
+REPORTS.splice(0,REPORTS.length,
+  {id:"exec", exec:true, band:"b-exec", ico:"exec", min:"insight", aud:"esc", title:"Resumo executivo do Ritual", q:"Como está a minha carteira hoje e por onde devo começar?", src:"4 dimensões do Ritual", per:"Situação atual"},
+  {id:"docs", exec:true, band:"b-docs", ico:"docs", min:"essential", aud:"ambos", title:"Relatório executivo — Análise de Documentos", q:"Os documentos fiscais estão completos e confiáveis — e o que falta capturar?", src:"XMLs · SEFAZ · fila de chaves", per:"Empresa ou carteira · mês ou trimestre"},
+  {id:"dna", exec:true, band:"b-dna", ico:"dna", min:"insight", aud:"ambos", title:"Relatório executivo — DNA Fiscal", q:"Como a empresa ou a carteira opera fiscalmente — e está pronta para o IBS e a CBS?", src:"XMLs · cadastros · cClassTrib e NBS", per:"Empresa ou carteira · período à escolha"},
+  {id:"intel", exec:true, band:"b-intel", ico:"intel", min:"insight", aud:"ambos", title:"Relatório executivo — Inteligência Fiscal", q:"Quais situações podem gerar autuação ou perda de crédito — e quais tratar primeiro?", src:"XMLs · regras · Painel de Riscos", per:"Empresa ou carteira · mês de referência"},
+  {id:"imp", exec:true, band:"b-imp", ico:"imp", min:"insight", aud:"ambos", title:"Relatório executivo — Impacto Econômico", q:"Quanto dinheiro está em jogo — a ganhar e a proteger?", src:"XMLs · custos e preços das notas", per:"Empresa ou carteira · semanas"},
+  {id:"sn", exec:true, band:"b-docs", ico:"exec", min:"essential", aud:"ambos", title:"Relatório executivo — Apuração do Simples Nacional", q:"Quanto a empresa vai pagar de DAS e a declaração já foi entregue?", src:"XMLs · motor de classificação · Integra Contador", per:"Empresa · período de apuração"},
+  {id:"ref", exec:true, band:"b-ref", ico:"ref", min:"prime", aud:"esc", title:"Relatório executivo — Apuração Assistida e RAD", q:"A CBS está apurada e quitada corretamente — e que créditos dependem dos fornecedores?", src:"API da Apuração Assistida · XMLs", per:"Empresa ou carteira · período de apuração"},
+  {id:"split", exec:true, band:"b-ref", ico:"cash", min:"prime", aud:"cli", title:"Split Payment e o caixa da empresa", q:"Quanto caixa deixa de ficar disponível com a retenção do Split Payment?", src:"XMLs · meios de pagamento · Apuração Assistida", per:"Empresa · último mês fechado"},
+  {id:"cli", exec:true, band:"b-cli", ico:"cli", min:"insight", aud:"cli", title:"Relatório ao cliente", q:"Como explico ao meu cliente o que encontramos e o que ele precisa fazer?", src:"Prioridades das 4 dimensões", per:"Empresa · situação atual"});
 
 </script>
 </body>
