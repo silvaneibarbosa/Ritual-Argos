@@ -1306,20 +1306,16 @@
         <div class="nav-sub3" id="grpPgdas">
             <button data-min-plan="prime" data-nav="PGDAS-D · Gerar DAS">Gerar DAS</button>
             <button data-min-plan="prime" data-nav="PGDAS-D · Consultar última declaração/recibo">Consultar última declaração/recibo</button>
-            <button data-min-plan="prime" data-nav="PGDAS-D · Consultar Extrato do DAS">Consultar Extrato do DAS</button>
+            <button data-min-plan="prime" data-nav="PGDAS-D · Consultar Extrato do DAS">Consultar extrato do DAS</button>
         </div>
         <button class="sub-group" data-subgroup="grpDctf" aria-expanded="false"><span>DCTFWeb</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="nav-sub3" id="grpDctf">
+            <button data-min-plan="prime" data-nav="DCTFWeb · Consultar declaração e recibo">Consultar declaração e recibo</button>
             <button data-min-plan="prime" data-nav="DCTFWeb · Gerar guia de pagamento (DARF)">Gerar guia de pagamento (DARF)</button>
-            <button data-min-plan="prime" data-nav="DCTFWeb · Consultar declaração completa">Consultar declaração completa</button>
-            <button data-min-plan="prime" data-nav="DCTFWeb · Consultar recibo de transmissão">Consultar recibo de transmissão</button>
         </div>
         <button class="sub-group" data-subgroup="grpParc" aria-expanded="false"><span>PARCSN — Parcelamento</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="nav-sub3" id="grpParc">
-            <button data-min-plan="prime" data-nav="PARCSN — Parcelamento · Consultar pedidos de parcelamento">Consultar pedidos de parcelamento</button>
-            <button data-min-plan="prime" data-nav="PARCSN — Parcelamento · Consultar parcelamento específico">Consultar parcelamento específico</button>
-            <button data-min-plan="prime" data-nav="PARCSN — Parcelamento · Consultar parcelas disponíveis">Consultar parcelas disponíveis</button>
-            <button data-min-plan="prime" data-nav="PARCSN — Parcelamento · Consultar detalhes de pagamento">Consultar detalhes de pagamento</button>
+            <button data-min-plan="prime" data-nav="PARCSN — Parcelamento · Consultar parcelamentos">Consultar parcelamentos</button>
             <button data-min-plan="prime" data-nav="PARCSN — Parcelamento · Emitir DAS de parcela">Emitir DAS de parcela</button>
         </div>
       </div>
@@ -2020,6 +2016,22 @@
         <div><h1 id="credTitle"></h1><p id="credSub"></p></div>
       </div>
       <div id="credBody"></div>
+     </section>
+
+     <section id="viewIC" class="view" aria-label="Automação Empresarial">
+      <nav class="crumb" aria-label="Trilha">
+        <button data-sn-home><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>Ritual Argos</button>
+        <span aria-hidden="true">›</span><span>Automação Empresarial</span><span aria-hidden="true">›</span><span id="icGrp"></span><span aria-hidden="true">›</span><b id="icCrumb"></b>
+      </nav>
+      <div class="doc-head">
+        <div class="dic3 sn-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#FB9A1E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
+        <div><h1 id="icTitle"></h1><p id="icSub"></p></div>
+      </div>
+      <div class="doc-filters" aria-label="Filtros">
+        <div class="fld"><label for="icEmp">Empresa</label><select id="icEmp"></select></div>
+        <div class="fld"><label for="icPer" id="icPerLbl">Período de apuração</label><select id="icPer"></select></div>
+      </div>
+      <div id="icBody"></div>
      </section>
 
      <section id="viewReports" class="view" aria-label="Relatórios de inteligência">
@@ -2736,6 +2748,11 @@ document.querySelectorAll("[data-nav]").forEach(btn=>{
     if (btn.dataset.nav === "Apuração do Simples Nacional"){ openSimples(); return; }
     if (btn.dataset.nav === "PGDAS-D · Consultar última declaração/recibo"){ openPgdas("decl"); return; }
     if (btn.dataset.nav === "PGDAS-D · Gerar DAS"){ openPgdas("das"); return; }
+    if (btn.dataset.nav === "PGDAS-D · Consultar Extrato do DAS"){ openIC("extrato"); return; }
+    if (btn.dataset.nav === "DCTFWeb · Consultar declaração e recibo"){ openIC("dctf"); return; }
+    if (btn.dataset.nav === "DCTFWeb · Gerar guia de pagamento (DARF)"){ openIC("darf"); return; }
+    if (btn.dataset.nav === "PARCSN — Parcelamento · Consultar parcelamentos"){ openIC("parc"); return; }
+    if (btn.dataset.nav === "PARCSN — Parcelamento · Emitir DAS de parcela"){ openIC("parcdas"); return; }
     if (btn.dataset.nav === "Apuração Assistida"){ aaSeed(); openAA(); return; }
     if (btn.dataset.nav === "Calculadora da Reforma"){ openCalc(); return; }
     if (btn.dataset.nav === "Credenciais SERPRO"){ openCred("serpro"); return; }
@@ -2766,7 +2783,7 @@ function refreshSideLocks(){
   });
 }
 /* Item ativo do menu acompanha a tela aberta */
-const VIEW_NAV = {viewDash:"rit", viewDocs:"docs", viewDocCompany:"docs", viewDna:"dna", viewIntel:"intel", viewIntelDetail:"intel", viewImpact:"impacto", viewImpactDetail:"impacto", viewReports:"rel", viewReport:"rel", viewExecReport:"rel", viewSimples:"nav:Apuração do Simples Nacional", viewPgdas:"nav:PGDAS-D · Gerar DAS", viewAA:"nav:Apuração Assistida", viewCalc:"nav:Calculadora da Reforma", viewCred:"nav:Credenciais SERPRO"};
+const VIEW_NAV = {viewDash:"rit", viewDocs:"docs", viewDocCompany:"docs", viewDna:"dna", viewIntel:"intel", viewIntelDetail:"intel", viewImpact:"impacto", viewImpactDetail:"impacto", viewReports:"rel", viewReport:"rel", viewExecReport:"rel", viewSimples:"nav:Apuração do Simples Nacional", viewPgdas:"nav:PGDAS-D · Gerar DAS", viewAA:"nav:Apuração Assistida", viewCalc:"nav:Calculadora da Reforma", viewCred:"nav:Credenciais SERPRO", viewIC:"nav:PGDAS-D · Consultar Extrato do DAS"};
 function syncSideActive(viewId){
   const key = VIEW_NAV[viewId];
   document.querySelectorAll("#sideNav .active").forEach(a=>a.classList.remove("active"));
@@ -7865,7 +7882,7 @@ function renderPgdas(){
  $('#pgBody').innerHTML=`${pend.length?`<section class="panel pg-sec"><div class="panel-head"><h2>Declarações transmitidas aguardando DAS (${pend.length})</h2></div><div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Período</th><th>Declaração</th><th>Vencimento</th><th class="n">Valor devido</th><th></th></tr></thead><tbody>
    ${pend.map(r=>{const t=r.rec.tx[r.rec.tx.length-1];return `<tr><td><b>${r.co.nome}</b></td><td>${snPerLbl(r.per)}</td><td class="mono" style="font-size:11.5px">${t.id}</td><td>${snDt(snVenc(r.per))}</td><td class="n">${brl2(t.das)}</td><td><button class="sn-btn amb" data-sn="pggen:${r.co.id}|${r.per}">Gerar DAS</button></td></tr>`}).join('')}</tbody></table></div></section>`:''}
   <section class="panel pg-sec"><div class="panel-head"><h2>DAS gerados (${D.length})</h2></div>${D.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Período</th><th>Nº do documento</th><th>Gerado em</th><th>Vencimento</th><th class="n">Valor</th><th>Situação</th><th>Arquivo</th></tr></thead><tbody>
-   ${D.map(x=>`<tr><td><b>${x.co.nome}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${x.co.cnpj}</span></td><td>${snPerLbl(x.per)}</td><td class="mono" style="font-size:11.5px">${x.d.num}</td><td>${fmtDT(x.d.ts)}</td><td>${snDt(new Date(x.d.venc))}</td><td class="n">${brl2(x.d.valor)}</td><td>${x.vig?'<span class="sn-pill ok">Vigente</span>':'<span class="sn-pill">Substituído</span>'}</td><td>${snFileBtn(x.d.file,'DAS')}</td></tr>`).join('')}</tbody></table></div>`:empty}</section>`;
+   ${D.map(x=>`<tr><td><b>${x.co.nome}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${x.co.cnpj}</span></td><td>${snPerLbl(x.per)}</td><td class="mono" style="font-size:11.5px">${x.d.num}</td><td>${fmtDT(x.d.ts)}</td><td>${snDt(new Date(x.d.venc))}</td><td class="n">${brl2(x.d.valor)}</td><td>${x.vig?'<span class="sn-pill ok">Vigente</span>':'<span class="sn-pill">Substituído</span>'}</td><td><div class="pg-files">${snFileBtn(x.d.file,'DAS')}<button class="sn-link" data-ic-go="extrato|${x.co.id}|${x.per}">Extrato</button></div></td></tr>`).join('')}</tbody></table></div>`:empty}</section>`;
 }
 
 
@@ -8840,6 +8857,226 @@ REPORTS.splice(0,REPORTS.length,
   {id:"ref", exec:true, band:"b-ref", ico:"ref", min:"prime", aud:"esc", title:"Relatório executivo — Apuração Assistida e RAD", q:"A CBS está apurada e quitada corretamente — e que créditos dependem dos fornecedores?", src:"API da Apuração Assistida · XMLs", per:"Empresa ou carteira · período de apuração"},
   {id:"split", exec:true, band:"b-ref", ico:"cash", min:"prime", aud:"cli", title:"Split Payment e o caixa da empresa", q:"Quanto caixa deixa de ficar disponível com a retenção do Split Payment?", src:"XMLs · meios de pagamento · Apuração Assistida", per:"Empresa · último mês fechado"},
   {id:"cli", exec:true, band:"b-cli", ico:"cli", min:"insight", aud:"cli", title:"Relatório ao cliente", q:"Como explico ao meu cliente o que encontramos e o que ele precisa fazer?", src:"Prioridades das 4 dimensões", per:"Empresa · situação atual"});
+
+
+/* ================= AUTOMAÇÃO EMPRESARIAL · Integra Contador (PGDAS-D, DCTFWeb e PARCSN) =================
+   Telas por empresa/período no mesmo padrão do PGDAS-D. Cada grupo tem uma tela de consulta e uma de emissão de guia,
+   evitando funções redundantes. Chamadas ao Integra Contador simuladas; todas dependem da credencial SERPRO da empresa. */
+const IC_KEY='argos.ic.v1';
+let IC_DB=(()=>{try{return JSON.parse(localStorage.getItem(IC_KEY)||'null')||{}}catch(e){return {}}})();
+IC_DB.dctf=IC_DB.dctf||{}; IC_DB.parc=IC_DB.parc||{};
+const icSave=()=>{try{localStorage.setItem(IC_KEY,JSON.stringify(IC_DB))}catch(e){};snSave()};
+const IC_PERS=['2026-12','2026-11','2026-10','2026-09','2026-08','2026-07'];
+const IC={mode:'extrato',emp:'all',per:'2026-11'};
+const IC_TODAY=new Date(2026,11,10);
+function icBizBack(d){while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);return d}
+function icBizFwd(d){while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d}
+const icCoLike=c=>({nome:c.name,cnpj:c.cnpj,cnpjD:c.cnpj.replace(/\D/g,''),id:c.id,modalidade:c.regime});
+const icCredCell=c=>{const s=crSerproStatus(c.id);return s.ok?'':`<div style="font-size:11px;color:#b0164a;margin-top:3px">🔒 ${s.msg}</div>`};
+const icBtn=(c,attr,lbl,cls='')=>{const s=crSerproStatus(c.id);return `<button class="sn-btn ${cls}" ${attr} ${s.ok?'':'disabled title="Credencial SERPRO pendente"'}>${lbl}</button>`};
+
+/* ---------- DCTFWeb ---------- */
+function dctfData(c,k){
+ if(c.idx%6===5) return null; /* sem obrigação: sem empregados nem retenções */
+ const r=mulberry32(snHash('dctf'+c.id+k)),sn=/Simples/.test(c.regime);
+ const folha=Math.round(((c.idx%7)+2)*16500*(.92+.16*r())*100)/100;
+ const deb=[{cod:'1082-01',d:'Contribuição previdenciária dos segurados',v:folha*.0975}];
+ if(!sn) deb.push({cod:'1138-01',d:'Contribuição patronal (CPP)',v:folha*.2},{cod:'1646-01',d:'GILRAT ajustado (RAT × FAP)',v:folha*.02*(.8+.4*r())},{cod:'1170-01',d:'Outras entidades e fundos (Terceiros)',v:folha*.058});
+ deb.push({cod:'0561-07',d:'IRRF — rendimentos do trabalho assalariado',v:folha*.061});
+ deb.forEach(x=>x.v=Math.round(x.v*100)/100);
+ const ded=Math.round(folha*.012*r()*100)/100, tot=Math.round(deb.reduce((s,x)=>s+x.v,0)*100)/100, saldo=Math.round((tot-ded)*100)/100;
+ const n=snMk(k,1),y=+n.slice(0,4),m=+n.slice(5)-1;
+ const prazo=icBizBack(new Date(y,m,15)), venc=icBizBack(new Date(y,m,20));
+ const andamento=k==='2026-12'||(k==='2026-11'&&c.idx%4===0);
+ const tx=andamento?null:new Date(y,m,2+(c.idx%7),9+(c.idx%8),12).getTime();
+ const pago=!andamento&&k<'2026-11';
+ return {folha,deb,ded,tot,saldo,prazo,venc,status:andamento?'andamento':'ativa',tx,recibo:tx?String(snHash(c.id+k+'rec')).padStart(10,'0')+'-'+String(c.idx%97).padStart(2,'0'):null,pago,pagoEm:pago?new Date(venc.getTime()-2*864e5).getTime():null,categoria:'Geral mensal'};
+}
+const dctfRec=(c,k)=>{const key=c.id+'|'+k;return IC_DB.dctf[key]||(IC_DB.dctf[key]={files:{},darf:[]})};
+function dctfFile(kind,c,k){
+ const D=dctfData(c,k),co=icCoLike(c),rec=dctfRec(c,k);
+ if(rec.files[kind]&&SN_FILES[rec.files[kind]]) return rec.files[kind];
+ const rows=kind==='decl'?[{h:'Declaração DCTFWeb — categoria '+D.categoria},['Situação','Ativa'],['Número do recibo',D.recibo],['Transmitida em',fmtDT(D.tx)],['Origem','eSocial e EFD-Reinf'],{h:'Débitos apurados'},...D.deb.map(x=>[x.cod+' - '+x.d,brl2(x.v)]),['Deduções (salário-família e salário-maternidade)','- '+brl2(D.ded)],['Saldo a pagar',brl2(D.saldo)]]
+  :[{h:'Recibo de entrega'},['Número do recibo',D.recibo],['Categoria',D.categoria],['Período de apuração',snPerLbl(k)],['Data e hora da transmissão',fmtDT(D.tx)],['Saldo a pagar declarado',brl2(D.saldo)]];
+ rows[rows.length-1].b=1;
+ const id=snStoreFile(kind==='decl'?'dctf_declaracao':'dctf_recibo',co,k,(kind==='decl'?'dctfweb_declaracao_':'dctfweb_recibo_')+co.cnpjD+'_'+snPa(k)+'.pdf',snPdfDoc(kind==='decl'?'DCTFWeb - Declaração completa':'DCTFWeb - Recibo de transmissão','Recibo nº '+D.recibo+'  -  '+D.categoria,co,k,rows),{});
+ rec.files[kind]=id; icSave(); return id;
+}
+function dctfDarf(c,k){
+ const D=dctfData(c,k),co=icCoLike(c),rec=dctfRec(c,k),ts=Date.now();
+ const num='07.'+String(snHash(c.id+k+ts)).padStart(10,'0').replace(/^(\d{2})(\d{4})(\d{4})$/,'$1.$2.$3')+'-'+(ts%10);
+ const f=snStoreFile('dctf_darf',co,k,'dctfweb_darf_'+co.cnpjD+'_'+snPa(k)+'.pdf',snPdfDoc('DARF DCTFWeb - Guia de pagamento','Recibo da declaração nº '+D.recibo,co,k,[{h:'Documento de Arrecadação de Receitas Federais'},['Número do documento',num],['Período de apuração',snPerLbl(k)],['Vencimento',snDt(D.venc)],...D.deb.map(x=>[x.cod+' - '+x.d,brl2(x.v)]),['Deduções','- '+brl2(D.ded)],['Valor total',brl2(D.saldo)]]),{num});
+ rec.darf.push({num,ts,valor:D.saldo,venc:D.venc.getTime(),file:f}); icSave();
+}
+
+/* ---------- PARCSN ---------- */
+function parcData(c){
+ if(!/Simples/.test(c.regime)||c.idx%5!==1) return [];
+ const r=mulberry32(snHash('parc'+c.id)),out=[];
+ const n=[60,48,24][c.idx%3],ini=['2024-03','2025-02','2025-07'][c.idx%3],val=Math.round((18000+r()*160000)*100)/100;
+ const miss=new Set(c.idx%2?['2026-10','2026-11']:[]);
+ out.push({num:String(1000000+c.idx*731),ini,pedido:ini+'-1'+(c.idx%9),n,val,sit:'Em parcelamento',miss,
+  debitos:['2023-06','2023-07','2023-08','2023-09'].slice(0,2+c.idx%3).map((pa,i)=>({pa,v:Math.round(val/(2+c.idx%3)*(.9+.2*(i%2))*100)/100}))});
+ if(c.idx%3===1) out.push({num:String(900000+c.idx*311),ini:'2021-05',pedido:'2021-05-12',n:24,val:Math.round(val*.4*100)/100,sit:'Encerrado por liquidação',miss:new Set(),debitos:[{pa:'2020-11',v:Math.round(val*.4*100)/100}]});
+ return out;
+}
+const parcIdx=(p,k)=>{const [y0,m0]=p.ini.split('-').map(Number),[y,m]=k.split('-').map(Number);return (y-y0)*12+(m-m0)+1};
+function parcParcela(c,p,k){
+ const i=parcIdx(p,k); if(i<1||i>p.n) return null;
+ if(p.sit!=='Em parcelamento') return {i,k,status:'paga',valor:Math.round(p.val/p.n*100)/100};
+ const base=Math.round(p.val/p.n*100)/100;
+ const last=icBizBack(new Date(+k.slice(0,4),+k.slice(5),0));
+ const ems=(IC_DB.parc[c.id+'|'+p.num]||{das:[]}).das.filter(d=>d.parcela===k);
+ if(k<'2026-12'&&!p.miss.has(k)) return {i,k,status:'paga',valor:base,pagoEm:new Date(last.getTime()-3*864e5).getTime(),das:'07.'+String(snHash(p.num+k)).padStart(10,'0').slice(0,10),banco:['Banco do Brasil','Caixa','Itaú','Bradesco'][i%4]};
+ if(k>'2026-12') return {i,k,status:'futura',valor:base,venc:last.getTime()};
+ const atraso=k<'2026-12'?Math.round((12-(+k.slice(5)))*1)+1:0;
+ const valor=Math.round(base*(1+.01*atraso)*100)/100;
+ return {i,k,status:k<'2026-12'?'atrasada':'disponivel',valor,venc:last.getTime(),ems};
+}
+function parcEmitir(c,p,k){
+ const pc=parcParcela(c,p,k),co=icCoLike(c),ts=Date.now(),key=c.id+'|'+p.num;
+ const num='07.'+String(snHash(key+k+ts)).padStart(10,'0').replace(/^(\d{2})(\d{4})(\d{4})$/,'$1.$2.$3')+'-'+(ts%10);
+ const f=snStoreFile('parc_das',co,k,'parcsn_das_'+co.cnpjD+'_'+p.num+'_'+snPa(k)+'.pdf',snPdfDoc('DAS de parcela - PARCSN','Parcelamento nº '+p.num+'  -  parcela '+pc.i+' de '+p.n,co,k,[{h:'Documento de Arrecadação do Simples Nacional - parcela'},['Número do documento',num],['Parcelamento',p.num],['Parcela',pc.i+' de '+p.n+' ('+snPerLbl(k)+')'],['Vencimento',snDt(new Date(pc.venc))],...(pc.status==='atrasada'?[['Acréscimos (juros)',brl2(pc.valor-Math.round(p.val/p.n*100)/100)]]:[]),['Valor',brl2(pc.valor)]]),{num});
+ (IC_DB.parc[key]=IC_DB.parc[key]||{das:[]}).das.push({parcela:k,num,ts,valor:pc.valor,file:f}); icSave();
+}
+
+/* ---------- Extrato do DAS ---------- */
+function extratoRows(){
+ const rows=[];
+ Object.entries(SN_DB.ap).forEach(([key,rec])=>{const [cn,pa]=key.split('|'),co=snCos().find(x=>x.cnpjD===cn);if(!co)return;const per=pa.slice(0,4)+'-'+pa.slice(4);
+  rec.das.forEach(d=>{const lt=rec.tx[rec.tx.length-1],vig=lt&&d.txId===lt.id&&d===rec.das.filter(z=>z.txId===lt.id).slice(-1)[0];
+   const paid=vig&&per<'2026-11'; rows.push({tipo:'PGDAS-D',c:DOC_ALL.find(x=>x.id===co.id),per,num:d.num,emis:d.ts,venc:d.venc,valor:d.valor,file:d.file,T:(rec.tx.find(t=>t.id===d.txId)||{}).T||{},vig,paid,pagoEm:paid?d.venc-2*864e5:null});});});
+ Object.entries(IC_DB.parc).forEach(([key,r])=>{const [id,num]=key.split('|'),c=DOC_ALL.find(x=>x.id===id);r.das.forEach(d=>rows.push({tipo:'PARCSN',c,per:d.parcela,num:d.num,emis:d.ts,venc:null,valor:d.valor,file:d.file,parc:num,vig:true,paid:false}))});
+ return rows;
+}
+
+/* ---------- Tela ---------- */
+const IC_MODES={
+ extrato:{grp:'PGDAS-D',t:'Consultar extrato do DAS',nav:'PGDAS-D · Consultar Extrato do DAS',sub:'Extrato dos DAS emitidos pelo Argos (PGDAS-D e parcelas do PARCSN): composição por tributo e situação do pagamento. Serviço CONSEXTRATO16.',filter:c=>/Simples/.test(c.regime)},
+ dctf:{grp:'DCTFWeb',t:'Consultar declaração e recibo',nav:'DCTFWeb · Consultar declaração e recibo',sub:'Declaração completa e recibo de transmissão da DCTFWeb por empresa e período, com os débitos apurados a partir do eSocial e da EFD-Reinf.'},
+ darf:{grp:'DCTFWeb',t:'Gerar guia de pagamento (DARF)',nav:'DCTFWeb · Gerar guia de pagamento (DARF)',sub:'Emissão do DARF do saldo a pagar das declarações ativas, arquivado por empresa e período.'},
+ parc:{grp:'PARCSN — Parcelamento',t:'Consultar parcelamentos',nav:'PARCSN — Parcelamento · Consultar parcelamentos',sub:'Pedidos de parcelamento do Simples Nacional, detalhe de cada parcelamento, situação da parcela do período e detalhes dos pagamentos realizados.',filter:c=>/Simples/.test(c.regime)},
+ parcdas:{grp:'PARCSN — Parcelamento',t:'Emitir DAS de parcela',nav:'PARCSN — Parcelamento · Emitir DAS de parcela',sub:'Parcelas disponíveis para emissão no período (inclusive as em atraso) e DAS de parcela já emitidos.',filter:c=>/Simples/.test(c.regime)}
+};
+function openIC(mode,emp,per){
+ crSeed(); snSeed(); IC.mode=mode; const M=IC_MODES[mode];
+ if(emp) IC.emp=emp; if(per) IC.per=per; else if(mode==='extrato') IC.per='all';
+ const list=DOC_ALL.filter(M.filter||(()=>true)).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ if(IC.emp!=='all'&&!list.some(c=>c.id===IC.emp)) IC.emp='all';
+ $('#icEmp').innerHTML='<option value="all">Todas as empresas'+(M.filter?' do Simples Nacional':'')+' ('+list.length+')</option>'+list.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+ $('#icPer').innerHTML=(mode==='extrato'?'<option value="all">Todos os períodos</option>':'')+IC_PERS.map(k=>`<option value="${k}">${snPerLbl(k)}${k==='2026-12'?' (em curso)':''}</option>`).join('');
+ if(mode!=='extrato'&&IC.per==='all') IC.per='2026-11';
+ $('#icEmp').value=IC.emp; $('#icPer').value=IC.per;
+ $('#icPerLbl').textContent=mode.startsWith('parc')?'Mês da parcela':'Período de apuração';
+ VIEW_NAV.viewIC='nav:'+M.nav; showView('viewIC'); renderIC();
+}
+function icList(){const M=IC_MODES[IC.mode];return DOC_ALL.filter(M.filter||(()=>true)).filter(c=>IC.emp==='all'||c.id===IC.emp).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
+function renderIC(){
+ const M=IC_MODES[IC.mode],k=IC.per;
+ $('#icGrp').textContent=M.grp; $('#icCrumb').textContent=M.t; $('#icTitle').textContent=M.t; $('#icSub').textContent=M.sub;
+ const semCred=icList().filter(c=>!crSerproStatus(c.id).ok).length;
+ const credNote=semCred?`<div class="sn-alert r" style="align-items:center;flex-wrap:wrap">🔒<span style="flex:1 1 400px;min-width:0"><b>${semCred} empresa(s) sem acesso ao Integra Contador</b> neste recorte: consultas e emissões bloqueadas até regularizar a credencial.</span><button class="sn-btn" data-ic="cred">Ver credenciais SERPRO</button></div>`:'';
+ $('#icBody').innerHTML=credNote+({extrato:icExtrato,dctf:icDctf,darf:icDarf,parc:icParc,parcdas:icParcDas})[IC.mode](k);
+}
+const icKpis=a=>`<div class="cx-g4">${a.map(([l,v,s,dark])=>`<div class="cx-kpi ${dark?'dark':''}"><small>${l}</small><b>${v}</b><span>${s}</span></div>`).join('')}</div>`;
+const icEmpty=t=>`<div class="empty-note">${t}</div>`;
+const icEmpCell=c=>`<td><b>${c.name}</b><br><span style="color:var(--muted);font-size:11.5px">CNPJ ${c.cnpj}</span>${icCredCell(c)}</td>`;
+
+function icExtrato(k){
+ const ids=new Set(icList().map(c=>c.id));
+ const rows=extratoRows().filter(r=>ids.has(r.c.id)&&(k==='all'||r.per===k)).sort((a,b)=>b.per.localeCompare(a.per)||b.emis-a.emis);
+ const venc=r=>r.venc?new Date(r.venc):icBizBack(new Date(+r.per.slice(0,4),+r.per.slice(5),0));
+ const st=r=>!r.vig?['Substituído',''] : r.paid?['Pago','ok'] : venc(r)<IC_TODAY?['Vencido','w'] : ['Em aberto','am'];
+ const pago=rows.filter(r=>r.paid).reduce((s,r)=>s+r.valor,0),aberto=rows.filter(r=>r.vig&&!r.paid).reduce((s,r)=>s+r.valor,0);
+ return icKpis([['DAS emitidos',fmt(rows.length),'PGDAS-D e parcelas',true],['Pagos',brl2(pago),rows.filter(r=>r.paid).length+' documento(s)'],['Em aberto',brl2(aberto),rows.filter(r=>r.vig&&!r.paid).length+' documento(s)'],['Vencidos sem pagamento',fmt(rows.filter(r=>st(r)[0]==='Vencido').length),'pagamento não localizado']])
+ +`<section class="panel pg-sec"><div class="panel-head"><h2>DAS do recorte (${rows.length})</h2></div>
+ ${rows.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Origem</th><th>Período</th><th>Nº do DAS</th><th>Vencimento</th><th class="n">Valor</th><th>Pagamento</th><th></th></tr></thead><tbody>
+ ${rows.map((r,i)=>{const s=st(r);return `<tr>${icEmpCell(r.c)}<td>${r.tipo}${r.parc?`<br><span style="color:var(--muted);font-size:11px">Parc. ${r.parc}</span>`:''}</td><td>${snPerLbl(r.per)}</td><td class="mono" style="font-size:11.5px">${r.num}</td><td>${snDt(venc(r))}</td><td class="n">${brl2(r.valor)}</td><td><span class="sn-pill ${s[1]}">${s[0]}</span>${r.paid?`<br><span style="font-size:11px;color:var(--muted)">${snDt(new Date(r.pagoEm))}</span>`:''}</td><td>${icBtn(r.c,`data-ic="ext:${i}"`,'Ver extrato')}</td></tr>`}).join('')}</tbody></table></div>`:icEmpty('Nenhum DAS emitido pelo Argos neste recorte. Os DAS gerados em PGDAS-D › Gerar DAS e em PARCSN › Emitir DAS de parcela aparecem aqui.')}</section>`;
+}
+function icExtratoDrawer(i){
+ const ids=new Set(icList().map(c=>c.id));
+ const r=extratoRows().filter(x=>ids.has(x.c.id)&&(IC.per==='all'||x.per===IC.per)).sort((a,b)=>b.per.localeCompare(a.per)||b.emis-a.emis)[i];
+ const comp=r.tipo==='PGDAS-D'?SN_TRIB.filter(t=>r.T[t.k]>0).map(t=>[t.n+' ('+t.cod+')',r.T[t.k]]):[['Parcela do parcelamento '+r.parc,r.valor]];
+ openDrawer({icon:'<span style="color:#fff">'+SICO.search+'</span>',bg:'#00202D',title:'Extrato do DAS',sub:`${r.c.name} · ${snPerLbl(r.per)} · nº ${r.num}`,
+  html:`<div class="sn-kpis"><div class="sn-kpi"><small>Valor do DAS</small><b>${brl2(r.valor)}</b></div><div class="sn-kpi"><small>Pagamento</small><b style="font-size:15px">${r.paid?'Pago em '+snDt(new Date(r.pagoEm)):'Não localizado'}</b></div></div>
+  <h4 style="margin:14px 0 6px;font-size:13px">Composição</h4><table class="pg-table"><tbody>${comp.map(([n,v])=>`<tr><td>${n}</td><td class="n">${brl2(v)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${brl2(r.valor)}</b></td></tr></tbody></table>
+  <p class="sn-note">Emitido em ${fmtDT(r.emis)}${r.paid?' · arrecadação confirmada pela Receita':' · o pagamento aparece no extrato após a compensação bancária'}.</p><div class="acts" style="display:flex;gap:8px">${snFileBtn(r.file,'DAS (PDF)')}</div>`});
+}
+function icDctf(k){
+ const L=icList().map(c=>({c,D:dctfData(c,k)}));
+ const at=L.filter(x=>x.D&&x.D.status==='ativa'),an=L.filter(x=>x.D&&x.D.status==='andamento');
+ return icKpis([['Declarações ativas',fmt(at.length),'transmitidas e com recibo',true],['Em andamento',fmt(an.length),'ainda não transmitidas'],['Saldo a pagar declarado',brl2(at.reduce((s,x)=>s+x.D.saldo,0)),'declarações ativas'],['Sem obrigação',fmt(L.filter(x=>!x.D).length),'sem empregados ou retenções']])
+ +`<section class="panel pg-sec"><div class="panel-head"><h2>Declarações de ${snPerLbl(k)} · categoria Geral mensal</h2></div>
+ <div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Situação</th><th>Transmitida em</th><th>Recibo</th><th class="n">Débitos</th><th class="n">Saldo a pagar</th><th>Declaração e recibo</th></tr></thead><tbody>
+ ${L.slice(0,IC.emp==='all'?40:1).map(({c,D})=>`<tr>${icEmpCell(c)}<td>${!D?'<span class="sn-pill">Sem obrigação</span>':D.status==='ativa'?'<span class="sn-pill ok">Ativa</span>':`<span class="sn-pill am">Em andamento</span><br><span style="font-size:11px;color:var(--muted)">prazo ${snDt(D.prazo)}</span>`}</td><td>${D&&D.tx?fmtDT(D.tx):'—'}</td><td class="mono" style="font-size:11.5px">${D&&D.recibo||'—'}</td><td class="n">${D?brl2(D.tot):'—'}</td><td class="n">${D?brl2(D.saldo):'—'}</td>
+  <td>${D&&D.status==='ativa'?`<div class="pg-files">${(()=>{const r=dctfRec(c,k);return (r.files.decl?snFileBtn(r.files.decl,'Declaração'):icBtn(c,`data-ic="dfile:${c.id}|decl" title="Consultar declaração completa"`,'Declaração'))+(r.files.rec?snFileBtn(r.files.rec,'Recibo'):icBtn(c,`data-ic="dfile:${c.id}|rec" title="Consultar recibo de transmissão"`,'Recibo'))})()}<button class="sn-link" data-ic="ddet:${c.id}">Débitos</button></div>`:'—'}</td></tr>`).join('')}</tbody></table></div>
+ ${IC.emp==='all'&&L.length>40?`<p class="sn-note">Mostrando 40 de ${L.length} empresas — selecione uma empresa para ver só ela.</p>`:''}</section>`;
+}
+function icDctfDrawer(id){
+ const c=DOC_ALL.find(x=>x.id===id),D=dctfData(c,IC.per);
+ openDrawer({icon:'<span style="color:#fff">'+SICO.search+'</span>',bg:'#025159',title:'DCTFWeb · débitos apurados',sub:`${c.name} · ${snPerLbl(IC.per)} · recibo ${D.recibo}`,
+  html:`<table class="pg-table"><thead><tr><th>Código</th><th>Débito</th><th class="n">Valor</th></tr></thead><tbody>${D.deb.map(x=>`<tr><td class="mono">${x.cod}</td><td style="white-space:normal">${x.d}</td><td class="n">${brl2(x.v)}</td></tr>`).join('')}<tr><td></td><td>Deduções (salário-família e salário-maternidade)</td><td class="n">− ${brl2(D.ded)}</td></tr><tr><td></td><td><b>Saldo a pagar</b></td><td class="n"><b>${brl2(D.saldo)}</b></td></tr></tbody></table>
+  <p class="sn-note">Base: remunerações de ${brl2(D.folha)} informadas no eSocial e retenções da EFD-Reinf. ${/Simples/.test(c.regime)?'Empresa do Simples: a contribuição patronal está no DAS.':''}</p>`});
+}
+function icDarf(k){
+ const L=icList().map(c=>({c,D:dctfData(c,k)})).filter(x=>x.D);
+ const ok=L.filter(x=>x.D.status==='ativa'&&x.D.saldo>0);
+ const st=x=>{const r=dctfRec(x.c,k),g=r.darf.slice(-1)[0];return x.D.pago?['Pago','ok',g]:g?['DARF gerado','am',g]:x.D.venc<IC_TODAY?['Vencido sem DARF','w',null]:['A gerar','w',null]};
+ const hist=[];icList().forEach(c=>IC_PERS.forEach(p=>{const r=IC_DB.dctf[c.id+'|'+p];if(r)r.darf.forEach(d=>hist.push({c,p,d}))}));hist.sort((a,b)=>b.d.ts-a.d.ts);
+ return icKpis([['Saldo a pagar',brl2(ok.reduce((s,x)=>s+x.D.saldo,0)),ok.length+' declaração(ões) ativa(s)',true],['DARF gerados',fmt(ok.filter(x=>st(x)[0]==='DARF gerado').length),'no período'],['A gerar',fmt(ok.filter(x=>st(x)[0].startsWith('A gerar')||st(x)[0].startsWith('Vencido')).length),'vencimento '+(ok[0]?snDt(ok[0].D.venc):'—')],['Em andamento',fmt(L.filter(x=>x.D.status==='andamento').length),'transmita antes de gerar o DARF']])
+ +`<section class="panel pg-sec"><div class="panel-head"><h2>Saldo a pagar de ${snPerLbl(k)}</h2></div>
+ ${ok.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Recibo da declaração</th><th>Vencimento</th><th class="n">Valor</th><th>Situação</th><th></th></tr></thead><tbody>
+ ${ok.slice(0,40).map(x=>{const s=st(x);return `<tr>${icEmpCell(x.c)}<td class="mono" style="font-size:11.5px">${x.D.recibo}</td><td>${snDt(x.D.venc)}</td><td class="n">${brl2(x.D.saldo)}</td><td><span class="sn-pill ${s[1]}">${s[0]}</span>${s[0]==='Pago'?`<br><span style="font-size:11px;color:var(--muted)">${snDt(new Date(x.D.pagoEm))}</span>`:''}</td><td><div class="pg-files">${s[2]?snFileBtn(s[2].file,'DARF'):''}${s[0]==='Pago'?'':icBtn(x.c,`data-ic="darf:${x.c.id}"`,s[2]?'Gerar novamente':'Gerar DARF',s[2]?'':'amb')}</div></td></tr>`}).join('')}</tbody></table></div>`:icEmpty('Nenhuma declaração ativa com saldo a pagar neste recorte.')}</section>
+ <section class="panel pg-sec"><div class="panel-head"><h2>DARF gerados (${hist.length})</h2></div>${hist.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Período</th><th>Nº do documento</th><th>Gerado em</th><th>Vencimento</th><th class="n">Valor</th><th>Arquivo</th></tr></thead><tbody>${hist.map(h=>`<tr><td><b>${h.c.name}</b></td><td>${snPerLbl(h.p)}</td><td class="mono" style="font-size:11.5px">${h.d.num}</td><td>${fmtDT(h.d.ts)}</td><td>${snDt(new Date(h.d.venc))}</td><td class="n">${brl2(h.d.valor)}</td><td>${snFileBtn(h.d.file,'DARF')}</td></tr>`).join('')}</tbody></table></div>`:icEmpty('Nenhum DARF gerado pelo Argos ainda.')}</section>`;
+}
+const PARC_ST={paga:['Paga','ok'],disponivel:['Disponível','am'],atrasada:['Em atraso','w'],futura:['A vencer',''],fora:['—','']};
+function icParc(k){
+ const P=[];icList().forEach(c=>parcData(c).forEach(p=>P.push({c,p,pc:parcParcela(c,p,k)})));
+ const at=P.filter(x=>x.p.sit==='Em parcelamento');
+ const saldo=at.reduce((s,x)=>{const pagas=Math.max(0,Math.min(x.p.n,parcIdx(x.p,'2026-11'))-x.p.miss.size);return s+Math.round(x.p.val/x.p.n*(x.p.n-pagas)*100)/100},0);
+ return icKpis([['Parcelamentos ativos',fmt(at.length),fmt(new Set(at.map(x=>x.c.id)).size)+' empresa(s)',true],['Saldo a parcelar',brl2(saldo),'parcelas restantes (sem juros)'],['Parcelas em atraso',fmt(at.reduce((s,x)=>s+[...x.p.miss].length,0)),'risco de rescisão'],[`Parcela de ${snPerLbl(k)}`,fmt(at.filter(x=>x.pc&&x.pc.status==='paga').length)+' paga(s)',fmt(at.filter(x=>x.pc&&x.pc.status!=='paga').length)+' em aberto']])
+ +`<section class="panel pg-sec"><div class="panel-head"><h2>Pedidos de parcelamento (${P.length})</h2></div>
+ ${P.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Parcelamento</th><th>Pedido</th><th>Situação</th><th class="n">Valor consolidado</th><th>Parcelas</th><th>Parcela de ${snPerLbl(k)}</th><th></th></tr></thead><tbody>
+ ${P.map(x=>{const pagas=x.p.sit==='Em parcelamento'?Math.max(0,Math.min(x.p.n,parcIdx(x.p,'2026-11'))-x.p.miss.size):x.p.n;const s=x.pc?PARC_ST[x.pc.status]:['Fora do prazo do parcelamento',''];return `<tr>${icEmpCell(x.c)}<td class="mono" style="font-size:11.5px">${x.p.num}</td><td>${crDate(x.p.pedido.length===10?x.p.pedido:x.p.pedido+'0')}</td><td><span class="sn-pill ${x.p.sit==='Em parcelamento'?'am':'ok'}">${x.p.sit}</span></td><td class="n">${brl2(x.p.val)}</td><td>${pagas} de ${x.p.n} pagas</td><td><span class="sn-pill ${s[1]}">${s[0]}</span>${x.pc?`<br><span style="font-size:11px;color:var(--muted)">${brl2(x.pc.valor)}</span>`:''}</td><td>${icBtn(x.c,`data-ic="pdet:${x.c.id}|${x.p.num}"`,'Detalhar')}</td></tr>`}).join('')}</tbody></table></div>`:icEmpty('Nenhum parcelamento do Simples Nacional neste recorte.')}</section>`;
+}
+function icParcDrawer(id,num){
+ const c=DOC_ALL.find(x=>x.id===id),p=parcData(c).find(x=>x.num===num);
+ const ks=[];for(let i=1;i<=p.n;i++){const [y0,m0]=p.ini.split('-').map(Number);let m=m0+i-1,y=y0;while(m>12){m-=12;y++}ks.push(y+'-'+String(m).padStart(2,'0'))}
+ const show=ks.filter(k=>k<='2027-02').slice(-14);
+ openDrawer({icon:'<span style="color:#fff">'+SICO.search+'</span>',bg:'#00202D',title:'Parcelamento nº '+p.num,sub:`${c.name} · ${p.sit} · ${p.n} parcelas`,
+  html:`<div class="sn-kpis"><div class="sn-kpi"><small>Valor consolidado</small><b>${brl2(p.val)}</b></div><div class="sn-kpi"><small>Parcela básica</small><b>${brl2(Math.round(p.val/p.n*100)/100)}</b></div></div>
+  <h4 style="margin:14px 0 6px;font-size:13px">Débitos consolidados</h4><table class="pg-table"><tbody>${p.debitos.map(d=>`<tr><td>PGDAS-D ${snPerLbl(d.pa)}</td><td class="n">${brl2(d.v)}</td></tr>`).join('')}</tbody></table>
+  <h4 style="margin:14px 0 6px;font-size:13px">Parcelas e detalhes de pagamento</h4><table class="pg-table"><thead><tr><th>Parcela</th><th>Situação</th><th class="n">Valor</th></tr></thead><tbody>
+  ${show.map(k=>{const pc=parcParcela(c,p,k);if(!pc)return '';const s=PARC_ST[pc.status];return `<tr><td>${pc.i}ª · ${snPerLbl(k)}</td><td style="white-space:normal"><span class="sn-pill ${s[1]}">${s[0]}</span>${pc.status==='paga'&&pc.pagoEm?`<br><span style="font-size:11px;color:var(--muted)">Pago em ${snDt(new Date(pc.pagoEm))} · DAS ${pc.das} · ${pc.banco}</span>`:''}</td><td class="n">${brl2(pc.valor)}</td></tr>`}).join('')}</tbody></table>
+  ${p.miss.size?`<div class="sn-alert w" style="margin-top:12px">${p.miss.size} parcela(s) em atraso. Atrasos de 3 parcelas, consecutivas ou não, podem levar à rescisão do parcelamento.</div>`:''}
+  ${p.sit==='Em parcelamento'?`<div style="margin-top:12px"><button class="sn-btn amb" data-ic="goparcdas:${c.id}">Emitir DAS de parcela</button></div>`:''}`});
+}
+function icParcDas(k){
+ const R=[];icList().forEach(c=>parcData(c).filter(p=>p.sit==='Em parcelamento').forEach(p=>{
+  const ks=[...p.miss].filter(m=>m<=k).concat(parcParcela(c,p,k)&&parcParcela(c,p,k).status!=='paga'&&!p.miss.has(k)?[k]:[]);
+  ks.forEach(m=>{const pc=parcParcela(c,p,m);if(pc&&pc.status!=='paga'&&pc.status!=='futura')R.push({c,p,k:m,pc})});}));
+ const hist=[];Object.entries(IC_DB.parc).forEach(([key,r])=>{const [id,num]=key.split('|'),c=DOC_ALL.find(x=>x.id===id);if(!icList().some(x=>x.id===id))return;r.das.forEach(d=>hist.push({c,num,d}))});hist.sort((a,b)=>b.d.ts-a.d.ts);
+ return icKpis([['Parcelas disponíveis',fmt(R.length),'para emissão',true],['Valor total',brl2(R.reduce((s,x)=>s+x.pc.valor,0)),'com acréscimos das atrasadas'],['Em atraso',fmt(R.filter(x=>x.pc.status==='atrasada').length),'emitir e pagar primeiro'],['DAS de parcela emitidos',fmt(hist.length),'pelo Argos']])
+ +`<section class="panel pg-sec"><div class="panel-head"><h2>Parcelas disponíveis até ${snPerLbl(k)}</h2></div>
+ ${R.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Parcelamento</th><th>Parcela</th><th>Vencimento</th><th class="n">Valor</th><th>Situação</th><th></th></tr></thead><tbody>
+ ${R.map(x=>{const s=PARC_ST[x.pc.status],em=(IC_DB.parc[x.c.id+'|'+x.p.num]||{das:[]}).das.filter(d=>d.parcela===x.k).slice(-1)[0];return `<tr>${icEmpCell(x.c)}<td class="mono" style="font-size:11.5px">${x.p.num}</td><td>${x.pc.i}ª · ${snPerLbl(x.k)}</td><td>${snDt(new Date(x.pc.venc))}</td><td class="n">${brl2(x.pc.valor)}</td><td><span class="sn-pill ${s[1]}">${s[0]}</span></td><td><div class="pg-files">${em?snFileBtn(em.file,'DAS'):''}${icBtn(x.c,`data-ic="pdas:${x.c.id}|${x.p.num}|${x.k}"`,em?'Emitir novamente':'Emitir DAS',em?'':'amb')}</div></td></tr>`}).join('')}</tbody></table></div>`:icEmpty('Nenhuma parcela disponível para emissão neste recorte.')}</section>
+ <section class="panel pg-sec"><div class="panel-head"><h2>DAS de parcela emitidos (${hist.length})</h2></div>${hist.length?`<div style="overflow-x:auto"><table class="pg-table"><thead><tr><th>Empresa</th><th>Parcelamento</th><th>Parcela</th><th>Nº do documento</th><th>Emitido em</th><th class="n">Valor</th><th>Arquivo</th></tr></thead><tbody>${hist.map(h=>`<tr><td><b>${h.c.name}</b></td><td class="mono" style="font-size:11.5px">${h.num}</td><td>${snPerLbl(h.d.parcela)}</td><td class="mono" style="font-size:11.5px">${h.d.num}</td><td>${fmtDT(h.d.ts)}</td><td class="n">${brl2(h.d.valor)}</td><td>${snFileBtn(h.d.file,'DAS')}</td></tr>`).join('')}</tbody></table></div>`:icEmpty('Nenhum DAS de parcela emitido pelo Argos ainda.')}</section>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ic]');if(!b||b.disabled)return;const [a,p]=b.dataset.ic.split(':');
+ if(a==='cred'){CR.tab='pend';openCred('serpro')}
+ else if(a==='ext') icExtratoDrawer(+p);
+ else if(a==='dfile'){const [id,kind]=p.split('|'),c=DOC_ALL.find(x=>x.id===id);b.disabled=true;b.innerHTML='<span class="sn-spin" style="border-color:#bbb;border-top-color:#025159"></span> Consultando…';setTimeout(()=>{const f=dctfFile(kind,c,IC.per);renderIC();snOpenFile(f)},700)}
+ else if(a==='ddet') icDctfDrawer(p);
+ else if(a==='darf'){const c=DOC_ALL.find(x=>x.id===p);dctfDarf(c,IC.per);renderIC();toast('DARF gerado e arquivado por empresa e período.')}
+ else if(a==='pdet'){const [id,num]=p.split('|');icParcDrawer(id,num)}
+ else if(a==='goparcdas'){closeDrawer();openIC('parcdas',p)}
+ else if(a==='pdas'){const [id,num,k]=p.split('|'),c=DOC_ALL.find(x=>x.id===id),pp=parcData(c).find(x=>x.num===num);parcEmitir(c,pp,k);renderIC();toast('DAS de parcela emitido e arquivado.')}
+});
+document.getElementById('icEmp').addEventListener('change',e=>{IC.emp=e.target.value;renderIC()});
+document.getElementById('icPer').addEventListener('change',e=>{IC.per=e.target.value;renderIC()});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ic-go]');if(!b)return;const [m,id,per]=b.dataset.icGo.split('|');openIC(m,id,per)});
 
 </script>
 </body>
