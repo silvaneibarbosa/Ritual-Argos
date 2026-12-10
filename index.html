@@ -2071,10 +2071,10 @@
       <div class="rep-head">
         <div class="dic3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FB9A1E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 17v-3"/><path d="M12 17v-6"/><path d="M16 17v-4"/></svg></div>
         <div><h1>Relatórios de inteligência</h1>
-        <p>Análises da carteira escritas para quem decide: cada relatório responde a uma pergunta, explica o contexto, mostra o cenário e indica o que fazer — e diz, em cada número, se é documentado, estimado ou um indício a validar.</p></div>
+        <p>Um relatório para cada inteligência do Ritual. Cada um lê os dados da empresa ou da carteira, explica o que eles significam e indica a decisão a tomar — e diz, em cada número, se é documentado, estimado ou um indício a validar.</p></div>
       </div>
       <div class="rep-bar">
-        <div class="rep-filter" id="repAud" role="group" aria-label="Filtrar por público">
+        <div class="rep-filter" id="repAud" role="group" aria-label="Filtrar por público" hidden>
           <button class="on" data-aud="todos">Todos</button><button data-aud="esc">Para o escritório</button><button data-aud="cli">Para o cliente</button>
         </div>
         <span class="rep-cover" id="repCover"></span>
@@ -2948,7 +2948,7 @@ function renderReportsHub(){
   $("#repGrid").innerHTML = list.map(r=>{
     const locked = PLAN_RANK[PLAN] < PLAN_RANK[r.min];
     return `<button class="rep-card ${locked?"locked":""}" data-rep="${r.id}" aria-label="${r.title}${locked?" — disponível no plano "+PLAN_NAME[r.min]:""}">
-      <span class="band ${r.band}"><span class="ico">${RP_ICO[r.ico]}</span><h3>${r.title}</h3></span>${r.exec?`<span class="new">Novo formato · PDF</span>`:""}
+      <span class="band ${r.band}"><span class="ico">${RP_ICO[r.ico]}</span><h3>${r.title}</h3></span>
       <span class="body">
         <span class="q">${r.q}</span>
         <span class="meta"><span class="${r.aud==="cli"?"aud-cli":""}">${r.aud==="cli"?"Para o cliente empresário":r.aud==="ambos"?"Contador e empresário":"Para o escritório"}</span><span>${r.per}</span><span>${r.src}</span></span>
@@ -3264,12 +3264,13 @@ function rxPage(kind, body){
 function rxOwner(txt){ return `<div class="rx-owner"><small>Em linguagem direta — para o empresário</small><p>${txt}</p></div>`; }
 function rxInsight(txt, tone){ return `<div class="rx-insight ${tone||""}"><span class="ic">${tone==="good"?"✓":tone==="neutral"?"i":"!"}</span><span>${txt}</span></div>`; }
 function rxActs(list){ return `<div class="rx-acts">${list.map(a=>`<div class="rx-act"><span class="t">${a.t}</span><span class="d">${a.d}</span><span class="w"><span>${a.quem}</span><span class="pz">${a.prazo}</span></span></div>`).join("")}</div>`; }
+const rxLc = t => /^[A-ZÀ-Ú]{2,}/.test(t) ? t : t.charAt(0).toLowerCase()+t.slice(1);
 function rxParecer(p){
   return `<div class="rx-par">
-    <div class="q">O que foi identificado</div><div>${p.ident}</div>
-    <div class="q">Relevância</div><div>${p.relev}</div>
-    <div class="q">Possíveis impactos</div><div>${p.imp}</div>
-    <div class="q">Pontos de atenção</div><div><ul>${p.aten.map(a=>`<li>${a}</li>`).join("")}</ul></div>
+    <div class="q">O que os dados mostram</div><div>${p.ident}</div>
+    <div class="q">Como interpretar</div><div>${p.relev}</div>
+    <div class="q">O que decidir</div><div>${p.imp}</div>
+    <div class="q">Limites desta leitura</div><div><ul>${p.aten.map(a=>`<li>${a}</li>`).join("")}</ul></div>
   </div>`;
 }
 
@@ -3312,11 +3313,14 @@ function rxDnaPages(){
   const devolPct = d.vendas ? d.devol/d.vendas*100 : 0;
   const simDelta = d.cmpSim ? meanCur - d.mean(d.cmpSim) : null;
   const pages = [];
+  /* Mudanças de padrão vêm do painel do DNA Fiscal (DNA_CHANGES), nunca digitadas no texto */
+  const chST=DNA_CHANGES[0].delta.replace(" de participação",""), nCst60=((DNA_CHANGES[1].title.match(/(\d+) empresas/)||[])[1])||"algumas", ncmTop=DNA_NCM[0];
+  const tribLow=DNA_TRIB.filter(t=>t.name!=="Outros").slice().sort((a,b)=>a.dest-b.dest).slice(0,2);
 
   /* Página 1 — Visão executiva */
   const verdict = c
     ? `<b>${c.name.replace(/ (Ltda\.|S\.A\.|Eireli)$/,"")}</b> movimentou <b>${compactValor(d.scope.valor)}</b> em ${fmt(d.scope.docs)} documentos no período${d.prevValor?`, ${rxSign(rxVar(d.scope.valor,d.prevValor))}${rxPct(Math.abs(rxVar(d.scope.valor,d.prevValor)))} ${d.prevRef.replace("vs. ","em relação ao ")}`:""}. O perfil é ${d.vendas>d.compras?"vendedor":"comprador"}: para cada R$ 1,00 comprado, <b>R$ ${vendCompra.toFixed(2).replace(".",",")}</b> foram vendidos. A identificação fiscal média é de <b>${rxPct(meanCur)}</b>${simDelta!=null?`, <b>${simDelta>=0?"acima":"abaixo"}</b> das empresas similares (${rxSign(simDelta)}${Math.abs(simDelta).toFixed(1).replace(".",",")} p.p.)`:""}; o ponto mais frágil é <b>${weak.label}</b>.`
-    : `A carteira movimentou <b>${compactValor(d.scope.valor)}</b> em ${fmt(d.scope.docs)} documentos${d.prevValor?`, <b>${rxSign(rxVar(d.scope.valor,d.prevValor))}${rxPct(Math.abs(rxVar(d.scope.valor,d.prevValor)))}</b> ${d.prevRef.replace("vs. ","em relação ao ")}`:""}. O perfil é predominantemente <b>comercial</b> e a <b>substituição tributária ganhou espaço nas vendas</b> (+4,1 p.p.), o que muda quem recolhe o ICMS e como os créditos são tomados. A identificação fiscal média é de <b>${rxPct(meanCur)}</b>, com <b>${weak.label}</b> como ponto mais frágil.`;
+    : `A carteira movimentou <b>${compactValor(d.scope.valor)}</b> em ${fmt(d.scope.docs)} documentos${d.prevValor?`, <b>${rxSign(rxVar(d.scope.valor,d.prevValor))}${rxPct(Math.abs(rxVar(d.scope.valor,d.prevValor)))}</b> ${d.prevRef.replace("vs. ","em relação ao ")}`:""}. O perfil é predominantemente <b>comercial</b> e a <b>substituição tributária ganhou espaço nas vendas</b> (${chST}), o que muda quem recolhe o ICMS e como os créditos são tomados. A identificação fiscal média é de <b>${rxPct(meanCur)}</b>, com <b>${weak.label}</b> como ponto mais frágil.`;
   pages.push(`
     <div><div class="rx-kick">Relatório executivo inteligente</div><div class="rx-h1">DNA Fiscal${c?" da empresa":" da carteira"}</div>
     <p class="rx-lead">Como ${c?"a empresa opera":"as empresas operam"} do ponto de vista fiscal — o que vende${c?"":"m"}, o que compra${c?"":"m"}, com quais códigos e tributos — e o que mudou de padrão no período. O DNA <b>descreve</b> o perfil; riscos e prioridades estão no relatório de Inteligência Fiscal.</p></div>
@@ -3330,12 +3334,12 @@ function rxDnaPages(){
     </div>
     <div class="rx-hl">
       <div style="--c:#13875f"><small>Ponto forte</small><p><b>${strong.label}</b> é o eixo mais bem identificado (${rxPct(strong.v)}), ${strong.dv>=0?"com melhora":"com leve queda"} de ${Math.abs(strong.dv).toFixed(1).replace(".",",")} p.p. no período.</p></div>
-      <div style="--c:#d0302f"><small>Ponto de atenção</small><p>${c?`<b>${weak.label}</b> tem a menor cobertura (${rxPct(weak.v)}). Itens sem essa identificação reduzem a confiabilidade das análises de risco da empresa.`:`<b>${rxPct(d.stVendas)} das vendas</b> já são com ST (CFOP 5.405), após alta de 4,1 p.p. — exige cadastro de ST correto por produto.`}</p></div>
-      <div style="--c:#D6225A"><small>${c?"Comparação":"Mudança de padrão"}</small><p>${c?`Devoluções equivalem a <b>${rxPct(devolPct)}</b> das vendas; ${d.cmpSim?`comparada a ${d.simN} empresas similares (${c.regime}, ${activityOf(c)}), a empresa está ${simDelta>=0?"acima":"abaixo"} da média.`:"não há empresas similares suficientes para comparação."}`:`<b>CST 60</b> passou a aparecer em compras de <b>12 empresas</b> que antes compravam com CST 00 — muda o crédito de ICMS.`}</p></div>
+      <div style="--c:#d0302f"><small>Ponto de atenção</small><p>${c?`<b>${weak.label}</b> tem a menor cobertura (${rxPct(weak.v)}). Itens sem essa identificação reduzem a confiabilidade das análises de risco da empresa.`:`<b>${rxPct(d.stVendas)} das vendas</b> já são com ST (CFOP 5.405), após alta de ${chST} — exige cadastro de ST correto por produto.`}</p></div>
+      <div style="--c:#D6225A"><small>${c?"Comparação":"Mudança de padrão"}</small><p>${c?`Devoluções equivalem a <b>${rxPct(devolPct)}</b> das vendas; ${d.cmpSim?`comparada a ${d.simN} empresas similares (${c.regime}, ${activityOf(c)}), a empresa está ${simDelta>=0?"acima":"abaixo"} da média.`:"não há empresas similares suficientes para comparação."}`:`<b>CST 60</b> passou a aparecer em compras de <b>${nCst60} empresas</b> que antes compravam com CST 00 — muda o crédito de ICMS.`}</p></div>
     </div>
     ${rxOwner(c
       ? `Sua empresa vendeu ${vendCompra?`cerca de R$ ${vendCompra.toFixed(2).replace(".",",")} para cada R$ 1 comprado`:"no período"}, com valor médio de ${brl2(d.scope.valor/d.scope.docs)} por nota. As informações fiscais das notas estão ${meanCur>=88?"bem preenchidas":"razoavelmente preenchidas"}, mas o campo <b>${weak.label}</b> precisa de ajuste no cadastro para evitar cálculo errado de impostos.`
-      : `A carteira cresceu em volume e mudou de perfil: mais vendas passaram a ter o ICMS recolhido antecipadamente (substituição tributária). Isso não é um problema em si, mas exige que o cadastro dos produtos esteja correto — senão a empresa pode pagar imposto em dobro ou perder créditos.`)}`);
+      : `${d.prevValor?`O valor movimentado pelas empresas ${d.scope.valor>=d.prevValor?"cresceu":"caiu"} ${rxPct(Math.abs(rxVar(d.scope.valor,d.prevValor)))} ${d.prevRef.replace("vs. ","em relação ao ")}. `:""}Mais vendas passaram a ter o ICMS recolhido antecipadamente (substituição tributária). Isso não é um erro em si, mas exige que o cadastro dos produtos esteja correto para não pagar imposto em dobro nem perder créditos.`)}`);
 
   /* Página 2 — Perfil das operações */
   const cfopRows = d.cfop.map(x=>({n:`${x.code} · ${x.desc}`, v:x.v, c:x.code==="5.405"||x.code==="1.405"?"#D6225A":"#025159", lbl:`${rxPct(x.share)}`}));
@@ -3349,7 +3353,7 @@ function rxDnaPages(){
       ${rxDnaRegime(c)}
     </div>
     ${rxInsight(`<b>Relação vendas/compras de ${vendCompra.toFixed(2).replace(".",",")}×.</b> Para cada R$ 1,00 em compras, ${c?"a empresa vendeu":"as empresas venderam"} R$ ${vendCompra.toFixed(2).replace(".",",")}. A diferença não é margem: inclui estoques, serviços e operações de outros períodos — serve para entender o modelo de negócio.`,"neutral")}
-    ${rxInsight(`<b>Operações com substituição tributária somam ${rxPct(d.stShare)} do valor</b> (CFOPs 5.405 e 1.405). Nas vendas, a participação da ST chegou a ${rxPct(d.stVendas)}, ${c?"no padrão da carteira":"após alta de 4,1 p.p. no período"}. Quando a ST está correta, o ICMS já foi recolhido na cadeia; quando não está, há risco de recolhimento em duplicidade ou de crédito indevido.`)}
+    ${rxInsight(`<b>Operações com substituição tributária somam ${rxPct(d.stShare)} do valor</b> (CFOPs 5.405 e 1.405). Nas vendas, a participação da ST chegou a ${rxPct(d.stVendas)}, ${c?"no padrão da carteira":"após alta de "+chST+" no período"}. Quando a ST está correta, o ICMS já foi recolhido na cadeia; quando não está, há risco de recolhimento em duplicidade ou de crédito indevido.`)}
     ${rxInsight(`<b>Devoluções representam ${rxPct(devolPct)} das vendas</b> (${compactValor(d.devol)}). ${devolPct<5?"Nível baixo, sem indício de problema operacional relevante.":"Nível que merece entender a causa comercial."} Cada devolução exige estorno correto de ICMS, CBS e IBS.`, devolPct<5?"good":"")}
     ${rxDnaSide(c)}`);
 
@@ -3373,7 +3377,7 @@ function rxDnaPages(){
     ${rxInsight(`<b>A identificação ${meanCur>=meanHist?"melhorou":"piorou"} ${Math.abs(meanCur-meanHist).toFixed(1).replace(".",",")} p.p. em média</b> em relação ao período anterior, ${meanCur>=meanHist?"o que aumenta a confiabilidade das análises de risco e de impacto econômico.":"o que reduz a confiabilidade das análises — vale investigar mudanças de cadastro ou de emissor."}`, meanCur>=meanHist?"good":"")}
     <div class="rx-card"><h4>Tributos destacados nos documentos</h4><div class="cs">% do valor tributário documentado · cor cheia = destaque completo nos XMLs · ${P.label}</div>
       ${DNA_TRIB.map(t=>`<div class="rx-bar" style="grid-template-columns:16mm 1fr 34mm"><span class="nm">${t.name}</span><span class="tr" style="display:flex"><span class="fl" style="display:block;width:${t.share/42*100*t.dest}%;background:#025159;border-radius:5px 0 0 5px"></span><span class="fl" style="display:block;width:${t.share/42*100*(1-t.dest)}%;background:#9fd8d0;border-radius:0 5px 5px 0"></span></span><span class="vl">${rxPct(t.share)} <span>${rxPct(t.dest*100,0)} destacado</span></span></div>`).join("")}
-      <div class="rx-note" style="margin-top:2mm"><b>${rxPct(d.tribCov)}</b> do valor tributário está com destaque completo. Os tributos com menor destaque são o IS (70%) e o IBS (88%) — justamente os da Reforma, ainda em transição. Valores destacados não substituem os valores apurados.</div></div>`);
+      <div class="rx-note" style="margin-top:2mm"><b>${rxPct(d.tribCov)}</b> do valor tributário está com destaque completo. Os tributos com menor destaque são o ${tribLow[0].name} (${rxPct(tribLow[0].dest*100)}) e o ${tribLow[1].name} (${rxPct(tribLow[1].dest*100)}). Valores destacados não substituem os valores apurados.</div></div>`);
 
   const rxRf = c ? rxDnaReforma(c) : null; if (rxRf) pages.push(rxRf);
   /* Página 4 — Parecer inteligente */
@@ -3382,22 +3386,24 @@ function rxDnaPages(){
     <p class="rx-lead">Conclusão executiva com base exclusivamente nos dados do período. Indícios e estimativas estão identificados como tal.</p>
     ${rxParecer({
       ident: c ? `Perfil ${d.vendas>d.compras?"vendedor":"comprador"} (${rxPct(d.vendas/d.scope.valor*100)} do valor em vendas), com ${rxPct(d.stShare)} das operações sujeitas à ST e identificação fiscal média de <b>${rxPct(meanCur)}</b>${simDelta!=null?` (${rxSign(simDelta)}${Math.abs(simDelta).toFixed(1).replace(".",",")} p.p. vs. similares)`:""}. ${weak.label} é o eixo com menor cobertura.`
-               : `Carteira de perfil comercial (CFOP 5.102 = ${rxPct(DNA_CFOP[0].valor/41700000*100)} do valor), com três mudanças de padrão no período: ST nas vendas (+4,1 p.p.), CST 60 em compras de 12 empresas e concentração de 12,4% no NCM 8471.30.12.`,
-      relev: `Mudanças de perfil alteram a forma de calcular os tributos. Se o cadastro fiscal não acompanha a operação real, o erro se repete em todas as notas seguintes — por isso o DNA é a base para as análises de risco e de impacto econômico.`,
-      imp: `Cadastro de ST incorreto pode gerar <b>ICMS recolhido em duplicidade ou crédito indevido</b>; CST divergente afeta o <b>crédito de ICMS</b> das compras; baixa identificação de ${weak.label} reduz a confiabilidade da parametrização de <b>CBS e IBS</b> na transição da Reforma.`,
+               : `Carteira de perfil comercial (CFOP 5.102 = ${rxPct(DNA_CFOP[0].valor/41700000*100)} do valor), com ${DNA_CHANGES.length} mudanças de padrão no período: ST nas vendas (${chST}), CST 60 em compras de ${nCst60} empresas e concentração de ${rxPct(ncmTop.share)} no NCM ${ncmTop.code}.`,
+      relev: c ? `${rxPct(meanCur)} de identificação média significa que ${rxPct(100-meanCur)} dos itens ainda dependem de conferência manual em algum campo — e ${weak.label} é onde isso mais pesa (${rxPct(100-weak.v)} dos itens). ${simDelta!=null?`Em relação a ${d.simN} empresas do mesmo regime e atividade, a empresa está ${Math.abs(simDelta).toFixed(1).replace(".",",")} p.p. ${simDelta>=0?"acima":"abaixo"} da média.`:""} Com ${rxPct(d.stShare)} das operações em ST, qualquer erro de cadastro de ST se repete nas notas seguintes.`
+                 : `As mudanças de padrão não são erros confirmados: indicam que a operação real mudou e o cadastro precisa acompanhar. A ST nas vendas já representa ${rxPct(d.stVendas)} das vendas; o CST 60 surgiu em compras de ${nCst60} empresas; e ${weak.label} é o eixo menos identificado da carteira (${rxPct(weak.v)}).`,
+      imp: c ? `Corrigir primeiro o cadastro de <b>${weak.label}</b>, começando pelos itens de maior valor, e conferir a regra de ST dos produtos vendidos com CFOP 5.405. ${devolPct>=5?`Entender com o cliente a causa das devoluções (${rxPct(devolPct)} das vendas).`:""}`
+                 : `Tratar as mudanças na ordem de valor: primeiro a ST nas vendas (${rxPct(d.stVendas)} das vendas), depois as ${nCst60} empresas com CST 60 nas compras e, por fim, o NCM ${ncmTop.code} (${rxPct(ncmTop.share)} do valor). Em paralelo, completar ${weak.label} nos cadastros.`,
       aten: [`${weak.label} com ${rxPct(weak.v)} de cobertura (${rxPct(100-weak.v)} dos itens sem identificação confiável).`,
              `Operações com ST em ${rxPct(d.stShare)} do valor — conferir a regra de ST por produto e estado.`,
-             c?`Devoluções em ${rxPct(devolPct)} das vendas — validar estornos de ICMS, CBS e IBS.`:`Compras com CST 60 em 12 empresas — confirmar mudança de fornecedor ou erro de classificação.`,
+             c?`Devoluções em ${rxPct(devolPct)} das vendas — validar estornos de ICMS, CBS e IBS.`:`Compras com CST 60 em ${nCst60} empresas — confirmar mudança de fornecedor ou erro de classificação.`,
              `Os valores de tributos são os destacados nos documentos; não equivalem ao imposto apurado.`]
     })}
     <div class="rx-h2" style="font-size:11pt">Ações recomendadas</div>
     ${rxActs([
       {t:`Revisar ${weak.label} no cadastro`, d:`Completar e validar o campo nos itens sem identificação, começando pelos de maior valor.`, quem:"Analista fiscal", prazo:"Antes do fechamento"},
       {t:"Validar a regra de ST por produto", d:"Conferir se os itens com CFOP 5.405/1.405 estão de fato sujeitos à ST no estado de destino.", quem:"Contador responsável", prazo:"Este mês"},
-      {t:c?"Alinhar o perfil com o cliente":"Investigar o CST 60 nas compras", d:c?"Apresentar o perfil ao empresário e confirmar mudanças de operação, fornecedor ou mix.":"Listar as 12 empresas e confirmar se houve troca de fornecedor ou regime.", quem:c?"Contador e empresário":"Equipe fiscal", prazo:"Próximos 15 dias"}])}
+      {t:c?"Alinhar o perfil com o cliente":"Investigar o CST 60 nas compras", d:c?"Apresentar o perfil ao empresário e confirmar mudanças de operação, fornecedor ou mix.":"Listar as ${nCst60} empresas e confirmar se houve troca de fornecedor ou regime.", quem:c?"Contador e empresário":"Equipe fiscal", prazo:"Próximos 15 dias"}])}
     ${rxOwner(c
       ? `O jeito como sua empresa vende e compra está claro para nós. O ajuste necessário agora é no cadastro: alguns produtos estão com a informação de <b>${weak.label}</b> incompleta. Corrigir isso evita pagar imposto a mais ou a menos e deixa a empresa pronta para as novas regras da Reforma Tributária.`
-      : `A carteira está estável em volume, mas mudou o jeito de operar: mais vendas com imposto antecipado e algumas compras com outro tipo de tributação. Nenhuma dessas mudanças é um erro confirmado, mas todas pedem conferência do cadastro para que os impostos sejam calculados corretamente.`)}`);
+      : `As empresas mudaram o jeito de operar: mais vendas com imposto antecipado e compras com outro tipo de tributação em ${nCst60} empresas. Nenhuma dessas mudanças é um erro confirmado, mas todas pedem conferência do cadastro para que os impostos sejam calculados corretamente.`)}`);
 
   /* Página 5 — Anexo técnico */
   if (RX.anexo) pages.push(`
@@ -3431,7 +3437,9 @@ const RX_LV_ORDER = {critico:0, alto:1, moderado:2, baixo:3, nao:4};
 const RX_MONTH_ORDER = ["ago26","set26","out26","nov26","dez26"];
 function rxIntelData(){
   const per = RX.periodo.intel, months = INTEL_PERIOD_MONTHS[per], c = rxCompany();
-  const occ = INTEL_OCC.filter(o=>months.includes(o.month) && (!c || o.companyIdx===c.idx));
+  /* Na visão por empresa, ocorrências de meses anteriores ainda não resolvidas continuam no relatório */
+  const carry = c ? INTEL_OCC.filter(o=>o.companyIdx===c.idx && o.status!=="resolvido" && RX_MONTH_ORDER.indexOf(o.month)<RX_MONTH_ORDER.indexOf(months[0])) : [];
+  const occ = INTEL_OCC.filter(o=>months.includes(o.month) && (!c || o.companyIdx===c.idx)).concat(carry);
   const open = occ.filter(o=>o.status!=="resolvido");
   const expOpen = open.reduce((s,o)=>s+(o.exposure||0),0);
   const expRes = occ.filter(o=>o.status==="resolvido").reduce((s,o)=>s+(o.exposure||0),0);
@@ -3448,7 +3456,7 @@ function rxIntelData(){
   const top = occ.slice().sort((a,b)=>RX_LV_ORDER[a.level]-RX_LV_ORDER[b.level] || (b.exposure||0)-(a.exposure||0));
   const monthly = RX_MONTH_ORDER.slice(1).map(k=>INTEL_OCC.filter(o=>o.month===k && (!c||o.companyIdx===c.idx)).length);
   const prioEnd = snapEnd.critico+snapEnd.alto, prioStart = snapStart.critico+snapStart.alto;
-  return {prioEnd, prioStart, per, months, c, occ, open, expOpen, expRes, semQuant, snapEnd, snapStart, endKey, startKey, byNature, status, aged, resp, multi, top, monthly};
+  return {carryN:carry.length, prioEnd, prioStart, per, months, c, occ, open, expOpen, expRes, semQuant, snapEnd, snapStart, endKey, startKey, byNature, status, aged, resp, multi, top, monthly};
 }
 const RX_MLBL = {ago26:"Ago/26",set26:"Set/26",out26:"Out/26",nov26:"Nov/26",dez26:"Dez/26"};
 function rxIntelPages(){
@@ -3463,12 +3471,11 @@ function rxIntelPages(){
     const analyzed = INTEL_SCORE.filter(s=>s!=null);
     const avg = analyzed.reduce((s,x)=>s+x,0)/analyzed.length;
     const rank = sc==null ? null : analyzed.filter(s=>s>sc).length+1;
-    const scoreSeries = sc==null ? null : [3,2,1,0].map(k=>Math.max(0,sc-k*3));
     const mainOcc = d.top[0];
     const verdict = lv==="nao"
       ? `A empresa <b>ainda não foi analisada</b> por falta de dados suficientes no período. <b>Isso não significa ausência de risco</b>: a prioridade é completar a base documental.`
       : d.occ.length
-        ? `A empresa está no nível <b>${INTEL_LEVELS[lv].label.toLowerCase()}</b>, com score de risco <b>${sc}</b> (média da carteira: ${Math.round(avg)}), ${rank<=Math.ceil(analyzed.length*.1)?`entre as <b>10% de maior risco</b>`:`na posição ${rank} de ${analyzed.length}`}. São <b>${d.occ.length} ocorrência(s)</b> no período e <b>${brl2(d.expOpen)}</b> de exposição estimada em aberto; a principal é <b>“${mainOcc.title}”</b>.`
+        ? `A empresa está no nível <b>${INTEL_LEVELS[lv].label.toLowerCase()}</b>, com score de risco <b>${sc}</b> (média da carteira: ${Math.round(avg)}), ${rank<=Math.ceil(analyzed.length*.1)?`entre as <b>10% de maior risco</b>`:`na posição ${rank} de ${analyzed.length}`}. São <b>${d.occ.length} ocorrência(s)</b>${d.carryN?` (${d.carryN} aberta(s) desde meses anteriores)`:" no período"} e <b>${brl2(d.expOpen)}</b> de exposição estimada em aberto; a principal é <b>“${mainOcc.title}”</b>.`
         : `A empresa está no nível <b>${INTEL_LEVELS[lv].label.toLowerCase()}</b> (score ${sc}, média da carteira ${Math.round(avg)}) e <b>não teve ocorrências tributárias registradas</b> no período. Sem ocorrência não significa sem risco: as regras aplicadas cobrem apenas o que está nos documentos.`;
     pages.push(`
       <div><div class="rx-kick">Relatório executivo inteligente</div><div class="rx-h1">Inteligência Fiscal da empresa</div>
@@ -3478,13 +3485,12 @@ function rxIntelPages(){
       <div class="rx-kpis">
         ${rxKpi(lv==="nao"?"—":INTEL_LEVELS[lv].label,"Nível de risco atual",`<div class="d neu">● <span>${lv==="nao"?"sem análise no período":"Painel de Riscos"}</span></div>`,"ind")}
         ${rxKpi(sc==null?"—":String(sc),"Score de risco (0 a 100)",sc==null?"":rxDelta(sc-Math.round(avg),false," pts","vs. média da carteira"),"ind")}
-        ${rxKpi(String(d.occ.length),"Ocorrências no período",`<div class="d neu">● <span>${d.status.resolvido} resolvida(s) · ${d.status.em_tratamento} em tratamento</span></div>`,"doc")}
+        ${rxKpi(String(d.occ.length),d.carryN?"Ocorrências do período e em aberto":"Ocorrências no período",`<div class="d neu">● <span>${d.carryN?d.carryN+" de meses anteriores · ":""}${d.status.resolvido} resolvida(s) · ${d.status.em_tratamento} em tratamento</span></div>`,"doc")}
         ${rxKpi(brl2(d.expOpen),"Exposição estimada em aberto",`<div class="d neu">● <span>sem multas e encargos</span></div>`,"est")}
       </div>
       <div class="rx-grid2">
-        <div class="rx-card"><h4>Evolução do score de risco</h4><div class="cs">Score do Painel de Riscos (0 a 100) · Set a Dez/2026 · quanto maior, maior o risco</div>
-          ${scoreSeries?rxLine(["Set/26","Out/26","Nov/26","Dez/26"],[{vals:scoreSeries,c:"#D6225A"},{vals:[avg,avg,avg,avg].map(Math.round),c:"#97a5ac"}],{yMax:100}):`<div class="rx-empty">Empresa sem análise no período.</div>`}
-          <div class="rx-legend"><span><i style="background:#D6225A"></i>Empresa</span><span><i style="background:#97a5ac"></i>Média da carteira (${Math.round(avg)})</span></div></div>
+        <div class="rx-card"><h4>Ocorrências por natureza</h4><div class="cs">Quantidade e exposição em aberto · ${rxPeriodLabel("intel")}</div>
+          ${d.byNature.length?rxBars(d.byNature.map(n=>({n:n.label,v:n.n,c:n.color,lbl:`${n.n} <span>${n.exp?brl2(n.exp):"—"}</span>`})),{max:Math.max(...d.byNature.map(n=>n.n),1)}):`<div class="rx-empty">Nenhuma ocorrência no período.</div>`}</div>
         <div class="rx-card"><h4>Ocorrências por situação</h4><div class="cs">Quantidade · ${rxPeriodLabel("intel")}</div>
           ${d.occ.length?rxBars([{n:"A tratar",v:d.status.a_tratar,c:"#d0302f",lbl:String(d.status.a_tratar)},{n:"Em tratamento",v:d.status.em_tratamento,c:"#f58a0a",lbl:String(d.status.em_tratamento)},{n:"Resolvidas",v:d.status.resolvido,c:"#13875f",lbl:String(d.status.resolvido)}],{max:Math.max(d.occ.length,1)}):`<div class="rx-empty">Nenhuma ocorrência no período.</div>`}
           ${d.expRes?`<div class="rx-note" style="margin-top:2mm">Exposição já tratada no período: <b>${brl2(d.expRes)}</b>.</div>`:""}</div>
@@ -3518,16 +3524,14 @@ function rxIntelPages(){
     const prioEnd = d.prioEnd, prioStart = d.prioStart;
     const topNat = d.byNature[0];
     const eI = RX_MONTH_ORDER.indexOf(d.endKey), months = RX_MONTH_ORDER.slice(Math.max(0,eI-3),eI+1), L = months.length;
-    const nextLbl = {ago26:"Set/26",set26:"Out/26",out26:"Nov/26",nov26:"Dez/26",dez26:"Jan/27"}[d.endKey];
     const crit = months.map(k=>INTEL_SNAPSHOTS[k].critico), alto = months.map(k=>INTEL_SNAPSHOTS[k].alto);
-    const slope = arr => arr.length>1 ? (arr[arr.length-1]-arr[0])/(arr.length-1) : 0;
-    const projCrit = Math.max(0,Math.round(crit[L-1]+slope(crit))), projAlto = Math.max(0,Math.round(alto[L-1]+slope(alto)));
+    const altaSempre = crit.every((v,i)=>i===0||v>=crit[i-1]) && crit[L-1]>crit[0];
     const resolvedRate = d.occ.length ? d.status.resolvido/d.occ.length*100 : 0;
     pages.push(`
       <div><div class="rx-kick">Relatório executivo inteligente</div><div class="rx-h1">Inteligência Fiscal da carteira</div>
       <p class="rx-lead">Situações tributárias que podem gerar autuação, perda de crédito ou recolhimento incorreto, priorizadas por criticidade, impacto, prazo, evidência e responsabilidade. <b>Todas as ocorrências são indícios</b> sujeitos à validação profissional.</p></div>
       ${rxIdBlock("intel")}
-      <div class="rx-verdict"><small>Parecer em destaque</small><p>O risco tributário da carteira <b>${prioEnd>prioStart?"está crescendo":prioEnd<prioStart?"está diminuindo":"está estável"}</b>: as empresas em nível crítico passaram de <b>${d.snapStart.critico} para ${d.snapEnd.critico}</b> e as prioritárias (crítico + alto) de ${prioStart} para <b>${prioEnd}</b> desde ${RX_MLBL[d.startKey]}. Há <b>${brl2(d.expOpen)}</b> de exposição estimada em aberto, concentrada em <b>${topNat?topNat.label.toLowerCase():"—"}</b>, e ${d.aged.length} ocorrência(s) sem tratamento há mais de 30 dias.</p></div>
+      <div class="rx-verdict"><small>Parecer em destaque</small><p>O risco tributário da carteira <b>${prioEnd>prioStart?"está crescendo":prioEnd<prioStart?"está diminuindo":"está estável"}</b>: as empresas em nível crítico passaram de <b>${d.snapStart.critico} para ${d.snapEnd.critico}</b> e as prioritárias (crítico + alto) de ${prioStart} para <b>${prioEnd}</b> desde ${RX_MLBL[d.startKey]}. Há <b>${brl2(d.expOpen)}</b> de exposição estimada em aberto, concentrada em <b>${topNat?rxLc(topNat.label):"—"}</b>, e ${d.aged.length} ocorrência(s) sem tratamento há mais de 30 dias.</p></div>
       <div class="rx-kpis">
         ${rxKpi(String(prioEnd),"Empresas com risco prioritário (crítico + alto)",rxDelta(rxVar(prioEnd,prioStart),false,"%","vs. "+RX_MLBL[d.startKey]),"ind")}
         ${rxKpi(String(d.snapEnd.critico),"Empresas em situação crítica",rxDelta(rxVar(d.snapEnd.critico,d.snapStart.critico),false,"%","vs. "+RX_MLBL[d.startKey]),"ind")}
@@ -3535,20 +3539,20 @@ function rxIntelPages(){
         ${rxKpi(compactValor(d.expOpen),"Exposição estimada em aberto",`<div class="d neu">● <span>${d.semQuant} ocorrência(s) não quantificada(s)</span></div>`,"est")}
       </div>
       <div class="rx-grid2">
-        <div class="rx-card"><h4>Tendência das empresas em risco</h4><div class="cs">Empresas por nível · ${RX_MLBL[months[0]]} a ${RX_MLBL[d.endKey]} · ${nextLbl} = projeção linear</div>
-          ${rxLine([...months.map(k=>RX_MLBL[k]),nextLbl+"*"],[{vals:[...alto,projAlto],c:"#f58a0a",realN:L},{vals:[...crit,projCrit],c:"#d0302f",realN:L}],{projFrom:L-1,yMax:22})}
-          <div class="rx-legend"><span><i style="background:#d0302f"></i>Crítico</span><span><i style="background:#f58a0a"></i>Alto</span><span><i style="background:#eef2f4;border:1px dashed #97a5ac"></i>*Projeção se o ritmo for mantido</span></div></div>
+        <div class="rx-card"><h4>Tendência das empresas em risco</h4><div class="cs">Empresas por nível · ${RX_MLBL[months[0]]} a ${RX_MLBL[d.endKey]}</div>
+          ${rxLine(months.map(k=>RX_MLBL[k]),[{vals:alto,c:"#f58a0a"},{vals:crit,c:"#d0302f"}],{yMax:22})}
+          <div class="rx-legend"><span><i style="background:#d0302f"></i>Crítico</span><span><i style="background:#f58a0a"></i>Alto</span></div></div>
         <div class="rx-card"><h4>Distribuição atual por nível</h4><div class="cs">Empresas · ${RX_MLBL[d.endKey]} · total ${DOC_ALL.length}</div>
           <div style="display:flex;gap:4mm;align-items:center">${rxDonut(["critico","alto","moderado","baixo","nao"].map(k=>({v:d.snapEnd[k],c:lvColor(k)})), String(prioEnd), "prioritárias")}
           <div style="flex:1">${["critico","alto","moderado","baixo","nao"].map(k=>`<div class="rx-bar" style="grid-template-columns:1fr auto;margin:1mm 0"><span class="nm"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${lvColor(k)};margin-right:5px"></i>${INTEL_LEVELS[k].label}</span><span class="vl">${d.snapEnd[k]} <span>${rxPct(d.snapEnd[k]/120*100)}</span></span></div>`).join("")}</div></div></div>
       </div>
-      ${rxOwner(`Entre as empresas que acompanhamos, ${prioEnd>prioStart?"cresce":"se mantém alto"} o número das que têm pontos fiscais que podem virar cobrança do Fisco. São cerca de <b>${compactValor(d.expOpen)}</b> em jogo (estimativa, sem multas). Nada foi confirmado ainda — é justamente a conferência antecipada que evita o prejuízo.`)}`);
+      ${rxOwner(`Entre as empresas que acompanhamos, ${prioEnd>prioStart?"cresce":prioEnd<prioStart?"diminui":"se mantém"} o número das que têm pontos fiscais que podem virar cobrança do Fisco. São cerca de <b>${compactValor(d.expOpen)}</b> em jogo (estimativa, sem multas). Nada foi confirmado ainda: são indícios que precisam ser conferidos.`)}`);
     /* Página 2 — natureza, responsáveis, prioridades */
     pages.push(`
       <div class="rx-h2"><span class="n">1</span>Onde está o risco</div>
       <p class="rx-lead">Por natureza fiscal, por responsável e pelas ocorrências de maior prioridade. Uma empresa pode ter mais de uma ocorrência.</p>
       <div class="rx-hl">
-        <div style="--c:#d0302f"><small>Risco</small><p>As críticas ${d.snapEnd.critico>=d.snapStart.critico*2?"<b>dobraram</b>":d.snapEnd.critico>d.snapStart.critico?"<b>aumentaram</b>":"<b>não aumentaram</b>"} entre ${RX_MLBL[d.startKey]} e ${RX_MLBL[d.endKey]} (${d.snapStart.critico} → ${d.snapEnd.critico}). Mantido o ritmo de ${RX_MLBL[months[0]]} a ${RX_MLBL[d.endKey]}, seriam cerca de <b>${projCrit} em ${nextLbl}</b> — projeção, não resultado.</p></div>
+        <div style="--c:#d0302f"><small>Risco</small><p>As críticas ${d.snapEnd.critico>=d.snapStart.critico*2?"<b>dobraram</b>":d.snapEnd.critico>d.snapStart.critico?"<b>aumentaram</b>":"<b>não aumentaram</b>"} entre ${RX_MLBL[d.startKey]} e ${RX_MLBL[d.endKey]} (${d.snapStart.critico} → ${d.snapEnd.critico}).${altaSempre?" A alta se repetiu em todos os meses do período.":""}</p></div>
         <div style="--c:#13875f"><small>Resultado positivo</small><p><b>${d.status.resolvido} ocorrência(s) resolvida(s)</b> e ${d.status.em_tratamento} em tratamento no período${d.expRes?`, encerrando ${brl2(d.expRes)} de exposição estimada`:""}.</p></div>
         <div style="--c:#D6225A"><small>Ponto de atenção</small><p>${d.aged.length?`<b>${d.aged.length} ocorrência(s)</b> seguem “a tratar” desde meses anteriores — o prazo de correção e de autorregularização encurta a cada mês.`:`Nenhuma ocorrência parada há mais de 30 dias no recorte; o foco é a <b>exposição em aberto de ${compactValor(d.expOpen)}</b>.`}</p></div>
       </div>
@@ -3560,7 +3564,7 @@ function rxIntelPages(){
           <div class="rx-note" style="margin-top:2mm">${d.multi} empresa(s) concentram duas ou mais ocorrências em aberto.</div></div>
       </div>
       ${topNat?rxInsight(`<b>${topNat.label} lidera em quantidade (${topNat.n} ocorrências, ${rxPct(topNat.n/d.occ.length*100,0)} do total).</b> ${INTEL_TPL[topNat.nature||topNat.key].cons}`):""}
-      ${rxInsight(`<b>Reforma Tributária já aparece no risco:</b> ${d.occ.filter(o=>["cbs","ibs","is"].includes(o.nature)).length} ocorrência(s) envolvem CBS, IBS ou IS — divergências que comprometem a conciliação com a Apuração Assistida e o crédito na transição.`,"neutral")}
+      ${d.occ.some(o=>["cbs","ibs","is"].includes(o.nature))?rxInsight(`<b>${d.occ.filter(o=>["cbs","ibs","is"].includes(o.nature)).length} ocorrência(s) envolvem CBS, IBS ou IS</b> — divergências que precisam ser corrigidas antes da conciliação com a Apuração Assistida.`,"neutral"):""}
       <div class="rx-card"><h4>Ocorrências de maior prioridade</h4><div class="cs">Ordenadas por nível e exposição estimada · ${rxPeriodLabel("intel")}</div>
         <table class="rx-tbl"><thead><tr><th>Empresa</th><th>Ocorrência</th><th>Nível</th><th class="r">Exposição</th><th>Situação</th></tr></thead><tbody>
         ${d.top.slice(0,6).map(o=>`<tr><td><b>${shortName(DOC_ALL[o.companyIdx].name)}</b></td><td>${o.title}</td><td>${lvChip(o.level)}</td><td class="r"><b>${o.exposure?brl2(o.exposure):"—"}</b></td><td>${stLbl[o.status]}</td></tr>`).join("")}
@@ -3570,17 +3574,19 @@ function rxIntelPages(){
   const rxIp = c ? rxIntelPrime(c,d.endKey) : null; if (rxIp) pages.push(rxIp);
   /* Parecer inteligente (comum, com conteúdo do escopo) */
   const occOpenCrit = d.open.filter(o=>o.level==="critico");
-  const natList = d.byNature.slice(0,3).map(n=>n.label.toLowerCase()).join(", ");
+  const natList = d.byNature.slice(0,3).map(n=>rxLc(n.label)).join(", ");
   pages.push(`
     <div class="rx-h2"><span class="n">${rxIp?3:2}</span>Parecer inteligente</div>
     <p class="rx-lead">Conclusão executiva com base nas ocorrências e nos níveis de risco do período. Exposições são estimativas de trabalho, sem multas e encargos.</p>
     ${rxParecer({
       ident: c ? (d.occ.length?`${d.occ.length} ocorrência(s) tributária(s) — ${natList} — com ${brl2(d.expOpen)} de exposição estimada em aberto; ${occOpenCrit.length} em nível crítico.`:`Nenhuma ocorrência tributária no período; nível de risco ${INTEL_LEVELS[INTEL_LEVEL_OF[c.idx]].label.toLowerCase()}.`)
                : `${d.occ.length} ocorrências em ${rxPeriodLabel("intel").toLowerCase()}, concentradas em ${natList}. Empresas críticas passaram de ${d.snapStart.critico} para ${d.snapEnd.critico}; ${d.aged.length} ocorrência(s) sem tratamento há mais de 30 dias.`,
-      relev: `Indícios tributários não tratados tendem a se repetir em todas as notas seguintes, ampliando a exposição a cada mês. A antecipação permite corrigir antes do fechamento e, quando cabível, autorregularizar sem penalidades de ofício.`,
-      imp: `Se confirmados, os indícios podem resultar em <b>glosa de créditos</b>, <b>cobrança de diferenças de imposto</b> e, na Reforma, em <b>CBS/IBS não conciliados</b> com a Apuração Assistida. A exposição informada <b>não inclui multas, juros ou encargos</b>.`,
-      aten: (c ? d.top.slice(0,3).map(o=>`${o.title} (${INTEL_LEVELS[o.level].label.toLowerCase()}${o.exposure?", "+brl2(o.exposure):""}).`) : [
-        `Crescimento das empresas críticas (${d.snapStart.critico} → ${d.snapEnd.critico}) — tendência de alta em todos os meses do período.`,
+      relev: c ? (d.occ.length?`${occOpenCrit.length?`${occOpenCrit.length} ocorrência(s) crítica(s) em aberto definem a urgência. `:""}A maior exposição está em <b>“${d.top[0].title}”</b>${d.top[0].exposure?` (${brl2(d.top[0].exposure)})`:""}. ${d.status.resolvido?`${d.status.resolvido} ocorrência(s) já foram resolvidas no período, o que mostra que o tratamento está andando.`:"Nenhuma ocorrência foi resolvida ainda no período."} Enquanto o cadastro não for corrigido, o mesmo erro se repete nas próximas notas.`:`Sem ocorrências, o resultado depende da cobertura documental: vale conferir a Análise de Documentos antes de concluir.`)
+                 : `O número de empresas críticas foi de ${d.snapStart.critico} para ${d.snapEnd.critico} e o de prioritárias de ${d.prioStart} para ${d.prioEnd} desde ${RX_MLBL[d.startKey]}. ${d.byNature[0]?`${d.byNature[0].label} concentra ${rxPct(d.byNature[0].n/d.occ.length*100,0)} das ocorrências — tratar essa natureza reduz o volume mais rápido.`:""} ${d.semQuant?`${d.semQuant} ocorrência(s) ainda sem valor estimado: a exposição em aberto está subestimada.`:""}`,
+      imp: c ? (d.occ.length?`Tratar primeiro ${d.top.slice(0,2).map(o=>`<b>“${o.title}”</b>`).join(" e ")}, que somam ${brl2(d.top.slice(0,2).reduce((s2,o)=>s2+(o.exposure||0),0))} de exposição, e corrigir o cadastro para que o erro não se repita.`:`Manter o monitoramento e confirmar que todas as notas do período chegaram ao Argos.`)
+                 : `Concentrar a equipe nas ${d.snapEnd.critico} empresas críticas, começando pelas de maior exposição${d.aged.length?`, e redistribuir as ${d.aged.length} ocorrência(s) que seguem “a tratar” desde meses anteriores`:""}.`,
+      aten: (c ? [`As ocorrências são indícios: dependem de conferência com os documentos e com o cliente.`,`A exposição não inclui multas, juros ou encargos.`].concat(d.carryN?[`${d.carryN} ocorrência(s) vêm de meses anteriores e continuam em aberto.`]:[]).concat(d.semQuant?[`${d.semQuant} ocorrência(s) sem valor estimado.`]:[]) : [
+        `Empresas críticas: ${d.snapStart.critico} → ${d.snapEnd.critico} entre ${RX_MLBL[d.startKey]} e ${RX_MLBL[d.endKey]}.`,
         `${d.aged.length} ocorrência(s) “a tratar” desde meses anteriores — risco de perda do prazo de correção.`,
         `${d.semQuant} ocorrência(s) ainda sem exposição quantificada — o total em aberto está subestimado.`])
         .concat(c&&!d.occ.length?["Ausência de ocorrência não equivale a ausência de risco: o resultado depende da cobertura documental."]:[])
@@ -3593,7 +3599,7 @@ function rxIntelPages(){
          {t:"Quantificar o que falta",d:`Estimar a exposição das ${d.semQuant} ocorrências não quantificadas para dimensionar o risco real.`,quem:"Analista fiscal",prazo:"Este mês"}])}
     ${rxOwner(c
       ? (d.occ.length?`O que precisamos agora: confirmar com sua equipe as informações das operações apontadas. Com isso, corrigimos o que for necessário antes do fechamento e evitamos que o problema se repita nas próximas notas.`:`Sua empresa está em dia nos pontos que analisamos. Seguiremos acompanhando e avisaremos se algo mudar.`)
-      : `A tendência é ${d.prioEnd>d.prioStart?"de alta":"de estabilidade"}, mas está concentrada em poucos tipos de problema e em um grupo definido de empresas. Com foco nas críticas e nas pendências antigas, é possível reverter a curva nos próximos 30 dias.`)}`);
+      : `O risco ${d.prioEnd>d.prioStart?"aumentou":d.prioEnd<d.prioStart?"diminuiu":"ficou estável"} no período e está concentrado em ${d.byNature.slice(0,2).map(n=>rxLc(n.label)).join(" e ")}. O foco nas empresas críticas e nas pendências antigas é o que mais reduz a exposição.`)}`);
 
   if (RX.anexo){
     const natsUsed = (c ? [...new Set(d.occ.map(o=>o.nature))] : d.byNature.slice(0,4).map(n=>n.key));
@@ -3603,7 +3609,7 @@ function rxIntelPages(){
       <div class="rx-grid2">
         <div class="rx-tech"><h5>Priorização</h5><p>O nível de risco combina <b>criticidade, impacto, prazo, evidência e responsabilidade</b>. O score (0 a 100) é o do Painel de Riscos do Argos; quanto maior, maior o risco. Empresas sem documentos suficientes ficam como “não analisadas”.</p>
           <h5>Exposição estimada</h5><p>Soma das diferenças de imposto estimadas nas ocorrências em aberto. Não inclui multas, juros ou encargos e não é prejuízo confirmado. Ocorrências sem base de cálculo ficam “não quantificadas”.</p>
-          <h5>Tendência e projeção</h5><p>Contagem mensal de empresas por nível (Set a Dez/2026). A projeção de Jan/2027 é linear, pela variação média mensal — indica direção, não é resultado.</p></div>
+          <h5>Tendência</h5><p>Contagem mensal de empresas por nível, nos meses do período. Não há projeção: o relatório mostra apenas o que foi registrado.</p></div>
         <div class="rx-tech">${natsUsed.slice(0,3).map(k=>{ const t=INTEL_TPL[k], n=INTEL_NATURES.find(x=>x.key===k); return `<h5>${n.label} — ${t.origin}</h5><p><b>Regra:</b> ${t.rule}<br><b>Evidência:</b> ${t.ev.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</p>`; }).join("")}</div>
       </div>
       <div class="rx-card"><h4>Rastreabilidade</h4><div class="cs">Informações que fundamentam este relatório</div>
@@ -3611,7 +3617,7 @@ function rxIntelPages(){
           <tr><td><b>Recorte</b></td><td>${c?c.name+" (CNPJ "+c.cnpj+")":"Carteira consolidada, "+DOC_ALL.length+" empresas"} · ${rxPeriodLabel("intel")}</td></tr>
           <tr><td><b>Ocorrências</b></td><td>${d.occ.length} no período · identificadores: ${d.occ.slice(0,12).map(o=>o.id.toUpperCase()).join(", ")}${d.occ.length>12?"…":""}</td></tr>
           <tr><td><b>Fontes</b></td><td>${PLAN==="prime"?"XMLs, regras tributárias, Painel de Riscos e Apuração Assistida (CBS)":"XMLs, Painel de Riscos, Auditoria de Produtos, Análise por CFOP/NCM e Calculadora da Reforma"}</td></tr>
-          <tr><td><b>Natureza dos dados</b></td><td>Ocorrências e níveis: indícios a validar. Exposição: estimativa. Contagens e situações: documentadas. Jan/2027: projeção.</td></tr>
+          <tr><td><b>Natureza dos dados</b></td><td>Ocorrências e níveis: indícios a validar. Exposição: estimativa. Contagens e situações: documentadas.</td></tr>
           <tr><td><b>Observação</b></td><td>A exposição deste relatório soma as ocorrências tributárias; é diferente da exposição econômica do Impacto Econômico, que trata de efeitos comerciais e de margem.</td></tr>
           <tr><td><b>Emissão</b></td><td>${RX.gen} · Plano ${PLAN_NAME[PLAN]} · dados demonstrativos do protótipo</td></tr>
         </tbody></table></div>`);
@@ -8632,8 +8638,8 @@ function rxDocsPages(){
     ${rxHL([["#13875f","Ponto forte",`Regularidade de <b>${rxPct(reg)}</b>${d.regPrev!=null&&reg>=d.regPrev?`, em alta sobre o mês anterior`:""}: a maior parte das notas chegou íntegra e consistente.`],
       ["#d0302f","Ponto de atenção",`${falhas.val?`<b>Falhas nas buscas</b> ${c?"ativas nesta empresa":`em ${falhas.val} empresa(s)`}: documentos podem estar ausentes da base sem terem deixado de ser emitidos.`:`<b>${fila.valFmt||fila.val} chave(s)</b> na fila sem retorno do XML — o documento existe, mas o arquivo ainda não foi armazenado.`}`],
       ["#D6225A","Cadastro de produtos",`<b>${rxPct(pSem)}</b> dos produtos vendidos estão sem código de barras (GTIN)${pSem>20?" — acima da faixa de referência de 20,00%":" — dentro da faixa de referência"}.`]])}
-    ${rxOwner(c?`Recebemos e conferimos ${fmt(s.docs)} notas fiscais da sua empresa no período; ${rxPct(reg)} estão em ordem. ${procAtivos.length?"Algumas notas podem não ter chegado até nós — estamos verificando com a Receita e, se precisar, pediremos que você nos envie os arquivos.":"Não identificamos falhas na captura das notas."}`
-      :`Quase todas as notas das empresas estão chegando corretas. O cuidado agora é com as que ainda não chegaram: são elas que podem esconder impostos ou créditos esquecidos.`)}`);
+    ${rxOwner(c?`De ${fmt(s.docs)} notas fiscais da sua empresa no período, ${rxPct(reg)} chegaram sem nenhum alerta. ${procAtivos.length?`Há ${procAtivos.length===1?"um ponto":procAtivos.length+" pontos"} na captura (${procAtivos.map(p=>p.lbl.toLowerCase()).join(", ")}) que pode${procAtivos.length===1?"":"m"} deixar notas fora da análise até ser${procAtivos.length===1?"":"em"} resolvido${procAtivos.length===1?"":"s"}.`:"Não há ocorrências na captura das notas neste período."}`
+      :`${rxPct(s.regGeral)} das notas das empresas chegaram sem alertas. ${falhas.val||+String(fila.val).replace(/\D/g,"")?`O que pede atenção são as notas que ainda não chegaram: ${falhas.val} empresa(s) com falhas nas buscas e ${fila.valFmt||fila.val} chave(s) na fila sem o arquivo XML.`:"Não há falhas de captura em aberto."}`)}`);
   /* Página 2 — captura e processo */
   const what={falhas:"Busca SEFAZ interrompida ou sem retorno completo",quebra:"Lacuna de numeração entre documentos recebidos",cert:"Certificado digital vencendo em até 15 dias",recup:"Chaves na fila sem XML retornado ou armazenado",integ:"Falhas recentes do Argos Sync / ERP"};
   pages.push(`${rxH2(1,"Captura e processo","Ocorrências que afetam a chegada dos documentos. Cada uma deve ter a situação verificada no Argos, no módulo indicado.")}
@@ -8655,20 +8661,21 @@ function rxDocsPages(){
   pages.push(`${rxH2(2,"Onde estão as pendências",c?"Pendências por tipo de documento e o histórico recente de buscas da empresa.":"Pendências por tipo de documento e as empresas que mais pedem intervenção.")}
     <div class="rx-card"><h4>Pendências por tipo de documento</h4><div class="cs">Quantidade · ${d.P.label} · soma = documentos com pendências</div>
       ${rxBars(types.map((t,i)=>({n:t.n,v:t.v,c:["#EB5B1B","#FB9A1E","#f5b342","#f2c76b","#e8d39a"][i]||"#97a5ac",lbl:`${fmt(t.v)} <span>${rxPct(t.v/(s.pend||1)*100)}</span>`})),{cols:"40mm 1fr 26mm"})}</div>
-    ${c?`<div class="rx-card"><h4>Histórico de buscas</h4><div class="cs">Últimos eventos de captura da empresa</div><table class="rx-tbl"><tbody>
-      <tr><td><b>Consulta SEFAZ</b></td><td>${c.falhaBusca?"Retorno parcial (timeout em parte da janela)":"Janela completa processada sem erros"}</td><td>${fmtDT(c.lastTs)}</td></tr>
-      <tr><td><b>Argos Sync</b></td><td>${c.falhaIntegracao?"Falhas e retentativas registradas":"Sincronização concluída, fila zerada"}</td><td>Ontem, 18h37</td></tr>
-      <tr><td><b>Manifestação do destinatário</b></td><td>Confirmações de operação registradas</td><td>Ontem, 16h20</td></tr>
-      <tr><td><b>Fila de chaves</b></td><td>${c.pendRecup>0?fmt(c.pendRecup)+" chave(s) na fila sem retorno do XML":"Nenhuma chave pendente"}</td><td>05/12/2026, 09h12</td></tr></tbody></table></div>`
+    ${c?`<div class="rx-card"><h4>Situação da captura da empresa</h4><div class="cs">Última verificação: ${fmtDT(c.lastTs)}</div><table class="rx-tbl"><tbody>
+      <tr><td><b>Consulta SEFAZ</b></td><td>${c.falhaBusca?"Retorno parcial — parte da janela de consulta sem resposta":"Janela completa processada sem erros"}</td></tr>
+      <tr><td><b>Sequência de numeração</b></td><td>${c.quebra?"Há lacuna na numeração das notas recebidas":"Sem lacunas identificadas"}</td></tr>
+      <tr><td><b>Certificado digital</b></td><td>${c.certDias!=null?`Vence em ${c.certDias} dia(s)`:"Sem vencimento nos próximos 15 dias"}</td></tr>
+      <tr><td><b>Fila de chaves</b></td><td>${c.pendRecup>0?fmt(c.pendRecup)+" chave(s) na fila sem retorno do XML":"Nenhuma chave pendente"}</td></tr>
+      <tr><td><b>Argos Sync</b></td><td>${c.falhaIntegracao?"Falhas e retentativas registradas":"Sincronização sem falhas"}</td></tr></tbody></table></div>`
      :`<div class="rx-card"><h4>Empresas com maior necessidade de intervenção</h4><div class="cs">Ordenadas pelo número de documentos com pendência · ${d.P.label}</div>
       <table class="rx-tbl"><thead><tr><th>Empresa</th><th class="r">Regularidade</th><th class="r">Pendências</th><th>Ocorrências de captura</th></tr></thead><tbody>
       ${d.rank.slice(0,8).map(r=>`<tr><td><b>${rxShort(r.c.name)}</b></td><td class="r">${rxPct(r.reg)}</td><td class="r"><b>${fmt(r.pend)}</b></td><td>${r.flags.join(" · ")||"—"}</td></tr>`).join("")}</tbody></table></div>`}
     ${rxInsight(`<b>${types.slice().sort((a,b)=>b.v-a.v)[0].n} concentra a maior parte das pendências.</b> Começar por esse tipo de documento reduz mais rapidamente o volume pendente.`,"neutral")}`);
   pages.push(`${rxH2(3,"Parecer inteligente","Conclusão executiva com base nos documentos do período. Ausência de dados não é tratada como ausência de risco.")}
     ${rxParecer({ident:c?`${rxPct(reg)} de regularidade, ${fmt(s.pend)} documento(s) com pendência e ${procAtivos.length} ocorrência(s) de captura ativa(s); ${rxPct(pSem)} dos produtos vendidos sem código de barras.`:`Regularidade de ${rxPct(s.regGeral)}, ${fmt(s.pend)} documentos com pendência, ${falhas.val} empresa(s) com falhas nas buscas e ${fila.valFmt||fila.val} chave(s) na fila sem retorno do XML.`,
-      relev:`Os documentos alimentam DNA Fiscal, Inteligência Fiscal, Impacto Econômico e as apurações. Nota que não chegou não aparece em nenhuma análise — e o risco que ela carrega fica invisível.`,
-      imp:`Notas não capturadas podem gerar <b>débitos não declarados</b>, <b>créditos não aproveitados</b> e divergências com a <b>Apuração Assistida</b> e o <b>PGDAS-D</b>, que a Receita monta a partir dos documentos que ela recebe.`,
-      aten:[`Verificar no Argos a situação das ocorrências de captura (histórico de consultas, auditoria, certificados, fila de chaves e Argos Sync).`,`Chaves na fila sem retorno do XML: o documento existe, mas não está armazenado.`,`Certificados próximos do vencimento interrompem buscas e manifestação.`,`Regularidade calculada só sobre os documentos submetidos às verificações.`]})}
+      relev:`${rxPct(reg)} de regularidade mede só as notas que chegaram. ${procAtivos.length?`As ${procAtivos.length} ocorrência(s) de captura indicam que pode haver notas emitidas que ainda não estão na base — e elas ficam de fora do DNA, da Inteligência Fiscal, do Impacto Econômico e das apurações.`:"Sem ocorrências de captura, a base do período pode ser usada com segurança nas demais análises."} ${pSem>20?`Os ${rxPct(pSem)} de produtos sem código de barras limitam a comparação de preços entre fornecedores.`:""}`,
+      imp:procAtivos.length||(!c&&falhas.val)?`Resolver primeiro a captura${c?"":` (${falhas.val} empresa(s) com falhas nas buscas e ${fila.valFmt||fila.val} chave(s) na fila)`} e só depois fechar as apurações do período. ${types.slice().sort((a,b)=>b.v-a.v)[0].v?`Em seguida, tratar as pendências por ${types.slice().sort((a,b)=>b.v-a.v)[0].n}, que concentra a maior parte.`:""}`:`A base está completa para o período: seguir para o fechamento e tratar as ${fmt(s.pend)} pendência(s) por tipo de documento.`,
+      aten:[`Uma ocorrência de captura indica possível falta de notas, não a confirma: a situação deve ser conferida no Argos (histórico de consultas, certificados, fila de chaves e Argos Sync).`,`Chaves na fila sem retorno do XML: o documento existe, mas não está armazenado.`,`Certificados próximos do vencimento interrompem buscas e manifestação.`,`Regularidade calculada só sobre os documentos submetidos às verificações.`]})}
     <div class="rx-h2" style="font-size:11pt">Ações recomendadas</div>
     ${rxActs([{t:"Verificar as falhas e a fila de chaves no Argos",d:"Conferir o histórico de consultas SEFAZ e a fila de chaves; refazer as buscas incompletas.",quem:"Equipe fiscal",prazo:"Hoje"},
       {t:"Renovar certificados a vencer",d:"Evitar a interrupção das buscas e da manifestação do destinatário.",quem:"Contador responsável",prazo:"Antes do vencimento"},
@@ -8699,7 +8706,7 @@ function rxImpPages(){
   const maxCat=d.cats.slice().sort((a,b)=>b.v-a.v)[0];
   pages.push(`${rxCover(`Impacto Econômico${c?" da empresa":" da carteira"}`,`Quanto dinheiro está em jogo — a ganhar (oportunidades) e a proteger (exposições). <b>Oportunidades e exposições têm naturezas diferentes e nunca são somadas.</b> Margens são indicativas, não lucro.`)}
     ${rxIdBlock("imp")}
-    ${rxVerdict(d.occ.length?`${c?`<b>${rxShort(c.name)}</b> tem`:"A carteira tem"} <b>${rxK(d.sumO)}</b> em oportunidades estimadas — a maior parte em <b>${maxCat.short.toLowerCase()}</b> (${rxK(maxCat.v)}) — e, separadamente, <b>${rxK(d.sumE)}</b> em exposições a investigar. ${d.prio} item(ns) têm confiança alta das evidências e podem ser tratados primeiro.`:`Não há oportunidades nem exposições quantificadas ${c?"para a empresa ":""}no recorte. Isso não significa ausência de impacto: a análise depende da cobertura dos XMLs.`)}
+    ${rxVerdict(d.occ.length?`${c?`<b>${rxShort(c.name)}</b> tem`:"A carteira tem"} <b>${rxK(d.sumO)}</b> em oportunidades estimadas — a maior parte em <b>${maxCat.short.toLowerCase()}</b> (${rxK(maxCat.v)}) ${d.sumE?` — e, separadamente, <b>${rxK(d.sumE)}</b> em exposições a investigar`:", sem exposições a investigar no recorte"}. ${d.prio} item(ns) têm confiança alta das evidências e podem ser tratados primeiro.`:`Não há oportunidades nem exposições quantificadas ${c?"para a empresa ":""}no recorte. Isso não significa ausência de impacto: a análise depende da cobertura dos XMLs.`)}
     <div class="rx-kpis">
       ${rxKpi(rxK(d.sumO),"Oportunidades estimadas",`<div class="d neu">● <span>${d.op.length} item(ns)</span></div>`,"opo")}
       ${rxKpi(rxK(d.sumE),"Exposições a investigar",`<div class="d neu">● <span>sem multas e encargos</span></div>`,"est")}
@@ -8713,8 +8720,7 @@ function rxImpPages(){
       <div class="rx-card"><h4>Situação dos itens</h4><div class="cs">Quantidade · oportunidades e exposições</div>
         ${rxBars(d.st.map(x=>({n:x.label,v:x.n,c:x.color,lbl:String(x.n)})),{max:Math.max(d.occ.length,1)})}</div>
     </div>
-    ${rxOwner(c?`Encontramos formas de a sua empresa economizar ou recuperar cerca de <b>${rxK(d.sumO)}</b> — por exemplo, comprando melhor ou aproveitando créditos de imposto. São estimativas que vamos confirmar com você antes de qualquer decisão.`
-      :`Há dinheiro a ganhar nas empresas que acompanhamos — principalmente em ${maxCat.short.toLowerCase()} — e alguns riscos a investigar. Os dois são tratados separadamente: um não compensa o outro.`)}`);
+    ${d.occ.length?rxOwner(`${c?"Nas notas da sua empresa":"Nas notas das empresas"} há cerca de <b>${rxK(d.sumO)}</b> que podem ser economizados ou recuperados — ${d.cats.filter(x=>x.v).map(x=>`${rxK(x.v)} em ${x.short.toLowerCase()}`).join(", ")}${d.sumE?` — e <b>${rxK(d.sumE)}</b> em riscos a conferir`:""}. São estimativas: cada valor precisa ser validado antes de virar decisão.`):""}`);
   pages.push(`${rxH2(1,"Onde está o dinheiro","As maiores oportunidades e exposições do recorte, com a ação recomendada e o nível de confiança das evidências.")}
     <div class="rx-card"><h4>Maiores oportunidades</h4><div class="cs">Estimativas sujeitas à validação · ${per}</div>
       ${topO.length?`<table class="rx-tbl"><thead><tr>${c?"":"<th>Empresa</th>"}<th>Oportunidade</th><th>Categoria</th><th class="r">Valor estimado</th><th class="r">Confiança</th><th>Situação</th></tr></thead><tbody>
@@ -8723,18 +8729,27 @@ function rxImpPages(){
       ${topE.length?`<table class="rx-tbl"><thead><tr>${c?"":"<th>Empresa</th>"}<th>Exposição</th><th class="r">Valor estimado</th><th class="r">Confiança</th><th>Situação</th></tr></thead><tbody>
       ${topE.slice(0,5).map(o=>`<tr>${c?"":`<td><b>${rxShort(DOC_ALL[o.companyIdx].name)}</b></td>`}<td>${o.title}</td><td class="r"><b>${brl2(o.valor)}</b></td><td class="r">${o.conf}</td><td>${IMP_STATUS[o.status].label}</td></tr>`).join("")}</tbody></table>`:`<div class="rx-empty">Nenhuma exposição no recorte.</div>`}</div>
     ${rxInsight(`<b>Margens são indicativas:</b> preço de venda menos custo de aquisição (XML) e tributos — não incluem despesas operacionais, fretes não destacados, perdas ou estrutura.`,"neutral")}`);
-  if (c && PLAN==="prime" && c.idx<8) pages.push(rxSplitBlock(c,true));
-  pages.push(`${rxH2(c&&PLAN==="prime"&&c.idx<8?3:2,"Parecer inteligente","Conclusão executiva com base nas estimativas do recorte. Valores sujeitos à validação antes de qualquer decisão.")}
-    ${rxParecer({ident:`${rxK(d.sumO)} em oportunidades (${d.cats.filter(x=>x.v).map(x=>x.short.toLowerCase()+" "+rxK(x.v)).join(", ")}) e ${rxK(d.sumE)} em exposições a investigar; ${d.prio} item(ns) com confiança alta.`,
-      relev:`O impacto econômico traduz os achados fiscais em dinheiro: o que pode ser economizado, recuperado ou protegido. É a linguagem que o empresário usa para decidir.`,
-      imp:`Sem ação, as oportunidades se perdem no tempo (créditos com prazo, preços que se repetem nas compras seguintes) e as exposições podem virar <b>cobrança com multa e juros</b>.`,
+  /* Leitura de cada ocorrência: o que a evidência mostra e a medida que ela pede */
+  const lido=d.occ.slice().sort((a,b)=>(b.valor||0)-(a.valor||0));
+  const occBlk=o=>{ const co=DOC_ALL[o.companyIdx], E=o.valor==null?null:impEvidence(o,co), ex=o.tipo==="exposicao";
+      const lines=E?E.what.slice(0,2):[o.motivoQual||"Diagnóstico qualitativo, sem estimativa de valor."];
+      const act=E&&E.acts&&E.acts[0];
+      return `<div class="rx-occ" style="--c:${ex?"#b45f00":(IMP_CATS[o.categoria]||{}).color||"#0b7a74"}">
+        <div><div class="t">${o.title}</div><div class="m">${c?"":`<b>${rxShort(co.name)}</b> · ${co.regime} · `}${ex?"Exposição":IMP_CATS[o.categoria].short} · confiança ${o.conf} · ${IMP_STATUS[o.status].label} · ${o.id}</div></div>
+        <div class="ex">${o.valor!=null?brl2(o.valor):"—"}<small>${o.valor==null?"sem estimativa":ex?"exposição estimada":"a validar"}</small></div>
+        <div class="x"><b>O que os dados mostram:</b> ${lines.join(" ")}<br><b>Medida:</b> ${act?`${act[0]} — ${act[1]}`:o.action+"."}</div></div>`; };
+  for(let k=0;k<lido.length;k+=4) pages.push((k===0?rxH2(2,"O que cada ocorrência mostra","Leitura da evidência de cada ocorrência — notas, fornecedores e produtos comparados — e a medida que ela pede."):"")+lido.slice(k,k+4).map(occBlk).join(""));
+  pages.push(`${rxH2(lido.length?3:2,"Parecer inteligente","Conclusão executiva com base nas estimativas do recorte. Valores sujeitos à validação antes de qualquer decisão.")}
+    ${rxParecer({ident:`${rxK(d.sumO)} em oportunidades (${d.cats.filter(x=>x.v).map(x=>x.short.toLowerCase()+" "+rxK(x.v)).join(", ")})${d.sumE?` e ${rxK(d.sumE)} em exposições a investigar`:"; nenhuma exposição"}; ${d.prio} item(ns) com confiança alta.`,
+      relev:d.occ.length?`${maxCat.v?`${maxCat.short} é a maior fatia (${rxPct(maxCat.v/(d.sumO||1)*100)} das oportunidades). `:""}${d.cats.find(x=>x.k==="creditos").v?`Os créditos (${rxK(d.cats.find(x=>x.k==="creditos").v)}) só viram dinheiro depois de validados fornecedor a fornecedor; `:""}${d.cats.find(x=>x.k==="margens").v?`as margens (${rxK(d.cats.find(x=>x.k==="margens").v)}) mostram produtos vendidos abaixo do preço de equilíbrio e se repetem a cada nova venda; `:""}${d.cats.find(x=>x.k==="compras").v?`as compras (${rxK(d.cats.find(x=>x.k==="compras").v)}) dependem de negociação com fornecedores alternativos.`:""} ${d.sumE?`A exposição de ${rxK(d.sumE)} é de outra natureza e não reduz as oportunidades.`:""}`:`Sem ocorrências no recorte.`,
+      imp:d.occ.length?`Começar por ${topO[0]?`<b>“${topO[0].title}”</b>${c?"":` (${rxShort(DOC_ALL[topO[0].companyIdx].name)})`}, a maior oportunidade (${rxK(topO[0].valor)}, confiança ${topO[0].conf})`:"a exposição"}${topE[0]?` e tratar em paralelo <b>“${topE[0].title}”</b>${c?"":` (${rxShort(DOC_ALL[topE[0].companyIdx].name)})`}, para conter a exposição de ${rxK(topE[0].valor)}`:""}. ${d.occ.filter(o=>o.conf<60).length?`${d.occ.filter(o=>o.conf<60).length} item(ns) com confiança abaixo de 60 precisam de mais evidências antes de serem levados ao cliente.`:""}`:`Manter o acompanhamento semanal.`,
       aten:[`Oportunidades são estimativas e dependem de validação documental e comercial.`,`Exposição não inclui multas, juros ou encargos.`,`Itens com confiança abaixo de 80 pedem mais evidências antes de levar ao cliente.`]})}
     <div class="rx-h2" style="font-size:11pt">Ações recomendadas</div>
     ${rxActs([{t:"Validar os itens prioritários",d:"Começar pelas oportunidades e exposições com confiança alta e maior valor.",quem:"Analista fiscal",prazo:"Esta semana"},
       {t:"Apresentar ao cliente",d:"Levar as oportunidades validadas com o resultado esperado e a ação necessária.",quem:"Contador responsável",prazo:"Próximos 15 dias"},
       {t:"Registrar o realizado",d:"Marcar como realizado o que foi capturado, para medir o retorno do Ritual.",quem:"Equipe",prazo:"Mensal"}])}`);
   if (RX.anexo) pages.push(rxAnexo("imp",[["Oportunidades em compras",IMP_TPL.compras.formula],["Créditos tributários",IMP_TPL.creditos.formula],["Margens indicativas",IMP_TPL.margens.formula],["Exposição estimada",IMP_TPL.exposicao.formula]],
-    [["Recorte",`${c?c.name+" (CNPJ "+c.cnpj+")":"Carteira consolidada"} · ${per}`],["Itens",`${d.op.length} oportunidade(s) · ${d.ex.length} exposição(ões)`],["Fontes",PLAN==="prime"?"XMLs de entrada e saída, Apuração Assistida, RAD e Split Payment":"XMLs de entrada e saída, custos e preços das notas"],["Natureza dos dados","Oportunidades: a validar. Exposições: estimativas. Realizado: documentado."]]));
+    [["Recorte",`${c?c.name+" (CNPJ "+c.cnpj+")":"Carteira consolidada"} · ${per}`],["Itens",`${d.op.length} oportunidade(s) · ${d.ex.length} exposição(ões)`],["Fontes","XMLs de entrada e saída (fornecedores, produtos, preços e tributos destacados) e NFS-e"],["Natureza dos dados","Oportunidades: a validar. Exposições: estimativas. Realizado: documentado."]]));
   return pages;
 }
 
@@ -9029,15 +9044,10 @@ function rxIntelPrime(c,m){
 
 /* Hub de relatórios — todos no formato executivo aprovado */
 REPORTS.splice(0,REPORTS.length,
-  {id:"exec", exec:true, band:"b-exec", ico:"exec", min:"insight", aud:"esc", title:"Resumo executivo do Ritual", q:"Como está a minha carteira hoje e por onde devo começar?", src:"4 dimensões do Ritual", per:"Situação atual"},
-  {id:"docs", exec:true, band:"b-docs", ico:"docs", min:"essential", aud:"ambos", title:"Relatório executivo — Análise de Documentos", q:"Os documentos fiscais estão completos e confiáveis — e o que falta capturar?", src:"XMLs · SEFAZ · fila de chaves", per:"Empresa ou carteira · mês ou trimestre"},
-  {id:"dna", exec:true, band:"b-dna", ico:"dna", min:"insight", aud:"ambos", title:"Relatório executivo — DNA Fiscal", q:"Como a empresa ou a carteira opera fiscalmente — e está pronta para o IBS e a CBS?", src:"XMLs · cadastros · cClassTrib e NBS", per:"Empresa ou carteira · período à escolha"},
-  {id:"intel", exec:true, band:"b-intel", ico:"intel", min:"insight", aud:"ambos", title:"Relatório executivo — Inteligência Fiscal", q:"Quais situações podem gerar autuação ou perda de crédito — e quais tratar primeiro?", src:"XMLs · regras · Painel de Riscos", per:"Empresa ou carteira · mês de referência"},
-  {id:"imp", exec:true, band:"b-imp", ico:"imp", min:"insight", aud:"ambos", title:"Relatório executivo — Impacto Econômico", q:"Quanto dinheiro está em jogo — a ganhar e a proteger?", src:"XMLs · custos e preços das notas", per:"Empresa ou carteira · semanas"},
-  {id:"sn", exec:true, band:"b-docs", ico:"exec", min:"essential", aud:"ambos", title:"Relatório executivo — Apuração do Simples Nacional", q:"Quanto a empresa vai pagar de DAS e a declaração já foi entregue?", src:"XMLs · motor de classificação · Integra Contador", per:"Empresa · período de apuração"},
-  {id:"ref", exec:true, band:"b-ref", ico:"ref", min:"prime", aud:"esc", title:"Relatório executivo — Apuração Assistida e RAD", q:"A CBS está apurada e quitada corretamente — e que créditos dependem dos fornecedores?", src:"API da Apuração Assistida · XMLs", per:"Empresa ou carteira · período de apuração"},
-  {id:"split", exec:true, band:"b-ref", ico:"cash", min:"prime", aud:"cli", title:"Split Payment e o caixa da empresa", q:"Quanto caixa deixa de ficar disponível com a retenção do Split Payment?", src:"XMLs · meios de pagamento · Apuração Assistida", per:"Empresa · último mês fechado"},
-  {id:"cli", exec:true, band:"b-cli", ico:"cli", min:"insight", aud:"cli", title:"Relatório ao cliente", q:"Como explico ao meu cliente o que encontramos e o que ele precisa fazer?", src:"Prioridades das 4 dimensões", per:"Empresa · situação atual"});
+  {id:"docs", exec:true, band:"b-docs", ico:"docs", min:"essential", aud:"ambos", title:"Análise de Documentos", q:"Os documentos fiscais chegaram completos e íntegros — e o que ainda falta capturar?", src:"XMLs · consultas SEFAZ · fila de chaves", per:"Empresa ou carteira · mês ou trimestre"},
+  {id:"dna", exec:true, band:"b-dna", ico:"dna", min:"insight", aud:"ambos", title:"DNA Fiscal", q:"Como a empresa ou a carteira opera fiscalmente — e o que mudou de padrão?", src:"XMLs · cadastros · cClassTrib e NBS", per:"Empresa ou carteira · mês, trimestre ou semestre"},
+  {id:"intel", exec:true, band:"b-intel", ico:"intel", min:"insight", aud:"ambos", title:"Inteligência Fiscal", q:"Quais indícios podem gerar cobrança ou perda de crédito — e quais tratar primeiro?", src:"XMLs · regras tributárias · Painel de Riscos", per:"Empresa ou carteira · mês"},
+  {id:"imp", exec:true, band:"b-imp", ico:"imp", min:"insight", aud:"ambos", title:"Impacto Econômico", q:"Quanto dinheiro está em jogo — a ganhar e a proteger — e o que fazer com ele?", src:"XMLs de entrada e saída", per:"Empresa ou carteira · semanas"});
 
 
 /* ================= AUTOMAÇÃO EMPRESARIAL · Integra Contador (PGDAS-D, DCTFWeb e PARCSN) =================
