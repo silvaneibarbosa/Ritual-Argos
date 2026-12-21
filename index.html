@@ -10458,10 +10458,10 @@ const RL_ICO = {
 const RL_ITEMS = [
  /* ---- Normas REAIS publicadas (cada uma com link da fonte oficial; conferidas em 21/12/2026) ---- */
  { id:"RL-2026-0701", nivel:1, ilustr:false, area:"reforma", areas:["reforma","obr"], abr:"Nacional", urg:"critica", status:"Vigente", conf:"oficial",
-   titulo:"Ato Conjunto RFB/CGIBS nº 7/2026 muda o cronograma das notas fiscais com IBS e CBS",
+   titulo:"Prorrogada para 1º/03/2027 a nota fiscal com IBS e CBS no Simples Nacional (Ato Conjunto RFB/CGIBS nº 7/2026)",
    resumo:"Receita Federal e Comitê Gestor do IBS alteraram o Ato Conjunto nº 4/2026. Para o Simples Nacional, a emissão de documentos fiscais com IBS e CBS passou a ser obrigatória em 1º/03/2027 na maior parte das hipóteses, e em 1º/01/2027 nas hipóteses das alíneas \"d\" a \"h\" (como bens imateriais, locações e demais serviços).",
    mudou:"Datas de início da obrigatoriedade de emissão dos documentos fiscais eletrônicos com IBS e CBS (art. 112 dos regulamentos do IBS e da CBS) e calendário dos eventos periódicos da DeRE.",
-   anterior:"Cronograma do Ato Conjunto RFB/CGIBS nº 4/2026, com hipóteses que começariam em dezembro de 2026.",
+   anterior:"Cronograma do Ato Conjunto RFB/CGIBS nº 4/2026: no Simples Nacional, NF-e e NFC-e com IBS e CBS obrigatórias a partir de 1º/01/2027; algumas hipóteses começariam em dezembro de 2026.",
    nova:"Simples Nacional: 1º/01/2027 para as alíneas \"d\" a \"h\" do inciso III e 1º/03/2027 para as demais hipóteses. Plataformas digitais e serviços dos itens 1.03, 1.05, 1.09 e 16.01: 1º/03/2027. Bens imateriais, cobrança condominial, locações e demais serviços: 1º/01/2027.",
    base:{tipo:"Ato Conjunto", numero:"RFB/CGIBS nº 7", ano:"2026", orgao:"Receita Federal do Brasil e Comitê Gestor do IBS", pub:rlT(13,11,2026), disp:"Altera o art. 1º do Ato Conjunto RFB/CGIBS nº 4/2026"},
    quem:"Todos os emissores de documentos fiscais eletrônicos, com datas próprias para os optantes do Simples Nacional.",
@@ -10472,7 +10472,24 @@ const RL_ITEMS = [
    fonte:{nome:"Comitê Gestor do IBS — íntegra do Ato Conjunto RFB/CGIBS nº 7/2026", url:"https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf"},
    analise:"Ato oficial em vigor desde a publicação no DOU de 13/11/2026. As datas valem por hipótese de operação: o enquadramento de cada cliente precisa ser conferido.",
    ritual:"A Travessia (Fase 1) usa estas datas para apontar quem segue emitindo fora do padrão.",
-   afeta:(c,p)=>true, verif:rlT(10,3)+2.9*3600000, versoes:[["v1 · 13/11/2026","Publicação no DOU e no sítio do CGIBS"]], kw:["ato conjunto","cronograma","ibs","cbs","simples","documentos fiscais"] },
+   afeta:(c,p)=>true, verif:rlT(10,3)+2.9*3600000, versoes:[["v1 · 13/11/2026","Publicação no DOU e no sítio do CGIBS"]], kw:["ato conjunto","cronograma","ibs","cbs","simples","documentos fiscais","prorrogação","prorrogacao","prorroga","prorrogado","adiamento","adiada","adiou","adia","março","marco","01/03/2027","nf-e","nfc-e"] },
+
+ { id:"RL-2026-0707", nivel:1, ilustr:false, area:"reforma", areas:["reforma","fiscal"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
+   titulo:"Ampliado o prazo para pagar a CBS e o IBS de janeiro a outubro de 2027 (Ato Conjunto RFB/CGIBS nº 15/2026)",
+   resumo:"Regime transitório de recolhimento: o saldo da CBS e do IBS apurado de janeiro a outubro de 2027 passa a vencer no segundo mês seguinte, com recolhimento estimado até o último dia útil do mês seguinte. Muda só o prazo e a forma de pagar; alíquotas, incidência e cálculo continuam os mesmos.",
+   mudou:"Prazo de pagamento do saldo a recolher da CBS e do IBS dos períodos de apuração de janeiro a outubro de 2027 e criação do recolhimento estimado no mês seguinte.",
+   anterior:"Prazos do Regulamento da CBS (Decreto nº 12.955/2026) e do Regulamento do IBS (Resolução CGIBS nº 6/2026). A Receita havia anunciado o ajuste do prazo de recolhimento da CBS.",
+   nova:"IBS de janeiro a março/2027: até o último dia útil de abril/2027. CBS de janeiro a maio/2027 e IBS de abril e maio/2027: último dia útil do segundo mês seguinte. CBS e IBS de junho a outubro/2027: dia 15 do segundo mês seguinte. Recolhimento estimado até o último dia útil do mês seguinte, dispensado para quem pagar o saldo integral no prazo.",
+   base:{tipo:"Ato Conjunto", numero:"RFB/CGIBS nº 15", ano:"2026", orgao:"Receita Federal do Brasil e Comitê Gestor do IBS", pub:rlT(15,12,2026), disp:"Regime transitório de recolhimento da CBS e do IBS (jan a out/2027)"},
+   quem:"Contribuintes que apuram a CBS e o IBS no regime regular. Não se aplica à CBS e ao IBS sobre importação de bens materiais. O ato não trata do Simples Nacional.",
+   rotina:"Incluir na agenda de cada cliente do regime regular as duas datas por período: o recolhimento estimado (mês seguinte) e o saldo definitivo (segundo mês seguinte). Usar a apuração assistida quando for disponibilizada: o uso é obrigatório.",
+   empresario:"Dá mais tempo para conferir e pagar o saldo da CBS e do IBS em 2027. Não reduz o imposto.",
+   fazer:["Ajustar a agenda de vencimentos dos clientes do regime regular","Separar recolhimento estimado e saldo definitivo","Acompanhar a apuração assistida da RFB e do CGIBS"],
+   prazos:{pub:rlT(15,12,2026), vig:rlT(15,12,2026), efeitos:rlT(1,1,2027), adeq:"antes do primeiro vencimento de 2027", cumpr:"estimado até o último dia útil do mês seguinte; saldo no 2º mês seguinte"},
+   fonte:{nome:"Comitê Gestor do IBS — íntegra do Ato Conjunto RFB/CGIBS nº 15/2026", url:"https://cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf"},
+   analise:"Ato oficial publicado em edição extra do DOU de 15/12/2026, em vigor na publicação. Vale só para os períodos de janeiro a outubro de 2027. O pagamento estimado extingue o débito correspondente.",
+   ritual:"Substitui o item em acompanhamento sobre o ajuste do prazo da CBS: o assunto agora tem ato oficial.",
+   afeta:(c,p)=>!p.simples, verif:rlT(10,3)+2.95*3600000, versoes:[["v1 · 15/12/2026","Publicação no DOU (edição extra) e no sítio do CGIBS"]], kw:["ato conjunto","15/2026","prazo","pagamento","recolhimento","estimado","cbs","ibs","prorrogação","prorrogacao","ampliado","vencimento","vence","vencem","pagar","saldo"] },
 
  { id:"RL-2026-0702", nivel:1, ilustr:false, area:"folha", areas:["folha","trab","prev"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
    titulo:"eSocial publica a Nota Técnica S-1.3 nº 08/2026 com ajustes nos leiautes",
@@ -10582,9 +10599,13 @@ const RL_ITEMS = [
    afeta:(c,p)=>true, verif:rlT(10,3)+2.2*3600000, versoes:[["v1","Registro na base histórica"]], kw:["ec 132","emenda","132"] },
 
  /* ---- Nível 2: monitoramento (não é fato legislativo; fontes de imprensa especializada) ---- */
- { id:"RL-M-2026-01", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Anunciado · sem homologação", conf:"acomp",
-   titulo:"Ajuste no prazo de recolhimento da CBS: anunciado, ainda sem homologação",
-   resumo:"A Receita Federal anunciou que pretende encaminhar projeto de Lei Complementar para ajustar o prazo de recolhimento da CBS. Não é norma: nada muda até a aprovação e a publicação.", fonte:{nome:"Jornal Contábil — Receita anunciou trocas que afetam empresas em 2027", url:"https://jornalcontabil.com.br/noticia/reforma-tributaria-receita-anunciou-trocas-que-afetam-empresas-em-2027/"}, pub:rlT(1,12,2026), afeta:(c,p)=>true, kw:["cbs","recolhimento","prazo","plp"] },
+ { id:"RL-M-2026-03", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Proposta · aguarda homologação do STF", conf:"acomp",
+   titulo:"Proposta de acordo no STF adiaria para 1º/03/2027 o início da cobrança de CBS, IBS e Imposto Seletivo",
+   resumo:"Nota conjunta de 19/12/2026: Ministério da Fazenda, AGU e Comitê Gestor do IBS acolheram o pedido das confederações nacionais e vão propor ao STF um acordo judicial. Se homologado, janeiro e fevereiro de 2027 ficam como período de testes, a cobrança plena começa em 1º/03/2027 e PIS, Cofins, IPI e IOF-Seguros seguem até 28/02/2027. Até a homologação vale o calendário original, com início em 1º/01/2027: as empresas devem continuar se preparando. Não confundir com o Ato Conjunto RFB/CGIBS nº 7/2026, já vigente, que prorrogou para 1º/03/2027 as notas do Simples.",
+   fonte:{nome:"Ministério da Fazenda — Nota conjunta Fazenda, AGU e Comitê Gestor do IBS (19/12/2026)", url:"https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria"},
+   fontes:[{nome:"Comitê Gestor do IBS — notícia da proposta de acordo (19/12/2026)", url:"https://cgibs.gov.br/mni"}],
+   pub:rlT(19,12,2026), afeta:(c,p)=>true,
+   kw:["stf","supremo","acordo","homologação","homologacao","adiada","adiado","adiamento","início da reforma","inicio da reforma","reforma foi","cobrança","pis","cofins","período de testes","periodo de testes","1º de março","prorrogação da reforma","prorrogacao da reforma","adiar","adiar a reforma","prorrogar","comitê gestor","agu"] },
  { id:"RL-M-2026-02", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Anunciado", conf:"acomp",
    titulo:"Programa de Conformidade da Reforma Tributária para 2027",
    resumo:"Apresentado pela Receita Federal para dar assistência aos contribuintes na emissão e correção de documentos fiscais no período de adaptação. Acompanhando a publicação do ato que o institui.", fonte:{nome:"Contábeis — Receita adia novos documentos fiscais para março de 2027", url:"https://www.contabeis.com.br/noticias/80799/cadastro"}, pub:rlT(1,12,2026), afeta:(c,p)=>true, kw:["conformidade","documentos fiscais","2027"] },
@@ -10600,6 +10621,8 @@ const RL_FED = [
  ["Ministério da Fazenda","https://www.gov.br/fazenda/"],
  ["Portal da Reforma Tributária","https://www.gov.br/fazenda/pt-br/assuntos/reforma-tributaria"],
  ["Comitê Gestor do IBS (CGIBS)","https://www.cgibs.gov.br/"],
+ ["CGIBS — comunicado sobre o início da Reforma (19/12/2026)","https://cgibs.gov.br/mni"],
+ ["Ministério da Fazenda — notas conjuntas (imprensa)","https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas"],
  ["Portal do SPED","https://www.gov.br/sped"],
  ["Portal Nacional da NF-e","https://www.nfe.fazenda.gov.br/"],
  ["Portal Nacional da NFS-e","https://www.gov.br/nfse/"],
@@ -10740,7 +10763,7 @@ function rlOpen(id){
     openDrawer({icon:'<span style="color:#fff;font-size:17px">👁</span>', bg:i.nivel===3?"#6b21a8":"#7a4a00", title:i.nivel===3?"Aguardando revisão especializada":"Em acompanhamento", sub:i.id+" · "+i.status, wide:true,
       html:`<div class="rl-d"><div class="rl-tags">${rlTag(i.urg)}<span class="rl-tag">${RL_AREAS[i.area]}</span><span class="rl-tag ab">📍 ${i.abr}</span>${rlConf(i.conf)}</div><h3 style="font-size:17px;margin:10px 0 6px">${rlEsc(i.titulo)}</h3><p class="exec">${rlEsc(i.resumo)}</p>
       <div class="sn-alert ${i.nivel===3?"r":"w"}" style="margin-top:12px"><span style="flex:1;min-width:0">${i.nivel===3?"<b>Não publicado.</b> Interpretação controversa com possível risco relevante: o especialista revisa antes de qualquer orientação ao escritório.":"<b>Não é obrigação legal.</b> Consultas públicas, decisões sem acórdão e notícias sem ato oficial ficam em monitoramento até a confirmação."}</span></div>
-      <h4>Onde acompanhar</h4><div class="rl-src">🔗 <span>${rlEsc(i.fonte.nome)}<br><a href="${i.fonte.url}" target="_blank" rel="noopener">${i.fonte.url}</a></span></div>
+      <h4>Onde acompanhar</h4>${[i.fonte].concat(i.fontes||[]).map(f=>`<div class="rl-src">🔗 <span>${rlEsc(f.nome)}<br><a href="${f.url}" target="_blank" rel="noopener">${f.url}</a></span></div>`).join("")}
       ${cos.length?`<h4>Carteira no alcance, se confirmado</h4><p>${cos.length} empresas</p>`:""}</div>`});
     return;
   }
@@ -10811,9 +10834,11 @@ function rlComo(){
 function rlIaraAnswer(q){
   const t=q.toLowerCase(), pub=rlPub();
   const fontesQ=/fonte|portal|portais|sefaz|prefeitura|quais (ufs|estados|munic)/.test(t);
-  const hit=fontesQ?null:RL_ITEMS.find(i=>i.kw&&i.kw.some(k=>t.includes(k)));
+  /* Escolhe a publicação com mais palavras-chave na pergunta (termos genéricos como "ibs" e "cbs" valem menos) */
+  const rlKwPeso=k=>/^(ibs|cbs|simples|reforma|ato conjunto)$/.test(k)?0.3:1+k.length/20;
+  const hit=fontesQ?null:RL_ITEMS.filter(i=>i.kw).map(i=>({i,sc:i.kw.filter(k=>t.includes(k)).reduce((a,k)=>a+rlKwPeso(k),0)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||(a.i.nivel-b.i.nivel))[0]?.i;
   if(hit){
-    if(hit.nivel>1) return `Sobre isso, o Radar tem só um item <b>${hit.nivel===3?"em revisão especializada":"em acompanhamento"}</b>: “${rlEsc(hit.titulo)}”. <b>Ainda não é norma vigente</b> — não oriento providência com base nele. Acompanhe em ${rlEsc(hit.fonte.nome)}.`;
+    if(hit.nivel>1) return `Sobre isso, o Radar tem só um item <b>${hit.nivel===3?"em revisão especializada":"em acompanhamento"}</b>: “${rlEsc(hit.titulo)}”. ${rlEsc(hit.resumo)} <b>Ainda não é norma vigente</b> — não oriento providência com base nele. Acompanhe em ${rlEsc(hit.fonte.nome)}.`;
     const n=rlCos(hit).length;
     return `<b>${rlEsc(hit.titulo)}</b><br>${rlEsc(hit.resumo)}<br><br><b>O que fazer:</b> ${hit.fazer.slice(0,3).map(rlEsc).join("; ")}.<br><b>Efeitos:</b> ${hit.prazos.efeitos?rlDt(hit.prazos.efeitos):"a definir"} · <b>${n}</b> empresa(s) da carteira no alcance.<br><span style="font-size:12px">Fonte: ${rlEsc(hit.fonte.nome)} · ${RL_CONF[hit.conf][0]}${hit.ilustr?" · ato ilustrativo do protótipo":""}.</span>`;
   }
@@ -11332,7 +11357,8 @@ const TV_FASES = [
 const TV_MARCOS = [
   {t:"Janela de opção: IBS e CBS dentro ou fora do DAS para o semestre seguinte", w:true, conf:false, quando:"Data em definição"},
   {t:"Início dos efeitos da opção feita na janela", conf:false, quando:"Depende da janela"},
-  {t:"Recolhimento da CBS: adiamento anunciado, ainda sem homologação", conf:false, quando:"Em definição"},
+  {t:"Prazo de pagamento da CBS e do IBS de jan a out/2027 ampliado no regime regular (Ato Conjunto RFB/CGIBS 15/2026); não muda a janela do Simples", conf:true, quando:"Publicado em 15/12/2026"},
+  {t:"Proposta de acordo no STF: período de testes em jan e fev e cobrança plena de CBS, IBS e IS em 1º/03/2027. Até a homologação vale 1º/01/2027", conf:false, quando:"Aguarda o STF"},
   {t:"Alíquotas de CBS e IBS dos anos seguintes fixadas pelo Senado", conf:false, quando:"Sem data publicada"},
 ]
 const TV_EMISSORES = ["Emissor A 4.2","Emissor B 3.1","Emissor C 2.8","Emissor D 5.0","Emissor gratuito SEFAZ"];
@@ -11444,7 +11470,7 @@ function tvFase2(){
   return `<div class="tv-grid tv-f2"><div>
       <div class="tv-cen"><span class="tv-cen-tag">Cenário · sem data confirmada</span>
         <b>${n} clientes do Simples</b><span>vão decidir se recolhem IBS e CBS dentro ou fora do DAS.</span></div>
-      <p class="tv-sub" style="margin-top:10px">A opção vale para o semestre inteiro. Com o adiamento da CBS anunciado e ainda sem homologação, nenhuma data desta fase está firme. <b>A contagem regressiva aparece aqui quando a data for publicada em fonte oficial.</b></p>
+      <p class="tv-sub" style="margin-top:10px">A opção vale para o semestre inteiro. A data da próxima janela de opção ainda não foi publicada; o Ato Conjunto 15/2026 mudou só o prazo de pagamento da CBS e do IBS no regime regular. <b>A contagem regressiva aparece aqui quando a data for publicada em fonte oficial.</b></p>
     </div><div>
       <h4 class="tv-h4" style="margin-top:0">Próximos marcos (cenário)</h4>
       <div class="tv-tl tv-tl-cen" style="margin-top:6px">${TV_MARCOS.map(m=>`<div class="${m.w?"w":""}"><span class="tv-q">${gtEsc(m.quando)}</span><p style="margin:0">${gtEsc(m.t)}</p></div>`).join("")}</div>
@@ -11510,7 +11536,7 @@ function gtIaraAnswer(q){
   if (/travessia|janela|dentro ou fora|fora do das|regime regular|opção do simples|opcao do simples|padrão novo|padrao novo|emissor|adapta|ibs e cbs na nota|ibs\/cbs na nota|campos do ibs/.test(t)){
     const L = tvData(), and = L.filter(r=>r.st!=="ok"), venc = L.filter(r=>r.vencido&&r.st!=="ok"), sn = TV_OBRIG.find(o=>o.k==="sn");
     if (/janela|dentro ou fora|fora do das|regime regular|opção|opcao|híbrido|hibrido/.test(t)){
-      return `Essa é a <b>Fase 2 da Travessia</b> (escolha do regime). Hoje ela é um <b>cenário</b>: com o adiamento da CBS anunciado e ainda sem homologação, <b>não há data confirmada</b> para a próxima janela. São ${snCos().length} clientes do Simples com essa decisão. Assim que a data for publicada em fonte oficial, a contagem aparece no painel.`;
+      return `Essa é a <b>Fase 2 da Travessia</b> (escolha do regime). Hoje ela é um <b>cenário</b>: <b>não há data confirmada</b> para a próxima janela de opção. O Ato Conjunto RFB/CGIBS 15/2026 ampliou só o prazo de pagamento da CBS e do IBS no regime regular. São ${snCos().length} clientes do Simples com essa decisão. Assim que a data for publicada em fonte oficial, a contagem aparece no painel.`;
     }
     return `A Travessia está na <b>Fase 1: adaptação dos documentos</b>. Dos ${L.length} clientes, <b>${L.length-and.length}</b> já emitem as notas de saída com IBS e CBS, <b>${and.length}</b> ainda não. Para o Simples (NF-e e NFC-e) a obrigação começou em ${gtDt(sn.d)}; <b>${venc.length}</b> clientes seguem fora do padrão depois do prazo${venc.length?": "+venc.slice(0,3).map(r=>`<b>${gtEsc(r.nome)}</b>`).join(", "):""}. Quem ajusta é o cliente ou o fornecedor do sistema emissor; o Ritual só aponta.`;
   }
