@@ -203,7 +203,12 @@
   .drawer-head p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
   .drawer-x{margin-left:auto;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0}
   .drawer-x:hover{background:#eef2f3;color:var(--ink)}
-  .drawer-body{flex:1;overflow-y:auto;padding:16px 22px 22px}
+  .drawer-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 22px 22px}
+  html:has(#drawer.on),html:has(#drawer.on) body{overflow:hidden}
+  .d-item.kpi-go{width:100%;text-align:left;cursor:pointer;border-radius:10px;padding-left:8px;padding-right:8px;transition:.15s}
+  .d-item.kpi-go:hover{background:#f6faf9}
+  .d-item.kpi-go>svg{color:#9db4bb;flex-shrink:0;align-self:center}
+  .kpi-grp{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:14px 0 2px}
   .drawer-body::-webkit-scrollbar{width:5px}.drawer-body::-webkit-scrollbar-thumb{background:#ccd6da;border-radius:4px}
   .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
   .stat{background:#f6f9f9;border:1px solid var(--line2);border-radius:11px;padding:11px 12px}
@@ -1532,6 +1537,104 @@
   .rlc-hero.past{background:linear-gradient(135deg,#56656b,#2b3a40);box-shadow:0 6px 16px #2b3a4033}
   .rlc-hero.past .rlc-pulse{display:none}
 
+/* ================= RADAR · LAYOUT v3 ================= */
+.rl.rl3{padding:0;overflow:hidden;background:#f4f7f7}
+.rl3-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:16px;align-items:stretch;padding:18px 18px 16px;background:linear-gradient(120deg,#05303a 0%,#0a4a52 100%);color:#fff}
+.rl3-brand{display:flex;flex-direction:column;gap:9px;justify-content:center;min-width:0}
+.rl3-t{display:flex;align-items:center;gap:10px}
+.rl3-t h2{font-size:19px;font-weight:800;color:#fff;margin:0}
+.rl3-logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rl3-run{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#d9ecea;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px}
+.rl3-run i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.22)}
+.rl3-links{display:flex;gap:16px}
+.rl3-links button{background:none;border:0;padding:0;font:700 12px inherit;font-family:inherit;color:#f5b82e;cursor:pointer}
+.rl3-links button:hover{text-decoration:underline}
+.rl3-esf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rl3-esf button{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:.15s;min-width:0}
+.rl3-esf button:hover{background:rgba(255,255,255,.12)}
+.rl3-esf button.on{background:#fff;color:#062c35;border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.rl3-en{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:800}
+.rl3-en b{font-size:28px;line-height:1}
+.rl3-esf small{display:block;font-size:11px;opacity:.75;margin-top:4px;line-height:1.35}
+.rl3-esf button:focus-visible,.rl3-list button:focus-visible,.rl3-card:focus-visible,.rl3-lk:focus-visible,.rl3-links button:focus-visible{outline:2px solid #f5b82e;outline-offset:2px}
+.rl3 .rl-keep{margin:12px 16px 0}
+.rl3-body{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:14px;padding:14px 16px 16px;align-items:start}
+@media(max-width:1280px){.rl3-body{grid-template-columns:220px minmax(0,1fr)}.rl3-side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:860px){.rl3-top,.rl3-body,.rl3-side{grid-template-columns:1fr}.rl3-esf{grid-template-columns:1fr}}
+.rl3-box{background:#fff;border:1px solid #e3e9eb;border-radius:12px;padding:14px;margin-bottom:12px}
+.rl3-box:last-child{margin-bottom:0}
+.rl3-box h3{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;margin:0 0 10px;color:#062c35}
+.rl3-box h3 svg{width:17px;height:17px;color:#0b7a74}
+.rl3-box h3 small{margin-left:auto;font-size:11px;font-weight:600;color:#7a8a90}
+.rl3-box h4{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7a8a90;margin:14px 0 6px}
+.rl3-box p{font-size:11.5px;color:#7a8a90;line-height:1.45;margin:8px 0 0}
+.rl3-sw{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#2b3a40;cursor:pointer;padding-bottom:12px;border-bottom:1px solid #eef1f2}
+.rl3-sw span{flex:1}
+.rl3-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.rl3-sw i{position:relative;width:34px;height:19px;border-radius:999px;background:#cfd8db;transition:.15s;flex-shrink:0}
+.rl3-sw i::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:.15s}
+.rl3-sw input:checked+i{background:#0b7a74}
+.rl3-sw input:checked+i::after{left:17px}
+.rl3-sw input:focus-visible+i{outline:2px solid #0b7a74;outline-offset:2px}
+.rl3-list{display:flex;flex-direction:column;gap:3px}
+.rl3-list button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:7px 9px;font:600 12.5px inherit;font-family:inherit;color:#2b3a40;cursor:pointer}
+.rl3-list button span{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.rl3-list button em{font-style:normal;font-size:11px;font-weight:800;min-width:20px;text-align:center;padding:1px 6px;border-radius:99px;background:#eef2f3;color:#56656b}
+.rl3-list button:hover{background:#f2f6f6}
+.rl3-list button.on{background:#062c35;color:#fff}
+.rl3-list button.on em{background:#f5b82e;color:#062c35}
+.rl3-dot{width:8px;height:8px;border-radius:50%;background:var(--tc);flex-shrink:0}
+.rl3-list button.on .rl3-dot{box-shadow:0 0 0 2px #fff}
+.rl3-lvbar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:#eef2f3;margin-bottom:10px}
+.rl3-lvbar i{display:block;height:100%}
+.rl3-lvbar .g,.rl3-lv .g{background:#0b7a74}.rl3-lvbar .o,.rl3-lv .o{background:#f5a300}.rl3-lvbar .r,.rl3-lv .r{background:#b8c4c9}
+.rl3-lv{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#56656b}
+.rl3-lv span{display:flex;align-items:center;gap:6px}
+.rl3-lv i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rl3-lv b{font-size:13px;color:#062c35;min-width:14px}
+.rl3-mh{display:flex;align-items:baseline;gap:6px;margin:2px 2px 10px;font-size:14px;color:#56656b}
+.rl3-mh b{font-size:16px;color:#062c35}
+.rl3-mh small{margin-left:auto;font-size:11.5px;color:#7a8a90}
+.rl3-cards{gap:10px}
+.rl.rl3 .rl3-card{display:grid;grid-template-columns:120px minmax(0,1fr) 22px;gap:14px;align-items:center;border:1px solid #e3e9eb;border-left:1px solid #e3e9eb;border-radius:12px;padding:14px 14px 14px 16px;background:#fff}
+.rl.rl3 .rl3-card:hover{border-color:#9fcfc9;box-shadow:0 6px 18px rgba(13,37,48,.08)}
+.rl3-alc{display:flex;flex-direction:column;gap:3px;padding-right:12px;border-right:1px solid #eef1f2}
+.rl3-alc b{font-size:28px;line-height:1;color:#062c35;font-weight:800}
+.rl3-alc small{font-size:10.5px;color:#7a8a90;line-height:1.25}
+.rl3-bar{display:block;height:5px;border-radius:99px;background:#eef2f3;overflow:hidden;margin:4px 0 1px}
+.rl3-bar i{display:block;height:100%;background:#0b7a74;border-radius:99px}
+.rl3-cb{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rl3-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#56656b}
+.rl3-tipo{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,#fff)}
+.rl3-area,.rl3-ab{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.rl3-area svg{width:13px;height:13px}
+.rl3-ab svg{width:11px;height:11px;color:#d6225a}
+.rl3-tt{font-size:14px;font-weight:800;color:#062c35;line-height:1.35}
+.rl3-ft{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:700}
+.rl3-st{display:inline-flex;align-items:center;gap:5px}
+.rl3-st i{width:7px;height:7px;border-radius:50%}
+.rl3-st.v{color:#0d7a52}.rl3-st.v i{background:#12a37a}
+.rl3-st.p{color:#24589a}.rl3-st.p i{background:#2f6fb0}
+.rl3-st.a{color:#9a5a00}.rl3-st.a i{background:#f5a300}
+.rl3-lk{color:#0b7a74;font-weight:700;font-size:11.5px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.rl3-card:hover .rl3-lk,.rl3-lk:hover{text-decoration:underline}
+.rl3-go{color:#9aa8ad}.rl3-go svg{width:18px;height:18px}
+.rl3-demo{font-size:11px !important;color:#8a979d !important;margin:12px 2px 0 !important}
+.rl3-side .rlc h3{font-size:13.5px}
+.rl3-side .rlc-hero{background:linear-gradient(120deg,#05303a,#0a4a52);color:#fff;border:0}
+.rl3-side .rlc-hero.past{background:linear-gradient(120deg,#26363b,#3d5056)}
+.rl3-leg{display:flex;gap:14px;font-size:11px;color:#7a8a90;margin-top:8px}
+.rl3-leg span{display:inline-flex;align-items:center;gap:5px}
+.rl3-leg i{width:9px;height:9px;border-radius:50%}
+.rl3-leg .ev{background:#0b7a74}.rl3-leg .hj{border:2px solid #f5b82e}
+.rl3-mon{padding:10px 0;border-top:1px solid #eef1f2}
+.rl3-mon:first-of-type{border-top:0;padding-top:0}
+.rl3-ms{display:inline-block;font-size:10.5px;font-weight:800;color:#6b21a8;background:#f3e8ff;border-radius:6px;padding:3px 7px;margin-bottom:6px}
+.rl3-mon b{display:block;font-size:12.5px;color:#062c35;line-height:1.35}
+.rl3-mon p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 4px;font-size:11.5px;color:#56656b}
+.rl3-side .rlc h3,.rl3-box h3{flex-wrap:nowrap;white-space:nowrap}
+.rl3-side .rlc h3 .sp,.rl3-box h3 small{margin-left:auto;white-space:nowrap;font-size:10.5px !important}
+
 /* ===== Guardião do Simples + Travessia (prefixos gs- e tv-) ===== */
 .gt-row{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:18px 0}
 .gt-row .panel{margin:0}
@@ -1739,6 +1842,80 @@
  .gs-acao{grid-column:1/-1;justify-content:flex-start}.gs-head>span:last-child{display:none}}
 
 .gs-head .gs-num{white-space:nowrap}
+
+/* ---- Cabeçalho no padrão do Radar Legislativo (faixa escura) ---- */
+.gt-hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:-18px -20px 16px;padding:16px 20px;border-radius:var(--radius,14px) var(--radius,14px) 0 0;background:linear-gradient(120deg,#05303a 0%,#0a4a52 100%);color:#fff}
+.gt-hd-t{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.gt-hd-ic{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gt-hd h2{font-size:18px;font-weight:800;color:#fff;margin:0;line-height:1.2}
+.gt-hd-s{margin:3px 0 0;font-size:12px;color:#d9ecea;line-height:1.4}
+.gt-hd .sp{margin-left:auto}
+.gt-hd .seg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.gt-hd .seg button{color:#d9ecea;background:transparent}
+.gt-hd .seg button.on{background:#fff;color:#062c35;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.gt-hd .gs-cnt{background:rgba(255,255,255,.16);color:#fff}
+.gt-hd .seg button.on .gs-cnt{background:#eef2f3;color:#56656b}
+.gt-hd .seg button.on .gs-cnt.p,.gt-hd .gs-cnt.p{background:#d6225a;color:#fff}
+.gt-hd .seg button:focus-visible,.tv-hd .tv-fase:focus-visible{outline:2px solid #f5b82e;outline-offset:2px}
+/* Travessia: as fases ficam dentro da faixa, como as esferas do Radar */
+.tv-hd{align-items:stretch}
+.tv-hd .gt-hd-t{flex:0 1 300px}
+.tv-hd .tv-fases{flex:1 1 520px;margin:0}
+.tv-hd .tv-fase{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff}
+.tv-hd .tv-fase small,.tv-hd .tv-fase span{color:#cfe3e1}
+.tv-hd .tv-fase b{color:#fff}
+.tv-hd .tv-fase:hover{background:rgba(255,255,255,.12)}
+.tv-hd .tv-fase.on{background:#fff;border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tv-hd .tv-fase.on b{color:#062c35}
+.tv-hd .tv-fase.on small,.tv-hd .tv-fase.on span{color:#56656b}
+.tv-hd .tv-fase.lock{opacity:.85}
+.tv-hd .tv-soon{background:rgba(255,255,255,.16);color:#fff}
+.tv-hd .tv-fase.on .tv-soon{background:#eef2f3;color:#56656b}
+
+/* ================= FILA DO DIA ================= */
+.fl-strip{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid #e3e9eb;border-left:5px solid #05303a;border-radius:14px;padding:12px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(13,37,48,.04)}
+.fl-n{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:18px;border-right:1px solid #eef1f2}
+.fl-n small{width:100%;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7a8a90}
+.fl-n b{font-size:32px;line-height:1;color:#062c35;font-weight:800}
+.fl-n span{font-size:13px;color:#56656b;font-weight:600}
+.fl-n em{font-style:normal;color:#e02b2b;font-weight:800}
+.fl-p{flex:1;min-width:280px}
+.fl-pt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:#56656b}
+.fl-pt b{font-size:15px;color:#062c35}
+.fl-pt .fl-sq{margin-left:auto;color:#7a8a90}
+.fl-bar{display:flex;height:9px;border-radius:99px;background:#eef2f3;overflow:hidden}
+.fl-bar i{display:block;height:100%;transition:width .3s}
+.fl-bar .c,.fl-pl .c{background:#e02b2b}.fl-bar .a,.fl-pl .a{background:#f58a0a}
+.fl-pl{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:#7a8a90}
+.fl-pl span{display:inline-flex;align-items:center;gap:5px}
+.fl-pl i{width:8px;height:8px;border-radius:50%}
+.fl-strip.zero{border-left-color:#12a37a;background:linear-gradient(90deg,#ecf8f3,#fff 60%)}
+.fl-z{display:flex;align-items:center;gap:12px;width:100%}
+.fl-z>div{flex:1}
+.fl-zi{width:38px;height:38px;border-radius:50%;background:#12a37a;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fl-z b{display:block;font-size:18px;color:#0d7a52}
+.fl-z span{font-size:12.5px;color:#56656b}
+.fl-kpil{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7a8a90;margin:0 2px 6px}
+.fl-org{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.2px;color:var(--oc);background:color-mix(in srgb,var(--oc) 11%,#fff);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.fl-st{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px}
+.fl-st.an{background:#e3effc;color:#24589a}.fl-st.ag{background:#fff4dc;color:#8a5600}.fl-st.cf{background:#e3f4ef;color:#0d7a52}
+.fl-st.rb{background:#fde4e8;color:#b0164a}.fl-st.ds{background:#eceff0;color:#56656b}
+.fl-row .co{display:flex;align-items:center;flex-wrap:wrap}
+.fl-vazio{padding:18px 6px;color:#56656b;font-size:13px}
+.fl-vazio b{display:block;font-size:15px;color:#0d7a52;margin-bottom:2px}
+.fl-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#56656b;margin:16px 0 4px}
+.fl-h span{font-size:11px;background:#eef2f3;border-radius:99px;padding:1px 7px;color:#56656b}
+.fl-dd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl-dd .fl-org{margin-left:0}
+.fl-dd .fl-st{margin-top:0}
+.fl-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fl-mot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:10px;background:#f6f8f8;border-radius:10px}
+.fl-mot small{width:100%;font-size:11px;font-weight:700;color:#6b7c82}
+.fl-hist{margin:4px 0 0;padding-left:18px;font-size:13px}
+.fl-hist li{margin:4px 0}
+.fl-hist small{display:block;color:#7a8a90;font-size:11.5px}
+.fl-demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px;padding:12px;border:1px dashed #f0c46a;background:#fff8e8;border-radius:10px;font-size:12px}
+.fl-demo b{width:100%;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#7a4a00}
 </style>
 </head>
 <body>
@@ -2876,8 +3053,32 @@ $("#prioAll").addEventListener("click", ()=>{
 });
 
 /* ---------- Evolução das pendências (SVG interativo) ---------- */
+/* Coerência: a série vem dos dados das telas, e não de números fixos.
+   Insight/Prime: empresas críticas e altas do Painel de Riscos (mesmos números da Inteligência Fiscal),
+   interpoladas semana a semana entre os fechamentos mensais; a última semana é hoje.
+   Essential: empresas com falha nas buscas (críticas) e com regularidade abaixo de 90% (altas). */
+const COH_MES_FIM = {nov26:[2026,10,30], dez26:[2026,11,31], jan27:[2027,0,31], fev27:[2027,1,28], mar27:null};
+function cohEvoAtual(){
+  if (PLAN==="essential"){
+    const cr=DOC_ALL.filter(c=>c.falhaBusca), al=DOC_ALL.filter(c=>!c.falhaBusca && companyReg(c)<90);
+    return {cr, al, k:"docs"};
+  }
+  return {cr:DOC_ALL.filter(c=>INTEL_LEVEL_OF[c.idx]==="critico"), al:DOC_ALL.filter(c=>INTEL_LEVEL_OF[c.idx]==="alto"), k:"intel"};
+}
+function cohEvoSerie(nw){
+  const hoje=new Date(2027,2,10).getTime(), D7=7*86400000, A=cohEvoAtual();
+  let pts;
+  if (A.k==="intel") pts=Object.keys(COH_MES_FIM).map(m=>({t:COH_MES_FIM[m]?new Date(...COH_MES_FIM[m]).getTime():hoje, c:INTEL_SNAPSHOTS[m].critico, a:INTEL_SNAPSHOTS[m].alto}));
+  else { const pend={out26:12,nov26:11,dez26:10,jan27:9,fev27:8}, fim={out26:[2026,9,31],nov26:[2026,10,30],dez26:[2026,11,31],jan27:[2027,0,31],fev27:null};
+    pts=Object.keys(pend).map(m=>({t:fim[m]?new Date(...fim[m]).getTime():hoje, c:A.cr.length*pend[m]/8, a:A.al.length*pend[m]/8})); }
+  const at=(t,k)=>{ if(t<=pts[0].t) return pts[0][k]; for(let j=1;j<pts.length;j++) if(t<=pts[j].t){ const a=pts[j-1],b=pts[j],f=(t-a.t)/(b.t-a.t); return a[k]+(b[k]-a[k])*f; } return pts[pts.length-1][k]; };
+  const p2=n=>String(n).padStart(2,"0"), labels=[], crit=[], altas=[];
+  for(let w=nw-1; w>=0; w--){ const t=hoje-w*D7, d=new Date(t); labels.push(p2(d.getDate())+"/"+p2(d.getMonth()+1)); crit.push(Math.round(at(t,"c"))); altas.push(Math.round(at(t,"a"))); }
+  crit[nw-1]=A.cr.length; altas[nw-1]=A.al.length;
+  return {labels, crit, altas};
+}
 function renderEvo(){
-  const d = EVO[evoPeriod];
+  const d = cohEvoSerie({"4w":4,"8w":8,"12w":12}[evoPeriod]||4);
   $("#evoTitle").textContent = PLAN==="essential" ? "Evolução das pendências documentais" : "Evolução das pendências";
   const W=560, H=210, PL=34, PR=20, PT=14, PB=30;
   const iw=W-PL-PR, ih=H-PT-PB;
@@ -2920,20 +3121,20 @@ function renderEvo(){
     </div>`;
   const i = evoSelected;
   $("#chartDetail").innerHTML =
-    `<span><b>${d.labels[i]}</b> — <b style="color:#e02b2b">${d.crit[i]} críticas</b> · <b style="color:#e06a00">${d.altas[i]} altas</b> pendentes</span>
+    `<span><b>${d.labels[i]}</b> — ${PLAN==="essential"?`<b style="color:#e02b2b">${d.crit[i]} com falha nas buscas</b> · <b style="color:#e06a00">${d.altas[i]} abaixo de 90%</b>`:`<b style="color:#e02b2b">${d.crit[i]} empresas críticas</b> · <b style="color:#e06a00">${d.altas[i]} em risco alto</b>`}</span>
      <button class="link-btn" id="evoOpen" style="margin-left:auto">Ver ocorrências da semana ${ICO.chevR}</button>`;
   $("#evoOpen").addEventListener("click", ()=> openEvoWeek(i));
-  const drop = arr => Math.round((arr[0]-arr[arr.length-1])/arr[0]*100);
+  const var_ = arr => { const a=arr[0], b=arr[arr.length-1]; if(a===b) return "= estável"; const v=a?Math.round((b-a)/a*100):100; return (v>0?"▲ +":"▼ ")+v+"%"; };
   $("#evoTrend").innerHTML =
-    `<span class="score-chip">Críticas <b style="color:#e02b2b">▼ ${drop(d.crit)}%</b> no período</span>
-     <span class="score-chip">Altas <b style="color:#e06a00">▼ ${drop(d.altas)}%</b> no período</span>
+    `<span class="score-chip">Críticas <b style="color:#e02b2b">${var_(d.crit)}</b> no período</span>
+     <span class="score-chip">Altas <b style="color:#e06a00">${var_(d.altas)}</b> no período</span>
      <span class="score-chip">Clique em um ponto para consultar a semana</span>`;
   const tip = $("#chartTip"), wrap = $("#chartWrap");
   $("#evoChart").querySelectorAll(".hit").forEach(c=>{
     const idx = +c.dataset.i;
     c.addEventListener("mouseenter", ()=>{
       const r = wrap.getBoundingClientRect(), cr = c.getBoundingClientRect();
-      tip.textContent = d.labels[idx] + " · " + d.crit[idx] + " críticas · " + d.altas[idx] + " altas";
+      tip.textContent = d.labels[idx] + " · " + d.crit[idx] + (PLAN==="essential"?" com falha nas buscas · ":" críticas · ") + d.altas[idx] + (PLAN==="essential"?" abaixo de 90%":" altas");
       tip.style.left = (cr.left - r.left + cr.width/2) + "px";
       tip.style.top  = (cr.top - r.top) + "px";
       tip.classList.add("on");
@@ -2950,20 +3151,27 @@ $("#evoSeg").addEventListener("click", e=>{
   renderEvo();
 });
 function openEvoWeek(i){
-  const d = EVO[evoPeriod];
-  const docOnly = PLAN==="essential";
-  const items = (docOnly ? PRIORITIES.filter(p=>p.dim==="docs") : PRIORITIES).slice(0, Math.min(4, d.crit[i]+2));
+  const d = cohEvoSerie({"4w":4,"8w":8,"12w":12}[evoPeriod]||4), A = cohEvoAtual(), docOnly = A.k==="docs", ult = i===d.labels.length-1;
+  const occOf = c => { const L=INTEL_OCC.filter(o=>o.companyIdx===c.idx && o.status!=="resolvido"), r={critico:4,alto:3,moderado:2,baixo:1}; L.sort((x,y)=>r[y.level]-r[x.level]||y.score-x.score); return L[0]; };
+  const motivoDoc = c => c.falhaBusca ? `Falha nas buscas${c.quebra?" e quebra de sequência":""} · regularidade ${Math.round(companyReg(c))}%` : `Regularidade ${Math.round(companyReg(c))}% · ${fmt(c.pend)} pendências`;
+  const row = (c, nivel) => { const o = docOnly ? null : occOf(c);
+    return `<button class="d-item coh-evo" ${o?`data-coh-occ="${o.id}"`:`data-coh-doc="${c.id}"`}><span class="info"><span class="co">${c.name}</span><span class="de">${o?o.title:motivoDoc(c)}</span><span class="meta">CNPJ ${c.cnpj} · ${c.regime}</span></span><span class="badge ${nivel==="c"?"b-crit":"b-alta"}">${nivel==="c"?"Crítica":"Alta"}</span></button>`; };
+  const lista = ult
+    ? `<h4 style="margin:14px 0 4px">Críticas (${A.cr.length})</h4>${A.cr.map(c=>row(c,"c")).join("")}<h4 style="margin:14px 0 4px">Altas (${A.al.length})</h4>${A.al.map(c=>row(c,"a")).join("")}`
+    : `<div class="empty-note" style="margin-top:14px">A lista nominal é a da semana atual (${d.labels[d.labels.length-1]}), que mostra a situação de hoje. Para semanas anteriores, o Ritual guarda só a contagem${docOnly?" da Análise de Documentos":" do Painel de Riscos"}.</div><div class="drawer-actions"><button class="btn-primary" id="cohEvoHoje">Ver a semana atual</button></div>`;
   openDrawer({
     icon:'<span style="color:#fff">'+ICO.target+'</span>', bg:"linear-gradient(135deg,#0b7a74,#095e63)",
-    title:`Ocorrências — ${d.labels[i]}`,
-    sub:`${d.crit[i]} pendências críticas e ${d.altas[i]} de risco alto ${docOnly?"(recorte documental) ":""}nesta semana. Toque para aprofundar cada ocorrência.`,
+    title:`Semana de ${d.labels[i]}`,
+    sub: docOnly ? `${d.crit[i]} empresas com falha nas buscas e ${d.altas[i]} com regularidade abaixo de 90%.` : `${d.crit[i]} empresas em situação crítica e ${d.altas[i]} em risco alto no Painel de Riscos.`,
     html:`<div class="stat-row">
-        <div class="stat"><div class="v" style="color:#e02b2b">${d.crit[i]}</div><div class="k">Críticas pendentes</div></div>
-        <div class="stat"><div class="v" style="color:#e06a00">${d.altas[i]}</div><div class="k">Altas pendentes</div></div>
-        <div class="stat"><div class="v">${d.crit[i]+d.altas[i]}</div><div class="k">Total no ponto</div></div>
-      </div>` + items.map(prioRow).join("")
+        <div class="stat"><div class="v" style="color:#e02b2b">${d.crit[i]}</div><div class="k">${docOnly?"Falha nas buscas":"Críticas"}</div></div>
+        <div class="stat"><div class="v" style="color:#e06a00">${d.altas[i]}</div><div class="k">${docOnly?"Regularidade < 90%":"Altas"}</div></div>
+        <div class="stat"><div class="v">${d.crit[i]+d.altas[i]}</div><div class="k">Empresas no ponto</div></div>
+      </div>` + lista
   });
-  $("#drawerBody").querySelectorAll(".prio").forEach(b => b.addEventListener("click", ()=> openPriority(b.dataset.pid)));
+  const b=$("#cohEvoHoje"); if(b) b.addEventListener("click", ()=>{ evoSelected=d.labels.length-1; renderEvo(); openEvoWeek(evoSelected); });
+  $("#drawerBody").querySelectorAll("[data-coh-occ]").forEach(x=>x.addEventListener("click",()=>{ closeDrawer(); try{ initIntelControls(); }catch(_){} openIntelOcc(x.dataset.cohOcc); }));
+  $("#drawerBody").querySelectorAll("[data-coh-doc]").forEach(x=>x.addEventListener("click",()=>{ closeDrawer(); docF.empresa=x.dataset.cohDoc; try{ openDocsPanel(); }catch(_){} }));
 }
 
 /* ---------- Minha jornada ---------- */
@@ -3008,51 +3216,63 @@ function ritualNovas(){
   const L=[], hora=i=>{ const m=[[7,12],[6,58],[6,47],[6,31],[6,15],[5,52],[5,40],[5,21],[5,5],[4,48],[4,31],[3,10],[2,44],[1,20],[0,35],[23,58],[22,40],[21,15],[20,30],[19,55],[19,22],[19,5],[18,58],[18,51],[18,47]][i%25];
     return (m[0]>=18?"ontem, ":"hoje, ")+String(m[0]).padStart(2,"0")+"h"+String(m[1]).padStart(2,"0"); };
   const NV={critico:["Crítica",0],alto:["Alta",1],moderado:["Moderada",2],baixo:["Baixa",3]};
-  INTEL_OCC.filter(o=>o.month==="mar27").forEach(o=>L.push({co:DOC_ALL[o.companyIdx].name, de:o.title, dim:"Inteligência Fiscal", n:NV[o.level][0], r:NV[o.level][1]}));
+  INTEL_OCC.filter(o=>o.month==="mar27").forEach(o=>L.push({co:DOC_ALL[o.companyIdx].name, de:o.title, dim:"Inteligência Fiscal", n:NV[o.level][0], r:NV[o.level][1], go:"intel", gid:o.id}));
   DOC_ALL.forEach(c=>{
-    if (c.falhaBusca) L.push({co:c.name, de:"Falha nas buscas: captura de documentos incompleta", dim:"Análise de Documentos", n:"Alta", r:1});
-    if (c.quebra) L.push({co:c.name, de:"Quebra na sequência de numeração das notas", dim:"Análise de Documentos", n:"Alta", r:1});
-    if (c.falhaIntegracao) L.push({co:c.name, de:"Falha de integração (Argos Sync / ERP)", dim:"Análise de Documentos", n:"Moderada", r:2});
-    if (c.certDias) L.push({co:c.name, de:`Certificado digital vence em ${c.certDias} dias`, dim:"Análise de Documentos", n:"Moderada", r:2});
+    if (c.falhaBusca) L.push({co:c.name, de:"Falha nas buscas: captura de documentos incompleta", dim:"Análise de Documentos", n:"Alta", r:1, go:"docs", gid:c.id});
+    if (c.quebra) L.push({co:c.name, de:"Quebra na sequência de numeração das notas", dim:"Análise de Documentos", n:"Alta", r:1, go:"docs", gid:c.id});
+    if (c.falhaIntegracao) L.push({co:c.name, de:"Falha de integração (Argos Sync / ERP)", dim:"Análise de Documentos", n:"Moderada", r:2, go:"docs", gid:c.id});
+    if (c.certDias) L.push({co:c.name, de:`Certificado digital vence em ${c.certDias} dias`, dim:"Análise de Documentos", n:"Moderada", r:2, go:"docs", gid:c.id});
   });
-  DNA_CHANGES.forEach(x=>L.push({co:"Carteira", de:x.title, dim:"DNA Fiscal", n:"Moderada", r:2}));
-  IMP_OCC.filter(o=>o.semana===12).forEach(o=>L.push({co:DOC_ALL[o.companyIdx].name, de:o.title, dim:"Impacto Econômico", n:o.tipo==="exposicao"?"Alta":"Baixa", r:o.tipo==="exposicao"?1:3}));
+  DNA_CHANGES.forEach(x=>L.push({co:"Carteira", de:x.title, dim:"DNA Fiscal", n:"Moderada", r:2, go:"dna", gid:""}));
+  IMP_OCC.filter(o=>o.semana===12).forEach(o=>L.push({co:DOC_ALL[o.companyIdx].name, de:o.title, dim:"Impacto Econômico", n:o.tipo==="exposicao"?"Alta":"Baixa", r:o.tipo==="exposicao"?1:3, go:"imp", gid:o.id}));
   L.sort((a,b)=>a.r-b.r); L.forEach((x,i)=>x.qd=hora(i));
   return (_novas=L);
 }
 
 /* ---------- Ações dos KPIs / jornada ---------- */
+/* Item da lista lateral leva à aba onde a ocorrência está */
+function kpiGoRow(go, gid, co, de, meta, badge){
+  return `<button class="d-item kpi-go" data-go="${go}" data-gid="${gid}"><span class="info"><span class="co">${co}</span><span class="de">${de}</span><span class="meta">${meta}</span></span>${badge}${ICO.chevR}</button>`;
+}
+function bindKpiGo(){
+  $("#drawerBody").querySelectorAll("[data-go]").forEach(x=>x.addEventListener("click",()=>{
+    const g=x.dataset.go, id=x.dataset.gid; closeDrawer();
+    if (g==="intel"){ try{ initIntelControls(); }catch(_){} openIntelOcc(id); }
+    else if (g==="docs"){ docF.empresa=id; try{ openDocsPanel(); }catch(_){} }
+    else if (g==="dna"){ openDnaPanel(); }
+    else if (g==="imp"){ try{ initImpactControls(); }catch(_){} openImpOcc(id); }
+  }));
+}
 function openKpi(act){
   if (act==="docsPend"||act==="falhas"||act==="regularidade"){ openDocsPanel(act==="falhas"?"falhas":undefined); return; }
-  if (act==="atencao"){ openIntelPanel("critico"); return; }
-  if (act==="oportunidades"){ openImpactPanel(); return; }
   if (act === "empresas"){
     openDrawer({icon:ICO.building, bg:"#e2f2f0", title:"Empresas monitoradas", sub:"120 empresas da carteira com documentos no período. Toque em uma empresa para ver suas pendências.",
       html: COMPANIES.map(c=>companyRow(c, `${fmt(c.docs)} documentos analisados · regularidade de ${c.regularidade}%`)).join("") +
       `<div class="empty-note" style="margin-top:14px">E outras 112 empresas seguem a mesma regra de monitoramento — a lista completa está no painel <b>Análise de Documentos</b> (menu Inteligência Empresarial).</div>`});
   }
   else if (act === "novas"){
-    const L = ritualNovas(), top = L.slice(0,5), cnt = {};
-    L.slice(5).forEach(x=>cnt[x.dim]=(cnt[x.dim]||0)+1);
-    const resto = Object.entries(cnt).map(([d,n])=>`${n} em ${d}`).join(", ");
+    const L = ritualNovas();
     const bd = {"Crítica":"b-crit","Alta":"b-alta","Moderada":"b-mod","Baixa":"b-baixa"};
-    openDrawer({icon:ICO.bell, bg:"#fdefd9", title:"Novas ocorrências", sub:`${L.length} ocorrências identificadas desde o último acesso (ontem, 18h42). Exibindo as mais relevantes:`,
-      html: top.map(it=>`<div class="d-item"><span class="info"><span class="co">${it.co}</span><span class="de">${it.de}</span><span class="meta">${it.dim} · ${it.qd}</span></span><span class="badge ${bd[it.n]}">${it.n}</span></div>`).join("") +
-      (L.length>5?`<div class="empty-note" style="margin-top:14px">As demais ${L.length-5} ocorrências: ${resto}.</div>`:"")});
+    openDrawer({icon:ICO.bell, bg:"#fdefd9", title:"Novas ocorrências", sub:`${L.length} ocorrências identificadas desde o último acesso (ontem, 18h42), da mais grave para a menos grave. Toque em uma para abrir a aba onde ela está.`,
+      html: L.map(it=>kpiGoRow(it.go, it.gid, it.co, it.de, `${it.dim} · ${it.qd}`, `<span class="badge ${bd[it.n]}">${it.n}</span>`)).join("")});
+    bindKpiGo();
   }
   else if (act === "atencao"){
-    openDrawer({icon:ICO.shield, bg:"#fde3e3", title:"Atenção imediata", sub:"8 empresas em criticidade máxima — trate estas primeiro, nesta ordem:",
-      html: PRIORITIES.slice(0,1).map(prioRow).join("") +
-        COMPANIES.slice(1,7).map((c,i)=>companyRow(c, ["Divergência tributária relevante","Falha de integridade documental","Risco de crédito não aproveitado","Prazo de obrigação se aproximando","Padrão fiscal fora do perfil","Exposição tributária estimada elevada"][i])).join("") +
-        `<div class="empty-note" style="margin-top:14px">Critério: criticidade × impacto × prazo × evidência × responsabilidade — o mesmo que ordena as <b>Prioridades do dia</b>.</div>`});
-    const first = $("#drawerBody .prio"); if(first) first.addEventListener("click", ()=>openPriority(first.dataset.pid));
+    const A = cohEvoAtual(), rk={critico:4,alto:3,moderado:2,baixo:1};
+    const occOf = c => { const L=INTEL_OCC.filter(o=>o.companyIdx===c.idx && o.status!=="resolvido"); L.sort((x,y)=>rk[y.level]-rk[x.level]||y.score-x.score); return L[0]; };
+    openDrawer({icon:ICO.shield, bg:"#fde3e3", title:"Atenção imediata", sub:`${A.cr.length} empresas em situação crítica na Inteligência Fiscal. Toque em uma para abrir a ocorrência principal.`,
+      html: A.cr.map(c=>{ const o=occOf(c); return o
+          ? kpiGoRow("intel", o.id, c.name, o.title, `CNPJ ${c.cnpj} · ${c.regime} · Inteligência Fiscal`, `<span class="badge b-crit">Crítica</span>`)
+          : kpiGoRow("docs", c.id, c.name, "Situação crítica", `CNPJ ${c.cnpj} · ${c.regime}`, `<span class="badge b-crit">Crítica</span>`); }).join("")});
+    bindKpiGo();
   }
   else if (act === "oportunidades"){
     const K=IMPK();
-    const opps = K.cos.map(x=>[x.name, x.occ.map(o=>o.title).filter((t,k,a)=>a.indexOf(t)===k).join(" · "), brl2(x.v)]);
-    openDrawer({icon:ICO.bulb, bg:"#e2f2f0", title:"Oportunidades identificadas", sub:`${K.opoN} oportunidades na carteira${PLAN==="prime"?" — com Apuração Assistida, RAD e Split Payment":" — a partir dos XMLs importados"}. Potencial econômico estimado: ${impMil(K.opo)}.`,
-      html: opps.map(o=>`<div class="d-item"><span class="info"><span class="co">${o[0]}</span><span class="de">${o[1]}</span></span><span class="badge b-baixa">${o[2]}</span></div>`).join("") +
-      `<div class="empty-note" style="margin-top:14px">Valores <b>indicativos</b>, sujeitos à validação do contador. O detalhamento por empresa está no painel de <b>Impacto Econômico</b>.</div>`});
+    const ops = IMP_OCC.filter(o=>o.tipo==="oportunidade").slice().sort((a,b)=>(b.valor??-1)-(a.valor??-1));
+    openDrawer({icon:ICO.bulb, bg:"#e2f2f0", title:"Oportunidades identificadas", sub:`${ops.length} oportunidades na carteira${PLAN==="prime"?" — com Apuração Assistida, RAD e Split Payment":" — a partir dos XMLs importados"}. Potencial econômico estimado: ${impMil(K.opo)}. Toque em uma para abrir no Impacto Econômico.`,
+      html: ops.map(o=>{ const c=DOC_ALL[o.companyIdx]; return kpiGoRow("imp", o.id, c.name, o.title, `${o.id} · ${IMP_CATS[o.categoria].short} · Sem. ${o.semana}`, `<span class="badge b-baixa">${o.valor!=null?brl2(o.valor):"Qualitativo"}</span>`); }).join("") +
+      `<div class="empty-note" style="margin-top:14px">Valores <b>indicativos</b>, sujeitos à validação do contador.</div>`});
+    bindKpiGo();
   }
   else if (act === "docsPend"){
     openDrawer({icon:ICO.file, bg:"#e2f2f0", title:"Pendências documentais", sub:"3.900 documentos com pendência (8% de 48.720 analisados), por tipo:",
@@ -3443,7 +3663,7 @@ function reportContent(id){
   };
   if (id==="exec") return {
     accent:"#025159",
-    headline:`Das <b>120 empresas</b>, <b>${CART.crit} pedem ação imediata</b>. Há <b>${impMil(IMPK().opo)} em oportunidades estimadas</b> e, separadamente, <b>${impMil(IMPK().exp)} em exposição a investigar</b> — dois números de natureza diferente, que não se compensam.`
+    headline:`Das <b>120 empresas</b>, <b>${typeof flAtencaoN==="function"?flAtencaoN():CART.crit} pedem ação imediata</b>. Há <b>${impMil(IMPK().opo)} em oportunidades estimadas</b> e, separadamente, <b>${impMil(IMPK().exp)} em exposição a investigar</b> — dois números de natureza diferente, que não se compensam.`
       + (isPrime?` Na Reforma, <b>${pf.nIssues} divergências de CBS</b> entre XMLs e Apuração Assistida pedem conferência.`:""),
     contexto:[`Este é o retrato da carteira em uma página, reunindo as quatro dimensões do Ritual: a qualidade dos documentos, o perfil fiscal das empresas, os riscos tributários e o impacto econômico.`,
       `Serve para decidir <b>onde colocar a energia da equipe</b> nos próximos dias e para conversar com sócios sobre o estado da carteira.`],
@@ -4114,7 +4334,7 @@ function iaraAnswer(q){
   if (t.includes("oportunidade") || t.includes("dinheiro") || t.includes("crédito") || t.includes("credito"))
     return `Há <b>${impMil(IMPK().opo)}</b> de potencial identificado em <b>${IMPK().opoN} oportunidades</b> de <b>${IMPK().cos.length} empresas</b> (${PLAN==="prime"?"cruzados com Apuração Assistida, RAD e Split Payment":"a partir dos XMLs"}). Maiores: ${IMPK().cos.slice(0,3).map(x=>`${x.short} (${impMil1(x.v)})`).join(", ")}.`;
   if (t.includes("resumo") || t.includes("dia") || t.includes("cenário") || t.includes("cenario") || t.includes("status"))
-    return `Seu dia em uma linha: <b>120 empresas</b> monitoradas · <b>${CART.novas} novas ocorrências</b> desde ontem · <b>${CART.crit}</b> em atenção imediata · <b>${IMPK().opoN} oportunidades</b>. As correções são feitas no Argos ou com o cliente; aqui você acompanha o que segue aberto.`;
+    return `Seu dia em uma linha: <b>120 empresas</b> monitoradas · <b>${CART.novas} novas ocorrências</b> desde ontem · <b>${typeof flAtencaoN==="function"?flAtencaoN():CART.crit}</b> em atenção imediata · <b>${IMPK().opoN} oportunidades</b>. As correções são feitas no Argos ou com o cliente; aqui você acompanha o que segue aberto.`;
   if (t.includes("risco") || t.includes("alerta") || t.includes("crític") || t.includes("critic") || t.includes("inteligência fiscal") || t.includes("inteligencia fiscal"))
     return `Na <b>Inteligência Fiscal</b> estão as <b>${CART.crit} empresas em situação crítica</b> e as ${CART.prio} prioritárias (crítico + alto), com score do Painel de Riscos, evidências e ação recomendada. Lembre: são <b>indícios a validar</b> — exposição estimada não é penalidade confirmada. Abra o card magenta no topo do Ritual.`;
   if (t.includes("dna") || t.includes("perfil fiscal") || t.includes("cfop") || t.includes("ncm") || t.includes("padrão") || t.includes("padrao"))
@@ -5823,8 +6043,14 @@ function renderIntEvo(){
     <p class="doc-footnote">Empresas por nível (Painel de Riscos), Set–Mar/2027 (Dez parcial). Aumento de críticos/altos é exibido como <b>alerta</b>, nunca como desempenho positivo. Clique em um ponto para consultar as ocorrências do mês e nível.</p>`;
 }
 /* --- Tabela de empresas em destaque --- */
+/* Coerência: a situação da empresa no mês inclui ocorrências detectadas antes e ainda em aberto
+   (a empresa crítica de março continua na lista mesmo que o alerta tenha nascido em fevereiro). */
+function cohOccAberta(o){
+  const M=RX_MONTH_ORDER, P=intelPeriodMonths(), fim=Math.max(...P.map(m=>M.indexOf(m))), i=M.indexOf(o.month);
+  return i<=fim && (P.includes(o.month) || o.status!=="resolvido");
+}
 function principalOcc(c){
-  const f=INTEL_OCC.filter(o=>o.companyIdx===c.idx&&occPasses(o,{empresa:true}));
+  const f=INTEL_OCC.filter(o=>o.companyIdx===c.idx&&occPasses(o,{empresa:true,periodo:true})&&cohOccAberta(o));
   if(!f.length) return null;
   const rank={critico:4,alto:3,moderado:2,baixo:1};
   f.sort((a,b)=>(rank[b.level]-rank[a.level])||(b.score-a.score));
@@ -10491,6 +10717,108 @@ const RL_ITEMS = [
    ritual:"Substitui o item em acompanhamento sobre o ajuste do prazo da CBS: o assunto agora tem ato oficial.",
    afeta:(c,p)=>!p.simples, verif:rlT(10,3)+2.95*3600000, versoes:[["v1 · 15/12/2026","Publicação no DOU (edição extra) e no sítio do CGIBS"]], kw:["ato conjunto","15/2026","prazo","pagamento","recolhimento","estimado","cbs","ibs","prorrogação","prorrogacao","ampliado","vencimento","vence","vencem","pagar","saldo"] },
 
+ { id:"RL-2026-0708", nivel:1, ilustr:false, area:"reforma", areas:["reforma","obr"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
+   titulo:"Programa Nacional de Conformidade Tributária para 2027 regulamentado (Ato Conjunto RFB/CGIBS nº 9/2026)",
+   resumo:"Regulamenta o PNCT para o exercício de 2027, no período de transição do IBS e da CBS. O enquadramento é automático para todos os contribuintes, sem requerimento. Quem age de boa-fé, responde às comunicações no prazo e corrige as inconsistências apontadas continua enquadrado.",
+   mudou:"Regras do Programa Nacional de Conformidade Tributária para 2027: enquadramento automático, garantias e tratamento das divergências de interpretação.",
+   anterior:"PNCT regulamentado só para 2026 (Ato Conjunto RFB/CGIBS nº 5/2026).",
+   nova:"Sem penalidade por obrigação acessória quando a divergência decorrer de interpretação razoável e tecnicamente fundamentada, nas condições do art. 6º. Comunicações de monitoramento não iniciam procedimento fiscal e não afastam a espontaneidade. Pode haver prazo de adaptação quando a interpretação exigir mudança relevante em sistemas.",
+   base:{tipo:"Ato Conjunto", numero:"RFB/CGIBS nº 9", ano:"2026", orgao:"Receita Federal do Brasil e Comitê Gestor do IBS", pub:rlT(2,12,2026), disp:"Programa Nacional de Conformidade Tributária — exercício de 2027"},
+   quem:"Todos os contribuintes e responsáveis do IBS e da CBS.",
+   rotina:"Tratar no prazo cada comunicação da Receita ou do Comitê Gestor e registrar a fundamentação técnica das interpretações adotadas em casos de dúvida.",
+   empresario:"Em 2027, erro de boa-fé na adaptação tende a ser corrigido sem multa, se a empresa responder e corrigir no prazo.",
+   fazer:["Centralizar as comunicações do Fisco por cliente","Responder e corrigir no prazo de cada comunicação","Documentar a fundamentação das interpretações adotadas"],
+   prazos:{pub:rlT(2,12,2026), vig:rlT(2,12,2026), efeitos:rlT(1,1,2027), adeq:"durante 2027", cumpr:"até 31/12/2027"},
+   fonte:{nome:"Comitê Gestor do IBS — íntegra do Ato Conjunto RFB/CGIBS nº 9/2026", url:"https://cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf"},
+   analise:"Publicado no DOU de 02/12/2026. Vale até 31/12/2027. O texto não fixa número de dias para regularizar: vale o prazo de cada comunicação.",
+   ritual:"Substitui o item em acompanhamento sobre o Programa de Conformidade 2027: o ato foi publicado.",
+   afeta:(c,p)=>true, verif:rlT(10,3)+2.96*3600000, versoes:[["v1 · 02/12/2026","Publicação no DOU e no sítio do CGIBS"]], kw:["pnct","conformidade","programa de conformidade","boa-fé","boa fe","penalidade","multa","comunicação","ato conjunto 9"] },
+
+ { id:"RL-2026-0709", nivel:1, ilustr:false, area:"obr", areas:["obr","reforma"], abr:"Nacional", urg:"media", status:"Vigente", conf:"multi",
+   titulo:"Regras dos 18 documentos fiscais eletrônicos consolidadas em um só ato (Ato Conjunto RFB/CGIBS nº 12/2026)",
+   resumo:"Receita Federal e Comitê Gestor do IBS reuniram num único normativo as regras de emissão e uso de 18 documentos fiscais eletrônicos (NF-e, NFC-e, NFS-e, CT-e e outros). Não muda alíquotas, bases de cálculo nem incidência. Os novos prazos de cancelamento de nove modelos só valem a partir de 1º/01/2028.",
+   mudou:"Consolidação nacional das regras de emissão, cancelamento e procedimentos dos documentos fiscais eletrônicos do IBS e da CBS.",
+   anterior:"Regras espalhadas entre os regulamentos, atos conjuntos e legislações estaduais e municipais, com prazos de cancelamento diferentes por ente.",
+   nova:"Regras uniformes em um só ato. Prazos de cancelamento uniformizados para nove modelos a partir de 1º/01/2028; 2027 fica para as adequações.",
+   base:{tipo:"Ato Conjunto", numero:"RFB/CGIBS nº 12", ano:"2026", orgao:"Receita Federal do Brasil e Comitê Gestor do IBS", pub:rlT(14,12,2026), disp:"Emissão e procedimentos dos documentos fiscais eletrônicos do IBS e da CBS"},
+   quem:"Todos os emissores de documentos fiscais eletrônicos.",
+   rotina:"Confirmar com os fornecedores dos sistemas emissores dos clientes a adequação ao ato e planejar em 2027 a mudança dos prazos de cancelamento.",
+   empresario:"Regras de emissão das notas ficam iguais em todo o país. O prazo para cancelar nota muda em 2028.",
+   fazer:["Avisar os fornecedores dos sistemas emissores","Planejar a mudança dos prazos de cancelamento para 2028"],
+   prazos:{pub:rlT(14,12,2026), vig:rlT(14,12,2026), efeitos:rlT(14,12,2026), adeq:"durante 2027 (prazos de cancelamento)", cumpr:"cancelamento: a partir de 1º/01/2028"},
+   fonte:{nome:"CRC-SP — notícia da Receita Federal sobre o Ato Conjunto RFB/CGIBS nº 12/2026", url:"https://online.crcsp.org.br/portal/noticias/noticia.asp?c=11518"},
+   analise:"Publicado no DOU de 14/12/2026. Confirmado por várias fontes que reproduzem a nota da Receita; a íntegra no sítio do CGIBS ainda não foi localizada pelo agente.",
+   ritual:"",
+   afeta:(c,p)=>true, verif:rlT(10,3)+2.97*3600000, versoes:[["v1 · 14/12/2026","Publicação no DOU"]], kw:["ato conjunto 12","18 documentos","documentos fiscais eletrônicos","cancelamento","prazo de cancelamento","nf-e","nfc-e","nfs-e","ct-e"] },
+
+ { id:"RL-2026-0710", nivel:1, ilustr:false, area:"reforma", areas:["reforma","fiscal"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
+   titulo:"Regulamento da CBS alterado: Decreto nº 13.194/2026 (e Resolução CGIBS nº 23/2026 no IBS)",
+   resumo:"Ampla revisão do Regulamento da CBS (Decreto nº 12.955/2026), com alteração equivalente no Regulamento do IBS pela Resolução CGIBS nº 23/2026. Muda regras operacionais, como pagamento antecipado, correção de notas e regimes específicos. Não cria tributo.",
+   mudou:"Regras operacionais dos regulamentos da CBS e do IBS (pagamento antecipado, documentação, regimes específicos, Zona Franca de Manaus).",
+   anterior:"Regulamento da CBS (Decreto nº 12.955/2026) e do IBS (Resolução CGIBS nº 6/2026) na redação original de abril de 2026.",
+   nova:"Efeitos na publicação (02/12/2026), exceto as regras da Zona Franca de Manaus e áreas de livre comércio, que valem a partir de 1º/01/2027.",
+   base:{tipo:"Decreto", numero:"nº 13.194", ano:"2026", orgao:"Presidência da República", pub:rlT(2,12,2026), disp:"Altera o Decreto nº 12.955/2026 (Regulamento da CBS)"},
+   quem:"Contribuintes da CBS e do IBS.",
+   rotina:"Revisar com a equipe os pontos operacionais alterados antes do primeiro fechamento de 2027, em especial pagamento antecipado e correção de notas.",
+   empresario:"Ajuste das regras de operação da CBS e do IBS. Não aumenta imposto.",
+   fazer:["Revisar pagamento antecipado e correção de notas","Conferir os clientes com regime específico"],
+   prazos:{pub:rlT(2,12,2026), vig:rlT(2,12,2026), efeitos:rlT(2,12,2026), adeq:"antes do fechamento de janeiro/2027", cumpr:"02/12/2026; ZFM e ALC a partir de 1º/01/2027"},
+   fonte:{nome:"Senado Federal — Decreto nº 13.194 de 02/12/2026 (publicação original)", url:"https://legis.senado.leg.br/norma/44503082"},
+   analise:"Publicado em edição extra do DOU de 02/12/2026. A Resolução CGIBS nº 23/2026 faz as alterações equivalentes no IBS.",
+   ritual:"",
+   afeta:(c,p)=>true, verif:rlT(10,3)+2.98*3600000, versoes:[["v1 · 02/12/2026","Publicação no DOU (edição extra)"]], kw:["13.194","13194","regulamento da cbs","resolução cgibs 23","pagamento antecipado","correção de notas","zona franca"] },
+
+ { id:"RL-2026-0711", nivel:1, ilustr:false, area:"reforma", areas:["reforma","fiscal"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
+   titulo:"Simples Nacional: vendas a receber do regime de caixa entram na apuração de dezembro/2026 (Resolução CGSN nº 196/2026)",
+   resumo:"O CGSN adaptou o Simples à CBS e ao IBS. Para quem usou o regime de caixa em 2026, os valores de operações feitas até 31/12/2026 e ainda não recebidos, inclusive parcelas não vencidas, entram na base de cálculo de dezembro/2026. O recebimento posterior não é tributado de novo. A resolução também prevê a declaração assistida (PGDAS-D pré-preenchido).",
+   mudou:"Fim do regime de caixa com regra de transição, reconhecimento da receita pelo faturamento e estrutura do IBS e da CBS no cálculo do Simples.",
+   anterior:"Regime de caixa permitido; receita reconhecida no recebimento.",
+   nova:"Valores a receber de operações até 31/12/2026 integram a apuração de dezembro/2026. A partir de 2027, receita reconhecida pelo faturamento.",
+   base:{tipo:"Resolução", numero:"CGSN nº 196", ano:"2026", orgao:"Comitê Gestor do Simples Nacional", pub:rlT(24,11,2026), disp:"Altera as Resoluções CGSN nº 140/2018 e nº 190/2026"},
+   quem:"Empresas do Simples Nacional, em especial as que usaram o regime de caixa em 2026.",
+   rotina:"Levantar, por cliente do Simples no regime de caixa, o saldo a receber em 31/12/2026 e incluir na apuração de dezembro/2026.",
+   empresario:"O que foi vendido a prazo em 2026 e ainda não foi recebido entra no DAS de dezembro. Pode aumentar a guia de janeiro.",
+   fazer:["Identificar os clientes do Simples no regime de caixa","Levantar o saldo a receber em 31/12/2026","Avisar o cliente sobre o impacto no DAS de dezembro"],
+   prazos:{pub:rlT(24,11,2026), vig:rlT(24,11,2026), efeitos:rlT(1,1,2027), adeq:"fechamento de dezembro/2026", cumpr:"apuração de dezembro/2026"},
+   fonte:{nome:"Diário Oficial da União — Resolução CGSN nº 196, de 16 de novembro de 2026", url:"https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"},
+   analise:"Publicada no DOU de 24/11/2026. Efeitos, em regra, a partir de 1º/01/2027, com a regra de transição do regime de caixa aplicada em dezembro/2026.",
+   ritual:"A Apuração do Simples e o Guardião usam a receita por faturamento a partir de 2027.",
+   afeta:(c,p)=>p.simples, verif:rlT(10,3)+2.99*3600000, versoes:[["v1 · 24/11/2026","Publicação no DOU"]], kw:["cgsn 196","196","regime de caixa","valores a receber","pgdas","declaração assistida","dezembro"] },
+
+ { id:"RL-2026-0712", nivel:1, ilustr:false, area:"est", areas:["est","fiscal"], abr:"Estadual · GO", uf:"GO", urg:"media", status:"Vigente", conf:"oficial",
+   titulo:"Goiás atualiza a pauta de valores do feijão para o ICMS (IN nº 136/2026-SIF)",
+   resumo:"Nova redação do grupo FEIJÃO da pauta de valores (Anexo I da IN nº 002/19-SIF), usada como base de cálculo do ICMS. Os preços valem para operações internas e interestaduais.",
+   mudou:"Preços do grupo FEIJÃO da pauta de mercadorias usada como base de cálculo do ICMS.",
+   anterior:"Redação anterior do grupo FEIJÃO no Anexo I da IN nº 002/19-SIF.",
+   nova:"Novos preços por item, por exemplo: feijão carioquinha tipo 1, saca de 60 kg, R$ 423,00; feijão preto tipo 1, saca de 60 kg, R$ 468,00.",
+   base:{tipo:"Instrução Normativa", numero:"nº 136/2026-SIF", ano:"2026", orgao:"Secretaria de Estado da Economia de Goiás", pub:rlT(7,12,2026), disp:"Altera o Anexo I da IN nº 002/19-SIF"},
+   quem:"Contribuintes de Goiás que comercializam feijão.",
+   rotina:"Atualizar a pauta no cadastro fiscal dos clientes goianos que vendem feijão e conferir as notas emitidas desde a vigência.",
+   empresario:"Muda o valor mínimo usado para calcular o ICMS do feijão em Goiás.",
+   fazer:["Atualizar a pauta no sistema dos clientes","Conferir as notas emitidas após a vigência"],
+   prazos:{pub:rlT(7,12,2026), vig:rlT(8,12,2026), efeitos:rlT(8,12,2026), adeq:"imediata", cumpr:"primeiro dia útil após a publicação"},
+   fonte:{nome:"Secretaria da Economia de Goiás — IN nº 136/2026-SIF", url:"https://appasp.economia.go.gov.br/legislacao/arquivos/Superintendencia/SIF/IN/IN_136_2026.htm"},
+   analise:"Publicada no DOE de 07/12/2026; vigora no primeiro dia útil seguinte.",
+   ritual:"",
+   afeta:(c,p)=>p.uf==="GO"&&/alimentos|atacado|distribui/i.test(c.sector||""), verif:rlT(10,3)+3.0*3600000, versoes:[["v1 · 07/12/2026","Publicação no DOE-GO"]], kw:["goiás","goias","feijão","feijao","pauta","in 136","base de cálculo"] },
+
+ { id:"RL-2026-0713", nivel:1, ilustr:false, area:"est", areas:["est","fiscal"], abr:"Estadual · MG", uf:"MG", urg:"media", status:"Vigente", conf:"oficial",
+   titulo:"Minas Gerais ajusta o alcance da substituição tributária do item 1.1 do Anexo VII do RICMS (Decreto nº 49.325/2026)",
+   resumo:"Altera o âmbito de aplicação da substituição tributária do item 1.1 do Capítulo 1 da Parte 2 do Anexo VII do RICMS/MG, com base no Protocolo ICMS 93/26. Passa a valer nas operações internas e com AC, AL, AP, AM, BA, DF, MA, MT, PA, PB, PR, PI, RJ e RR (Protocolo ICMS 41/08).",
+   mudou:"Lista de estados alcançados pela ST do item 1.1 do Capítulo 1 da Parte 2 do Anexo VII do RICMS/MG.",
+   anterior:"Âmbito anterior do item 1.1, antes do Protocolo ICMS 93/26.",
+   nova:"Operações internas e com Acre, Alagoas, Amapá, Amazonas, Bahia, Distrito Federal, Maranhão, Mato Grosso, Pará, Paraíba, Paraná, Piauí, Rio de Janeiro e Roraima.",
+   base:{tipo:"Decreto", numero:"nº 49.325", ano:"2026", orgao:"Governo de Minas Gerais", pub:rlT(3,12,2026), disp:"Altera o Decreto nº 48.589/2023 (RICMS/MG)"},
+   quem:"Contribuintes mineiros com operações sujeitas à ST do item 1.1 do Capítulo 1 da Parte 2 do Anexo VII.",
+   rotina:"Conferir, nos clientes mineiros com mercadorias desse capítulo, as operações com os estados listados e a retenção do ICMS-ST.",
+   empresario:"Pode mudar quem recolhe o ICMS-ST nas vendas para esses estados.",
+   fazer:["Identificar clientes de MG com mercadorias do Capítulo 1","Revisar a retenção do ICMS-ST por estado de destino"],
+   prazos:{pub:rlT(3,12,2026), vig:rlT(3,12,2026), efeitos:rlT(3,12,2026), adeq:"imediata", cumpr:"desde 03/12/2026"},
+   fonte:{nome:"Secretaria de Fazenda de Minas Gerais — Decreto nº 49.325/2026", url:"https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/decretos/2026/d49325_2026.html"},
+   analise:"Publicado no Minas Gerais de 03/12/2026, com efeitos na publicação.",
+   ritual:"",
+   afeta:(c,p)=>p.uf==="MG"&&p.st, verif:rlT(10,3)+3.01*3600000, versoes:[["v1 · 03/12/2026","Publicação no Diário Oficial de MG"]], kw:["minas","mg","49.325","substituição tributária","icms-st","protocolo 93/26","protocolo 41/08"] },
+
  { id:"RL-2026-0702", nivel:1, ilustr:false, area:"folha", areas:["folha","trab","prev"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
    titulo:"eSocial publica a Nota Técnica S-1.3 nº 08/2026 com ajustes nos leiautes",
    resumo:"Ajustes nos eventos de admissão e alteração contratual (S-2200 e S-2206), com novos valores para o tipo de jornada para atender à Emenda Constitucional nº 141/2026, e no evento S-5001. Produção em 1º/12/2026 e 14/12/2026.",
@@ -10599,16 +10927,13 @@ const RL_ITEMS = [
    afeta:(c,p)=>true, verif:rlT(10,3)+2.2*3600000, versoes:[["v1","Registro na base histórica"]], kw:["ec 132","emenda","132"] },
 
  /* ---- Nível 2: monitoramento (não é fato legislativo; fontes de imprensa especializada) ---- */
- { id:"RL-M-2026-03", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Proposta · aguarda homologação do STF", conf:"acomp",
+ { id:"RL-M-2026-03", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"STF manteve 1º/01/2027 · proposta de acordo pendente", conf:"acomp",
    titulo:"Proposta de acordo no STF adiaria para 1º/03/2027 o início da cobrança de CBS, IBS e Imposto Seletivo",
-   resumo:"Nota conjunta de 19/12/2026: Ministério da Fazenda, AGU e Comitê Gestor do IBS acolheram o pedido das confederações nacionais e vão propor ao STF um acordo judicial. Se homologado, janeiro e fevereiro de 2027 ficam como período de testes, a cobrança plena começa em 1º/03/2027 e PIS, Cofins, IPI e IOF-Seguros seguem até 28/02/2027. Até a homologação vale o calendário original, com início em 1º/01/2027: as empresas devem continuar se preparando. Não confundir com o Ato Conjunto RFB/CGIBS nº 7/2026, já vigente, que prorrogou para 1º/03/2027 as notas do Simples.",
+   resumo:"Em 16/12/2026 o relator no STF (ADIs 8053 e 8071) negou o pedido das confederações para adiar a reforma, e em 18/12/2026 o Plenário confirmou a decisão por 7 a 3: o início segue em 1º/01/2027. O mérito das ações ainda será julgado. Em nota conjunta de 19/12/2026, Ministério da Fazenda, AGU e Comitê Gestor do IBS acolheram o pedido das confederações nacionais e vão propor ao STF um acordo judicial. Se homologado, janeiro e fevereiro de 2027 ficam como período de testes, a cobrança plena começa em 1º/03/2027 e PIS, Cofins, IPI e IOF-Seguros seguem até 28/02/2027. Até a homologação vale o calendário original, com início em 1º/01/2027: as empresas devem continuar se preparando. Não confundir com o Ato Conjunto RFB/CGIBS nº 7/2026, já vigente, que prorrogou para 1º/03/2027 as notas do Simples.",
    fonte:{nome:"Ministério da Fazenda — Nota conjunta Fazenda, AGU e Comitê Gestor do IBS (19/12/2026)", url:"https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria"},
-   fontes:[{nome:"Comitê Gestor do IBS — notícia da proposta de acordo (19/12/2026)", url:"https://cgibs.gov.br/mni"}],
+   fontes:[{nome:"Comitê Gestor do IBS — notícia da proposta de acordo (19/12/2026)", url:"https://cgibs.gov.br/mni"},{nome:"STF — notícia da decisão do relator nas ADIs 8053 e 8071 (16/12/2026)", url:"https://noticias.stf.jus.br/postsnoticias/relator-rejeita-pedido-para-adiar-cobranca-de-novos-tributos-sobre-consumo-a-partir-de-janeiro-de-2027/"}],
    pub:rlT(19,12,2026), afeta:(c,p)=>true,
-   kw:["stf","supremo","acordo","homologação","homologacao","adiada","adiado","adiamento","início da reforma","inicio da reforma","reforma foi","cobrança","pis","cofins","período de testes","periodo de testes","1º de março","prorrogação da reforma","prorrogacao da reforma","adiar","adiar a reforma","prorrogar","comitê gestor","agu"] },
- { id:"RL-M-2026-02", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Anunciado", conf:"acomp",
-   titulo:"Programa de Conformidade da Reforma Tributária para 2027",
-   resumo:"Apresentado pela Receita Federal para dar assistência aos contribuintes na emissão e correção de documentos fiscais no período de adaptação. Acompanhando a publicação do ato que o institui.", fonte:{nome:"Contábeis — Receita adia novos documentos fiscais para março de 2027", url:"https://www.contabeis.com.br/noticias/80799/cadastro"}, pub:rlT(1,12,2026), afeta:(c,p)=>true, kw:["conformidade","documentos fiscais","2027"] },
+   kw:["stf","supremo","acordo","homologação","homologacao","adiada","adiado","adiamento","início da reforma","inicio da reforma","reforma foi","cobrança","pis","cofins","período de testes","periodo de testes","1º de março","prorrogação da reforma","prorrogacao da reforma","adiar","adiar a reforma","prorrogar","comitê gestor","agu","adi 8053","8053","8071","toffoli","plenário","plenario","mantém","mantido"] },
 ];
 /* ---------- Fontes: catálogo + validação da carteira ----------
    Antes de cada varredura o agente valida a carteira (endereço do CNPJ da matriz e
@@ -10622,6 +10947,8 @@ const RL_FED = [
  ["Portal da Reforma Tributária","https://www.gov.br/fazenda/pt-br/assuntos/reforma-tributaria"],
  ["Comitê Gestor do IBS (CGIBS)","https://www.cgibs.gov.br/"],
  ["CGIBS — comunicado sobre o início da Reforma (19/12/2026)","https://cgibs.gov.br/mni"],
+ ["Supremo Tribunal Federal — notícias","https://noticias.stf.jus.br/"],
+ ["Senado Federal — legislação (normas federais)","https://legis.senado.leg.br/"],
  ["Ministério da Fazenda — notas conjuntas (imprensa)","https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas"],
  ["Portal do SPED","https://www.gov.br/sped"],
  ["Portal Nacional da NF-e","https://www.nfe.fazenda.gov.br/"],
@@ -11068,7 +11395,7 @@ function rlTipoHead(i){
     <div class="rlh-dres">${cos.length?`<span class="rlh-chip">${RLI('<path d="M3 21h18M5 21V7l7-4 7 4v14"/>',2.2)}<b>${cos.length}</b> empresa${cos.length>1?"s":""} da carteira no alcance</span>`:""}</div>`;
 }
 (function(){
-  const o=rlOpen; rlOpen=function(id){ o(id); try{ const i=RL_ITEMS.find(x=>x.id===id); const b=$("#drawerBody"); if(i&&b&&!b.querySelector(".rlh-dhead")) b.insertAdjacentHTML("afterbegin",rlTipoHead(i)); b&&b.querySelectorAll(".rl-tag.critica,.rl-tag.alta,.rl-tag.media,.rl-tag.info").forEach(t=>t.remove()); }catch(e){} };
+  const o=rlOpen; rlOpen=function(id){ o(id); try{ const i=RL_ITEMS.find(x=>x.id===id); const b=$("#drawerBody"); if(i&&i.nivel===1&&b&&!b.querySelector(".rlh-dhead")) b.insertAdjacentHTML("afterbegin",rlTipoHead(i)); b&&b.querySelectorAll(".rl-tag.critica,.rl-tag.alta,.rl-tag.media,.rl-tag.info").forEach(t=>t.remove()); }catch(e){} };
   /* Biblioteca: o tipo de ato com ícone em cada linha (onde aparecem a Lei Complementar 214 e a Emenda 132) */
   const bq=rlBiblio; rlBiblio=function(q){ bq(q); try{ document.querySelectorAll("#drawerBody tr").forEach(tr=>{ const btn=tr.querySelector("[data-rl-open]"); const it=btn&&RL_ITEMS.find(x=>x.id===btn.dataset.rlOpen); const td=tr.children[1]; if(it&&td&&!td.querySelector(".rlh-bt")){ const T=rlTipo(it); td.insertAdjacentHTML("afterbegin",`<span class="rlh-bt" style="--tc:${T.c}">${T.i}${rlEsc(T.l)}</span><br>`); } }); }catch(e){} };
   const r=renderRadar; renderRadar=function(){ r(); try{ rlMontar(); }catch(e){ console.error("Radar visual:",e); } };
@@ -11081,6 +11408,87 @@ function rlTipoHead(i){
   document.addEventListener("click", e=>{ const b=e.target.closest("[data-rl-c]"); if(!b||b.disabled) return; RL.cat=b.dataset.rlC; RL.tipo="all"; renderRadar(); });
   renderRadar();
 })();
+
+/* =====================================================================
+   RADAR · LAYOUT v3 (faixa escura com as esferas; filtros à esquerda;
+   publicações ordenadas pelo alcance na carteira; calendário e
+   acompanhamento à direita)
+   ===================================================================== */
+function rlCard3(i){
+  const T=rlTipo(i), C=rlCat(i), ef=i.prazos.efeitos, d=ef?rlDays(ef):null, n=rlCos(i).length, pct=Math.round(n/DOC_ALL.length*100);
+  const st = !ef ? ["a","Efeitos a definir"] : d>0 ? ["p",`Efeitos em ${d} dia${d>1?"s":""}`] : ["v","Em vigor"];
+  return `<button class="rl-card rl3-card" data-rl-open="${i.id}" style="--tc:${T.c}" aria-label="${rlEsc(T.l)}: ${rlEsc(i.titulo)}. ${n} empresas no alcance. Abrir análise">
+    <span class="rl3-alc"><b>${n}</b><small>empresa${n===1?"":"s"} no alcance</small><span class="rl3-bar"><i style="width:${Math.max(pct,n?3:0)}%"></i></span><small>${pct}% da carteira</small></span>
+    <span class="rl3-cb">
+      <span class="rl3-tags"><span class="rl3-tipo">${rlEsc(T.l)}</span><span class="rl3-area">${C.i}${rlEsc(C.l)}</span><span class="rl3-ab">${RL_PIN}${rlEsc(i.abr.replace(/^(Estadual|Municipal) · /,""))}</span>${rlNew(i)?'<span class="rlh-nv"><i></i>Novo</span>':""}</span>
+      <span class="rl3-tt">${rlEsc(i.titulo)}</span>
+      <span class="rl3-ft"><span class="rl3-st ${st[0]}"><i></i>${st[1]}</span><span class="rl3-lk">Abrir análise</span></span>
+    </span>
+    <span class="rl3-go" aria-hidden="true">${RLI('<path d="m9 6 6 6-6 6"/>',2.4)}</span>
+  </button>`;
+}
+function rlV3(){
+  const el=$("#rlPanel"); if(!el) return;
+  const pub=rlPub(), noCart=i=>!RL.carteira||rlCos(i).length;
+  const porEsf=k=>pub.filter(i=>rlEsfera(i)===k);
+  if(!RL.esf) RL.esf=[...RL_ESFERAS].sort((a,b)=>porEsf(b.k).length-porEsf(a.k).length)[0].k;
+  const E=RL_ESFERAS.find(x=>x.k===RL.esf);
+  const naEsf=porEsf(RL.esf).filter(noCart);
+  const cats=RL_CATS.filter(c=>naEsf.some(i=>rlCat(i).k===c.k));
+  if(RL.cat!=="all" && !cats.some(c=>c.k===RL.cat)) RL.cat="all";
+  const naCat=naEsf.filter(i=>RL.cat==="all"||rlCat(i).k===RL.cat);
+  const tipos=RL_TIPOS.filter(t=>naCat.some(i=>rlTipo(i).k===t.k));
+  if(RL.tipo!=="all" && !tipos.some(t=>t.k===RL.tipo)) RL.tipo="all";
+  const L=naCat.filter(i=>RL.tipo==="all"||rlTipo(i).k===RL.tipo)
+    .sort((a,b)=>rlCos(b).length-rlCos(a).length || (b.base.pub-a.base.pub));
+  const mon=RL_ITEMS.filter(i=>i.nivel===2), rev=RL_ITEMS.filter(i=>i.nivel===3), tot=pub.length+mon.length+rev.length||1;
+  const RADAR='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1.3" fill="#f5b82e"/></svg>';
+  const EYE=RLI('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',2.2);
+  const SHIELD=RLI('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/>',2.2);
+  el.classList.add("rl3");
+  el.innerHTML=`
+   <div class="rl3-top">
+     <div class="rl3-brand">
+       <div class="rl3-t"><span class="rl3-logo">${RADAR}</span><h2>Radar Legislativo</h2></div>
+       <span class="rl3-run" title="Varredura diária às 02h00 (Brasília)"><i></i>Varredura de hoje 01:50–03:30 · próxima amanhã 02:00</span>
+       <span class="rl3-links"><button data-rl="como">Como funciona</button><button data-rl="biblio">Biblioteca legislativa</button></span>
+     </div>
+     <div class="rl3-esf" role="tablist" aria-label="Esfera">${RL_ESFERAS.map(x=>{ const I=porEsf(x.k), nv=I.filter(rlNew).length;
+       return `<button class="${RL.esf===x.k?"on":""}" role="tab" aria-selected="${RL.esf===x.k}" data-rl-esf="${x.k}"><span class="rl3-en"><b>${I.length}</b>${x.l}${nv?`<span class="rlh-nv"><i></i>${nv}</span>`:""}</span><small>${x.s}</small></button>`; }).join("")}</div>
+   </div>
+   ${RL.semNovidade?`<div class="rl-keep"><span class="ic">✓</span><div><b>Sem atualização confirmada na varredura de hoje.</b> As ${RL_FONTES.length} fontes da carteira foram consultadas às 02h00 e nada novo foi publicado. As publicações já existentes continuam abaixo.</div><button class="sn-link" data-rl="voltar">Voltar ao dia com publicações</button></div>`:""}
+   <div class="rl3-body">
+     <aside class="rl3-fil">
+       <section class="rl3-box">
+         <label class="rl3-sw"><span>Só o que afeta minha carteira</span><input type="checkbox" data-rl-cart ${RL.carteira?"checked":""}><i aria-hidden="true"></i></label>
+         <h4>Categoria</h4>
+         <div class="rl3-list"><button data-rl-c="all" class="${RL.cat==="all"?"on":""}"><span>Todas as categorias</span><em>${naEsf.length}</em></button>${cats.map(c=>`<button data-rl-c="${c.k}" class="${RL.cat===c.k?"on":""}"><span>${rlEsc(c.l)}</span><em>${naEsf.filter(i=>rlCat(i).k===c.k).length}</em></button>`).join("")}</div>
+         <h4>Tipo de ato</h4>
+         <div class="rl3-list"><button data-rl-t="all" class="${RL.tipo==="all"?"on":""}"><span><i class="rl3-dot" style="--tc:#062c35"></i>Todos</span><em>${naCat.length}</em></button>${tipos.map(t=>`<button data-rl-t="${t.k}" class="${RL.tipo===t.k?"on":""}" title="${rlEsc(t.l)}: ${rlEsc(t.s)}"><span><i class="rl3-dot" style="--tc:${t.c}"></i>${rlEsc(t.l)}</span><em>${naCat.filter(i=>rlTipo(i).k===t.k).length}</em></button>`).join("")}</div>
+       </section>
+       <section class="rl3-box">
+         <h3>${SHIELD}Níveis de publicação</h3>
+         <div class="rl3-lvbar"><i class="g" style="width:${pub.length/tot*100}%"></i><i class="o" style="width:${mon.length/tot*100}%"></i><i class="r" style="width:${rev.length/tot*100}%"></i></div>
+         <div class="rl3-lv"><span><i class="g"></i><b>${pub.length}</b>Publicadas · norma oficial confirmada</span><span><i class="o"></i><b>${mon.length}</b>Monitoramento · consultas, decisões e notícias</span><span><i class="r"></i><b>${rev.length}</b>Revisão especializada · não publicadas</span></div>
+         <p>Interpretações controversas só aparecem depois da revisão do especialista. O agente prefere publicar menos, com mais confiabilidade.</p>
+       </section>
+     </aside>
+     <div class="rl3-main">
+       <div class="rl3-mh"><b>${E.l}</b><span>· ${L.length} publicaç${L.length===1?"ão":"ões"}${RL.carteira?" que afetam a carteira":""}</span><small>Ordenadas pelo alcance na carteira</small></div>
+       <div class="rl-list rl3-cards">${L.map(rlCard3).join("") || `<div class="rl-empty"><b>Nenhuma publicação ${E.k==="fed"?"federal":E.k==="est"?"estadual":"municipal"} neste filtro.</b>Escolha outra categoria, outro tipo de ato ou outra esfera.</div>`}</div>
+       <p class="rl3-demo">Protótipo com normas reais: cada publicação traz o link da fonte oficial e foi conferida em 21/12/2026. A data da tela (10/03/2027) é a da demonstração do Ritual; por isso nenhum ato aparece como "Novo".</p>
+     </div>
+     <aside class="rl3-side">
+       <section class="rl3-box rlc">${rlCalendario()}<div class="rl3-leg"><span><i class="ev"></i>entrada em vigor</span><span><i class="hj"></i>hoje</span></div></section>
+       <section class="rl3-box">
+         <h3>${EYE}Em acompanhamento<small>não é norma vigente</small></h3>
+         ${mon.concat(rev).map(i=>`<div class="rl3-mon"><span class="rl3-ms">${rlEsc(i.status)}</span><b>${rlEsc(i.titulo)}</b><p>${rlEsc(i.resumo)}</p><button class="rl3-lk" data-rl-open="${i.id}">Ler tudo</button></div>`).join("") || '<p class="sn-note">Nada em acompanhamento.</p>'}
+       </section>
+     </aside>
+   </div>`;
+}
+renderRadar = function(){ try{ rlV3(); }catch(e){ console.error("Radar v3:", e); } };
+renderRadar();
 
 
 /* =====================================================================
@@ -11227,14 +11635,16 @@ function gtRender(){
       return `<button class="gs-grp" data-gs-grp="${g.k}" aria-expanded="${!f}"><span class="gs-chev">${f?"›":"⌄"}</span>${g.t} (${g.L.length})</button>${f?"":(X.html||`<p class="sn-note" style="padding:10px 0 12px">${g.vazio}</p>`)}${btn}`; }).join("")}</div>`;
   }
   box.innerHTML = `
-    <div class="panel-head">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b7a74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="M8 14h2l1.5-3 2 5 1.5-2h1"/></svg>
-      <h2>Guardião do Simples<span class="gt-new">NOVO</span></h2>
+    <div class="gt-hd">
+      <div class="gt-hd-t">
+        <span class="gt-hd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="M8 14h2l1.5-3 2 5 1.5-2h1"/></svg></span>
+        <div><h2>Guardião do Simples</h2>
+        <p class="gt-hd-s">Receita bruta acumulada em ${GT_Y} (ano-calendário) e projeção até dezembro de ${D.length} clientes do Simples. Notas de saída capturadas até ${gtDt(GT_TODAY)}.</p></div>
+      </div>
       <div class="sp"><div class="seg gs-vis" role="tablist" aria-label="Situação dos alertas">
         <button role="tab" aria-selected="${pend}" data-gsv="pend" class="${pend?"on":""}">Pendentes <span class="gs-cnt p">${nPend}</span></button><button role="tab" aria-selected="${!pend}" data-gsv="trat" class="${pend?"":"on"}">Tratadas ou sem risco <span class="gs-cnt">${nTrat}</span></button>
       </div></div>
     </div>
-    <p class="tv-sub" style="margin:-4px 0 10px">Receita bruta acumulada em ${GT_Y} (ano-calendário) e projeção até dezembro de ${D.length} clientes do Simples. Notas de saída capturadas até ${gtDt(GT_TODAY)}.</p>
     ${pend && !nPend ? "" : `<div class="gs-tabs ${pend?"n2":"n3"}" role="tablist" aria-label="Clientes por situação">${ABAS.map(a=>`<button role="tab" aria-selected="${abaK===a.k}" class="gs-tab ${abaK===a.k?"on":""}" data-gst="${a.k}" style="--c:${a.c}"><b>${cnt[a.k]}</b>${a.t}</button>`).join("")}</div>
     <div class="gs-tools"><span class="tv-sub">Ordenar por</span><div class="seg" role="tablist" aria-label="Ordem">
       <button data-gso="perto" class="${GT.ordem!=="andou"?"on":""}">Projeção mais alta</button><button data-gso="andou" class="${GT.ordem==="andou"?"on":""}">Quem mais andou hoje</button>
@@ -11328,7 +11738,7 @@ function gtPrioBind(box){
   };
   /* "Ver todas" mostra a mesma fila, completa e na mesma ordem */
   document.addEventListener("click", e=>{
-    if (!e.target.closest("#prioAll")) return;
+    if (window.FILA || !e.target.closest("#prioAll")) return;   /* com a fila instalada, quem abre é a fila */
     e.stopPropagation(); e.preventDefault();
     openDrawer({icon:'<span style="color:#fff">'+ICO.target+'</span>', bg:"linear-gradient(135deg,#0b7a74,#095e63)",
       title:"Todas as prioridades do dia", sub:"Ordenadas por nível (Crítica, Alta, Moderada) e pela pontuação de criticidade, impacto, prazo, evidência e responsabilidade.",
@@ -11487,16 +11897,18 @@ function tvRender(){
   const L = tvData(), and = L.filter(r=>r.st!=="ok").length, snN = snCos().length;
   const corpo = TV.aba===1 ? tvFase1() : TV.aba===2 ? tvFase2() : tvFase3();
   box.innerHTML = `
-    <div class="panel-head">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b7a74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17V9l7-4 7 4v8"/><path d="M9 17v-4h6v4"/></svg>
-      <h2>Travessia<span class="gt-new">NOVO</span></h2>
-      <div class="sp tv-sub">Sua carteira atravessando a Reforma, uma fase por vez</div>
-    </div>
+    <div class="gt-hd tv-hd">
+      <div class="gt-hd-t">
+        <span class="gt-hd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17V9l7-4 7 4v8"/><path d="M9 17v-4h6v4"/></svg></span>
+        <div><h2>Travessia</h2>
+        <p class="gt-hd-s">Sua carteira atravessando a Reforma, uma fase por vez</p></div>
+      </div>
     <div class="tv-fases" role="tablist" aria-label="Fases da Travessia">${TV_FASES.map(f=>{
       const pode = tvPode(f.n), num = f.n===1 ? `${and} de ${L.length} ainda não adaptados` : f.n===2 ? `${snN} clientes do Simples decidem` : "carga e crédito por cliente";
       const sub = f.n===3 ? num : pode ? num : num+" · "+TV_LOCK[f.n];
       return `<button role="tab" aria-selected="${TV.aba===f.n}" class="tv-fase ${TV.aba===f.n?"on":""} ${pode?"":"lock"}" data-tva="${f.n}">
         <small>Fase ${f.n}${f.n===1?" · agora":""}${f.n===3?' <span class="tv-soon">🔒 em implementação</span>':""}</small><b>${f.t}</b><span>${sub}</span></button>`; }).join("")}</div>
+    </div>
     ${corpo}`;
 }
 function tvOpen(id){
@@ -11624,6 +12036,262 @@ function ecInvite(k){
   const orig = renderDims;
   renderDims = function(){ orig(); try{ ecRender(); }catch(e){ console.error("Cards Essential:", e); } };
   try{ ecRender(); }catch(e){}
+})();
+
+
+/* =====================================================================
+   FILA DO DIA — o trabalho do analista, separado dos indicadores da carteira
+   · Um modelo único de item (origem, empresa, nível, motivo, estado, histórico),
+     gerado por Inteligência Fiscal, Análise de Documentos, Impacto, Guardião e Travessia.
+   · Entram críticos e altos. "Hoje" = todos os críticos + os altos de maior pontuação até a
+     capacidade do dia (FL_CAP); o restante fica em "Próximos dias".
+   · Estados: A fazer → Em andamento → Resolvido (aguardando confirmação) → Confirmado ou Reaberto
+     pela leitura dos XMLs das 07h30. Descartar pede motivo. O Guardião fecha direto
+     (Confirmar, Avisado ou Descartar), com o mesmo registro do card do Guardião.
+   · O Ritual só registra o que o analista fez: quem corrige é o Argos ou o cliente.
+   ===================================================================== */
+window.FILA = true;
+const FL_FAIXA = false;
+const FL_LS = "argos.fila.v1", FL_CAP = 15, FL_SEQ_ANT = 3;   /* capacidade do dia e dias seguidos já zerados (demonstração) */
+const FL_MOTIVOS = ["Não procede", "Já tratado com o cliente", "Fora do escopo do escritório", "Duplicado de outro item"];
+const FL_ST = {fazer:["A fazer","fz"], and:["Em andamento","an"], ag:["Resolvido · aguardando confirmação","ag"], conf:["Confirmado pela leitura dos XMLs","cf"], reab:["Reaberto pela leitura dos XMLs","rb"], desc:["Descartado","ds"]};
+const FL_ORG = {intel:["Inteligência Fiscal","#c2186b"], docs:["Documentos","#0b7a74"], imp:["Impacto Econômico","#b8860b"], gs:["Guardião","#0a4a52"], tv:["Travessia","#2f6fb0"]};
+const FL_RANK = {"Crítica":0, "Alta":1};
+let FL_DB = (()=>{ try{ return JSON.parse(localStorage.getItem(FL_LS)||"{}")||{}; }catch(e){ return {}; } })();
+FL_DB.it = FL_DB.it || {}; FL_DB.hoje = FL_DB.hoje || {}; FL_DB.leit = FL_DB.leit || 0;
+const flSave = () => { try{ localStorage.setItem(FL_LS, JSON.stringify(FL_DB)); }catch(e){} };
+const flShort = n => String(n).replace(/^Empresa\s+/,"").replace(/\s+(Ltda\.?|S\.A\.|ME|EPP)$/i,"");
+const flHora = () => { const n=new Date(), p=x=>String(x).padStart(2,"0"); return "10/03 às "+p(n.getHours())+":"+p(n.getMinutes()); };
+const flH = s => { let h=0; for (const ch of s) h=(h*31+ch.charCodeAt(0))>>>0; return (h%1000)/1000; };
+
+/* ---------- Geração dos itens ---------- */
+function flGerar(){
+  const L = [], ess = PLAN==="essential", rk = {critico:4,alto:3,moderado:2,baixo:1};
+  const occOf = c => { const O=INTEL_OCC.filter(o=>o.companyIdx===c.idx && o.status!=="resolvido"); O.sort((x,y)=>rk[y.level]-rk[x.level]||y.score-x.score); return O[0]; };
+  /* Inteligência Fiscal: uma linha por empresa crítica ou alta (a mesma lista da Atenção imediata) */
+  if (!ess) DOC_ALL.filter(c=>["critico","alto"].includes(INTEL_LEVEL_OF[c.idx])).forEach(c=>{ const o=occOf(c); if(!o) return;
+    const p=PRIORITIES.find(x=>x.dim==="inteligencia"&&x.full===c.name);   /* prioridade curada: mesmo texto das demais telas e vem antes */
+    L.push({id:"in-"+c.id, org:"intel", nivel:INTEL_LEVEL_OF[c.idx]==="critico"?"Crítica":"Alta", sc:(INTEL_SCORE[c.idx]||60)+(p?10:0), emp:flShort(c.name), full:c.name,
+      desc:p?p.desc:o.title, enc:p?p.enc:o.action, go:{t:"intel", id:o.id}}); });
+  /* Análise de Documentos: falha nas buscas ou quebra de sequência */
+  DOC_ALL.filter(c=>c.falhaBusca||c.quebra).forEach(c=>{ const p=PRIORITIES.find(x=>x.dim==="docs"&&x.full===c.name);
+    L.push({id:"do-"+c.id, org:"docs", nivel:"Alta", sc:58+(c.falhaBusca?6:0)+Math.min(8,c.pend/200), emp:flShort(c.name), full:c.name,
+      desc: p ? p.desc : (c.falhaBusca&&c.quebra ? "Falha nas buscas e quebra na sequência das notas" : c.falhaBusca ? "Falha nas buscas: captura de documentos incompleta" : "Quebra na sequência de numeração das notas"),
+      enc:"Verificar XMLs faltantes e SEFAZ", go:{t:"docs", id:c.id}}); });
+  /* Impacto Econômico: prioridades altas da dimensão */
+  if (!ess) PRIORITIES.filter(p=>p.dim==="impacto" && (p.nivel==="Alta"||p.nivel==="Crítica")).forEach(p=>{ const c=DOC_ALL.find(x=>x.name===p.full); if(!c) return;
+    const o=IMP_OCC.find(x=>x.companyIdx===c.idx && x.categoria==="margens") || IMP_OCC.find(x=>x.companyIdx===c.idx);
+    L.push({id:"im-"+c.id, org:"imp", nivel:p.nivel, sc:70, emp:flShort(c.name), full:c.name, desc:p.desc, enc:p.enc, go:{t:"imp", id:o&&o.id}}); });
+  /* Guardião: todo cliente de risco elevado entra como crítico */
+  try{ gtData().filter(r=>!r.parcial && GT_RISK.includes(r.lvl)).forEach(r=>{
+    const pc=Math.round(r.P.proj/SN_SUB*100);
+    L.push({id:"gs-"+r.co.id, org:"gs", nivel:"Crítica", sc:85+Math.min(14,(r.ratio-1)*50), emp:r.nome, full:r.co.nome, gid:r.co.id,
+      desc: r.foraAno ? `Já fora do DAS desde ${+GT_Y-1}; projeção de ${gtMi(r.P.proj)} em ${GT_Y} (${pc}% do sublimite)` : `Projeção de ${gtMi(r.P.proj)} em ${GT_Y} (${pc}% do sublimite)${r.P.crossS?", passa o sublimite em "+snPerLbl(r.P.crossS):""}`,
+      enc:"Confirmar o risco e avisar o cliente", go:{t:"gs", id:r.co.id}}); }); }catch(e){}
+  /* Travessia: prazo vencido, agrupado por sistema emissor (resolver o emissor resolve todos) */
+  try{ const V=tvData().filter(r=>r.vencido && r.st!=="ok"), em=[...new Set(V.map(r=>r.em))];
+    em.forEach(e=>{ const R=V.filter(r=>r.em===e), n=R.length;
+      L.push({id:"tv-"+e.replace(/\W+/g,"").toLowerCase(), org:"tv", nivel:"Alta", sc:52+Math.min(10,n), emp:e, full:e+" · "+n+" cliente"+(n>1?"s":""),
+        desc:`${n} cliente${n>1?"s":""} emitindo notas de saída sem IBS/CBS depois do prazo (${R.slice(0,3).map(r=>r.nome).join(", ")}${n>3?"…":""})`,
+        enc:"Avisar os clientes e cobrar a atualização do emissor", go:{t:"tv", id:e}}); }); }catch(e){}
+  L.sort((a,b)=>FL_RANK[a.nivel]-FL_RANK[b.nivel] || b.sc-a.sc);
+  return L;
+}
+/* Estado do item: Guardião lê o registro do próprio Guardião; os demais, o registro da fila */
+function flEstado(i){
+  if (i.org==="gs"){ const A=GT_ACAO[i.gid]; return A ? {st:"gsok", a:A} : {st:"fazer"}; }
+  return FL_DB.it[i.id] || {st:"fazer"};
+}
+const flFeito = i => ["gsok","ag","conf","desc"].includes(flEstado(i).st);
+const flAberto = i => !flFeito(i);
+/* A fila de hoje é fixada no início do dia (07h30) para a barra não andar para trás; reabertos voltam para hoje */
+function flFila(){
+  const L = flGerar(), k = PLAN;
+  if (!FL_DB.hoje[k]){
+    const cr = L.filter(i=>i.nivel==="Crítica"), al = L.filter(i=>i.nivel!=="Crítica");
+    FL_DB.hoje[k] = cr.concat(al.slice(0, Math.max(0, FL_CAP-cr.length))).map(i=>i.id); flSave();
+  }
+  const H = new Set(FL_DB.hoje[k]);
+  L.forEach(i=>{ if (i.nivel==="Crítica" && !H.has(i.id)){ H.add(i.id); FL_DB.hoje[k].push(i.id); flSave(); } });   /* crítico que surge no dia entra hoje */
+  L.forEach(i=>{ if ((FL_DB.it[i.id]||{}).st==="reab") H.add(i.id); });
+  const hoje = L.filter(i=>H.has(i.id)), prox = L.filter(i=>!H.has(i.id));
+  const pend = hoje.filter(flAberto).sort((a,b)=>((flEstado(b).st==="reab")-(flEstado(a).st==="reab")) || FL_RANK[a.nivel]-FL_RANK[b.nivel] || b.sc-a.sc);
+  return {L, hoje, prox, pend, feitos:hoje.filter(flFeito), ag:hoje.filter(i=>flEstado(i).st==="ag")};
+}
+
+/* ---------- Ações ---------- */
+function flSet(id, st, motivo){
+  const cur = FL_DB.it[id] || {st:"fazer", hist:[]};
+  cur.hist = (cur.hist||[]).concat([{st, motivo:motivo||null, por:GT_USER, em:flHora()}]);
+  cur.st = st; cur.motivo = motivo||null; FL_DB.it[id] = cur; flSave();
+}
+function flDesfazer(id){ const cur=FL_DB.it[id]; if(!cur) return; cur.hist=(cur.hist||[]).concat([{st:"fazer", por:GT_USER, em:flHora(), motivo:"Desfeito"}]); cur.st="fazer"; cur.motivo=null; flSave(); }
+/* Leitura dos XMLs (simulada): confirma o que foi resolvido ou reabre quando o problema continua */
+function flLeitura(){
+  const F = flFila(), A = F.hoje.filter(i=>flEstado(i).st==="ag");
+  if (!A.length){ toast("Nada aguardando confirmação: a leitura não muda a fila."); return; }
+  FL_DB.leit++;
+  /* demonstração: cerca de 1 em cada 7 resolvidos ainda tem o problema na leitura (pelo menos 1 quando há 3 ou mais) */
+  const nRe = A.length<3 ? 0 : Math.max(1, Math.round(A.length/7));
+  const reab = new Set(A.slice().sort((x,y)=>flH(x.id+"#"+FL_DB.leit)-flH(y.id+"#"+FL_DB.leit)).slice(0,nRe).map(i=>i.id));
+  A.forEach(i=>{ if (reab.has(i.id)) flSet(i.id,"reab","A leitura de 11/03 ainda encontrou o problema"); else flSet(i.id,"conf","Confirmado pela leitura de 11/03"); });
+  const re = reab.size;
+  toast(`Leitura dos XMLs: ${A.length-re} confirmado${A.length-re===1?"":"s"}${re?`, ${re} reaberto${re>1?"s":""}`:""}.`);
+  flAtualiza();
+}
+function flIr(i){
+  closeDrawer(); const g=i.go||{};
+  try{
+    if (g.t==="intel"){ try{ initIntelControls(); }catch(_){} openIntelOcc(g.id); }
+    else if (g.t==="docs"){ docF.empresa=g.id; openDocsPanel(); }
+    else if (g.t==="imp"){ try{ initImpactControls(); }catch(_){} if (g.id) openImpOcc(g.id); else openImpactPanel(); }
+    else if (g.t==="gs"){ gtOpen(g.id); }
+    else if (g.t==="tv"){ showView("viewDash"); TV.aba=1; TV.filtro="venc"; TV.porEmissor=true; tvRender(); const p=$("#tvPanel"); if(p) p.scrollIntoView({behavior:"smooth",block:"start"}); }
+  }catch(e){ console.error(e); }
+}
+
+/* ---------- Telas ---------- */
+function flTag(i){ const O=FL_ORG[i.org]; return `<span class="fl-org" style="--oc:${O[1]}">${O[0]}</span>`; }
+function flChip(i){ const E=flEstado(i);
+  if (E.st==="gsok"){ const T=GT_TIPO[E.a.t]; return `<span class="fl-st ${E.a.t==="desc"?"ds":"cf"}">${T.t}</span>`; }
+  if (E.st==="fazer") return ""; return `<span class="fl-st ${FL_ST[E.st][1]}">${FL_ST[E.st][0]}</span>`; }
+function flRow(i){
+  const cor = i.nivel==="Crítica" ? "#e02b2b" : "#f58a0a";
+  return `<button class="prio fl-row" data-fl="${i.id}" aria-label="${i.nivel}: ${gtEsc(i.emp)} — ${gtEsc(i.desc)}">
+    <span class="bar" style="background:${cor}"></span>
+    <span class="info"><span class="co">${gtEsc(i.emp)} ${flTag(i)}</span><span class="de" style="display:block">${gtEsc(i.desc)}</span><span class="en">${ICO.arrow} ${gtEsc(i.enc)}</span>${flChip(i)}</span>
+    <span class="badge ${i.nivel==="Crítica"?"b-crit":"b-alta"}">${i.nivel}</span>${ICO.chevR}</button>`;
+}
+function flFaixa(){
+  const box = $("#flStrip"); if (!box) return;
+  const F = flFila(), Y = F.hoje.length, X = F.feitos.length, crit = F.hoje.filter(i=>i.nivel==="Crítica");
+  const critR = crit.filter(flFeito).length, alt = F.hoje.filter(i=>i.nivel!=="Crítica"), altR = alt.filter(flFeito).length;
+  const zer = Y>0 && X===Y, w = n => Y ? (n/Y*100).toFixed(2)+"%" : "0%";
+  const ori = {}; crit.forEach(i=>{ const o=FL_ORG[i.org][0]; ori[o]=(ori[o]||0)+1; });
+  box.className = "fl-strip"+(zer?" zero":"");
+  box.innerHTML = zer
+    ? `<div class="fl-z"><span class="fl-zi">✓</span><div><b>Fila zerada</b><span>${FL_SEQ_ANT+1} dias úteis seguidos · ${Y} de ${Y} itens resolvidos hoje${F.ag.length?` · ${F.ag.length} aguardando a leitura dos XMLs`:""}</span></div><button class="link-btn" data-fl-todas="1">Ver a fila</button></div>`
+    : `<div class="fl-n"><small>Sua fila de hoje</small><b>${Y}</b><span>itens · <em>${crit.length} crítico${crit.length===1?"":"s"}</em></span></div>
+       <div class="fl-p"><div class="fl-pt"><b>${X} de ${Y} resolvidos</b>${F.ag.length?`<span>${F.ag.length} aguardando confirmação</span>`:""}<span class="fl-sq">Sequência: ${FL_SEQ_ANT} dias com a fila zerada</span></div>
+         <div class="fl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${Y}" aria-valuenow="${X}" aria-label="${X} de ${Y} itens resolvidos"><i class="c" style="width:${w(critR)}"></i><i class="a" style="width:${w(altR)}"></i></div>
+         <div class="fl-pl"><span><i class="c"></i>Críticos ${critR}/${crit.length}</span><span><i class="a"></i>Altos ${altR}/${alt.length}</span><span>Críticos por origem: ${Object.entries(ori).map(([o,n])=>`${n} ${o}`).join(" · ")||"nenhum"}</span>${F.prox.length?`<span>${F.prox.length} em próximos dias</span>`:""}</div></div>
+       <button class="link-btn" data-fl-todas="1">Ver a fila</button>`;
+}
+/* Saudação por plano: mantém o texto original do Ritual (a versão com a fila fica desligada). Para ligar: FL_SAUDACAO = true. */
+const FL_SAUDACAO = false;
+function flSaudacao(){
+  if (!FL_SAUDACAO) return;
+  const g=$("#greetingMsg"); if(!g) return; const F=flFila(), c=F.hoje.filter(i=>i.nivel==="Crítica").length, p=F.pend[0];
+  g.innerHTML = F.pend.length
+    ? `Sua fila de hoje tem <b>${F.hoje.length} itens, ${c} crítico${c===1?"":"s"}</b>. Comece por <b>${gtEsc(p.emp)}</b>: ${gtEsc(p.enc.charAt(0).toLowerCase()+p.enc.slice(1))}.`
+    : `<b>Fila zerada.</b> Os ${F.hoje.length} itens de hoje foram tratados${F.ag.length?`; ${F.ag.length} aguardam a confirmação pela leitura dos XMLs`:""}.`;
+}
+function flPrioridades(){
+  const box=$("#prioList"); if(!box) return; const F=flFila();
+  $("#prioTitle").textContent = "Prioridades do dia";
+  box.innerHTML = F.pend.slice(0,5).map(flRow).join("") || `<div class="fl-vazio"><b>Fila zerada.</b>Nada pendente para hoje. ${F.prox.length?`Há ${F.prox.length} itens em próximos dias.`:""}</div>`;
+}
+function flAtualiza(){ try{ flFaixa(); flSaudacao(); flPrioridades(); }catch(e){ console.error("Fila:",e); } }
+function flTodas(){
+  const F=flFila(), sec=(t,L,v)=>`<h4 class="fl-h">${t} <span>${L.length}</span></h4>${L.map(flRow).join("")||`<p class="sn-note">${v}</p>`}`;
+  const feitos = F.feitos.filter(i=>flEstado(i).st!=="ag");
+  openDrawer({icon:'<span style="color:#fff">'+ICO.target+'</span>', bg:"linear-gradient(135deg,#05303a,#0a4a52)", title:"Todas as prioridades do dia", wide:true,
+    sub:`${F.feitos.length} de ${F.hoje.length} resolvidos · críticos primeiro, depois a pontuação. Capacidade do dia: ${FL_CAP} itens; todos os críticos entram.`,
+    html: sec("Pendentes", F.pend, "Nada pendente.") + sec("Aguardando confirmação pela leitura dos XMLs", F.ag, "Nada aguardando.") + sec("Tratados hoje", feitos, "Nenhum item tratado ainda.") + sec("Próximos dias", F.prox, "Nada para os próximos dias.")
+      + `<div class="fl-demo"><b>Demonstração</b><button class="sn-btn" data-fl-leit="1">Simular a leitura dos XMLs (07h30)</button><button class="sn-btn" data-fl-zerar="1">Resolver todos os pendentes</button><button class="sn-btn" data-fl-reset="1">Reiniciar a fila</button></div>`});
+}
+function flAbrir(id){
+  const i=flFila().L.find(x=>x.id===id); if(!i) return; const E=flEstado(i), gs=i.org==="gs";
+  const hist = gs ? (E.a?[{st:E.a.t, por:E.a.por, em:gtQuando(E.a.ts), motivo:E.a.motivo}]:[]) : (FL_DB.it[id]?.hist||[]);
+  const nomeSt = h => gs ? (GT_TIPO[h.st]||{t:h.st}).t : (FL_ST[h.st]||[h.st])[0];
+  let acoes;
+  if (gs) acoes = E.a ? `<button class="sn-btn" data-fl-gsu="${i.gid}">Desfazer</button>`
+    : `<button class="sn-btn pri" data-fl-gs="conf" data-id="${i.gid}">Confirmar risco</button><button class="sn-btn" data-fl-gs="avis" data-id="${i.gid}">Cliente avisado</button><button class="sn-btn" data-fl-dm="${id}">Descartar</button>`;
+  else if (E.st==="fazer"||E.st==="reab") acoes = `<button class="sn-btn" data-fl-act="and" data-id="${id}">Iniciar</button><button class="sn-btn pri" data-fl-act="ag" data-id="${id}">Resolvido</button><button class="sn-btn" data-fl-dm="${id}">Descartar</button>`;
+  else if (E.st==="and") acoes = `<button class="sn-btn pri" data-fl-act="ag" data-id="${id}">Resolvido</button><button class="sn-btn" data-fl-dm="${id}">Descartar</button><button class="sn-btn" data-fl-und="${id}">Desfazer</button>`;
+  else acoes = `<button class="sn-btn" data-fl-und="${id}">Desfazer</button>`;
+  const nota = gs ? "No Guardião a ação fecha o item: não há XML que confirme um aviso."
+    : E.st==="ag" ? "A próxima leitura dos XMLs (07h30) confirma a solução ou reabre o item, se o problema continuar."
+    : E.st==="reab" ? "A leitura dos XMLs ainda encontrou o problema: o item voltou para o topo da fila."
+    : "Ao marcar Resolvido, o item fica aguardando a confirmação pela leitura dos XMLs.";
+  openDrawer({icon:'<span style="color:#fff">'+ICO.target+'</span>', bg: i.nivel==="Crítica"?"linear-gradient(135deg,#9b1c1c,#e02b2b)":"linear-gradient(135deg,#b45309,#f58a0a)",
+    title:i.emp, sub:`${FL_ORG[i.org][0]} · ${i.nivel}${gs?" · "+i.full:""}`,
+    html:`<div class="fl-dd">${flTag(i)}<span class="badge ${i.nivel==="Crítica"?"b-crit":"b-alta"}">${i.nivel}</span>${flChip(i)}</div>
+      <p style="font-size:14px;margin:10px 0 4px"><b>${gtEsc(i.desc)}</b></p>
+      <p class="sn-note" style="margin:0 0 12px">${ICO.arrow} ${gtEsc(i.enc)}</p>
+      <div class="fl-acts">${acoes}</div>
+      <div id="flMot"></div>
+      <p class="sn-note" style="margin-top:10px">${nota}</p>
+      <div class="fl-acts" style="margin-top:6px"><button class="link-btn" data-fl-ir="${id}">Abrir na aba ${ICO.chevR}</button><button class="link-btn" data-fl-argos="1">Abrir no Argos ${ICO.chevR}</button></div>
+      ${hist.length?`<h4 class="fl-h" style="margin-top:16px">Histórico</h4><ol class="fl-hist">${hist.map(h=>`<li><b>${nomeSt(h)}</b>${h.motivo?" · "+gtEsc(h.motivo):""}<small>por ${gtEsc(h.por||"")} · ${h.em||""}</small></li>`).join("")}</ol>`:""}`});
+}
+function flMotivos(id){
+  const i=flFila().L.find(x=>x.id===id), M = i&&i.org==="gs" ? GT_MOTIVOS : FL_MOTIVOS, box=$("#flMot"); if(!box) return;
+  box.innerHTML = `<div class="fl-mot"><small>Motivo do descarte</small>${M.map(m=>`<button class="gs-qa" data-fl-mot="${gtEsc(m)}" data-id="${id}">${gtEsc(m)}</button>`).join("")}</div>`;
+}
+
+/* ---------- Atenção imediata: empresas críticas da Inteligência Fiscal + risco elevado do Guardião ---------- */
+function flAtencao(){
+  const ess = PLAN==="essential", M = new Map();
+  if (!ess) DOC_ALL.filter(c=>INTEL_LEVEL_OF[c.idx]==="critico").forEach(c=>M.set(c.id,{c, intel:true, gs:null}));
+  try{ gtData().filter(r=>!r.parcial && GT_RISK.includes(r.lvl)).forEach(r=>{ const c=DOC_ALL.find(x=>x.id===r.co.id); const e=M.get(c.id)||{c, intel:false, gs:null}; e.gs=r; M.set(c.id,e); }); }catch(e){}
+  return [...M.values()];
+}
+const flAtencaoN = () => flAtencao().length;
+function flAtencaoAbrir(){
+  const L = flAtencao(), I = L.filter(e=>e.intel), G = L.filter(e=>e.gs), rk={critico:4,alto:3,moderado:2,baixo:1};
+  const occOf = c => { const O=INTEL_OCC.filter(o=>o.companyIdx===c.idx && o.status!=="resolvido"); O.sort((x,y)=>rk[y.level]-rk[x.level]||y.score-x.score); return O[0]; };
+  const gsDe = r => r.foraAno ? `Já fora do DAS desde ${+GT_Y-1}; projeção de ${gtMi(r.P.proj)} em ${GT_Y} (${Math.round(r.P.proj/SN_SUB*100)}% do sublimite)` : `Projeção de ${gtMi(r.P.proj)} em ${GT_Y} (${Math.round(r.P.proj/SN_SUB*100)}% do sublimite)`;
+  const gsSt = r => { const A=GT_ACAO[r.co.id]; return A ? `<span class="fl-st ${A.t==="desc"?"ds":"cf"}">${GT_TIPO[A.t].t}</span>` : ""; };
+  const rowI = e => { const o=occOf(e.c); return `<button class="d-item kpi-go" data-at-intel="${o?o.id:""}" data-at-c="${e.c.id}"><span class="info"><span class="co">${e.c.name}${e.gs?' <span class="fl-org" style="--oc:#0a4a52">Guardião</span>':""}</span><span class="de">${o?o.title:"Situação crítica"}</span><span class="meta">CNPJ ${e.c.cnpj} · ${e.c.regime} · Inteligência Fiscal</span></span><span class="badge b-crit">Crítica</span>${ICO.chevR}</button>`; };
+  const rowG = e => `<button class="d-item kpi-go" data-at-gs="${e.c.id}"><span class="info"><span class="co">${e.c.name}</span><span class="de">${gsDe(e.gs)}</span><span class="meta">CNPJ ${e.c.cnpj} · Simples Nacional · Guardião do Simples</span>${gsSt(e.gs)}</span><span class="badge b-crit">Risco elevado</span>${ICO.chevR}</button>`;
+  const Gs = G.filter(e=>!e.intel).sort((a,b)=>b.gs.ratio-a.gs.ratio);
+  openDrawer({icon:ICO.shield, bg:"#fde3e3", title:"Atenção imediata", wide:false,
+    sub:`${L.length} empresas em situação de atenção imediata${PLAN==="essential"?"":`: ${I.length} críticas na Inteligência Fiscal`}${PLAN==="essential"?": ":" e "}${G.length} com risco elevado no Guardião do Simples. Toque em uma para abrir onde ela está.`,
+    html: (I.length?`<h4 class="kpi-grp">Inteligência Fiscal · situação crítica (${I.length})</h4>${I.map(rowI).join("")}`:"")
+      + (Gs.length?`<h4 class="kpi-grp">Guardião do Simples · risco elevado (${G.length})</h4>${Gs.map(rowG).join("")}`:"")
+      + `<div class="empty-note" style="margin-top:14px">Todas estão na <b>sua fila de hoje</b> como itens críticos. Confirmar ou avisar no Guardião registra a ação aqui também.</div>`});
+}
+(function(){
+  if (typeof renderKpis==="function"){ const o=renderKpis; renderKpis=function(){ o(); try{ const b=document.querySelector('#kpiStrip [data-act="atencao"]'); if(!b) return; const L=flAtencao(), i=L.filter(e=>e.intel).length, g=L.filter(e=>e.gs).length;
+    b.querySelector(".num").textContent=L.length; b.querySelector(".sub").textContent = PLAN==="essential" ? `${g} com risco elevado no Guardião` : `${i} Inteligência Fiscal · ${g} Guardião`;
+    b.setAttribute("aria-label",`Atenção imediata: ${L.length} empresas. Ver detalhes`); }catch(e){} }; }
+  document.addEventListener("click", e=>{
+    const t=s=>e.target.closest(s); let b;
+    if (t('#kpiStrip [data-act="atencao"]')){ e.preventDefault(); e.stopImmediatePropagation(); flAtencaoAbrir(); return; }
+    if ((b=t("[data-at-gs]"))){ e.stopImmediatePropagation(); closeDrawer(); gtOpen(b.dataset.atGs); return; }
+    if ((b=t("[data-at-intel]"))){ e.stopImmediatePropagation(); closeDrawer(); if (b.dataset.atIntel){ try{ initIntelControls(); }catch(_){} openIntelOcc(b.dataset.atIntel); } else { intF.empresa=b.dataset.atC; openIntelPanel(); } return; }
+  }, true);
+  try{ renderKpis(); }catch(e){}
+})();
+
+/* ---------- Encaixe no painel ---------- */
+(function(){
+  const g=$("#greetingMsg"), row=g&&g.closest(".greet-row");
+  /* Faixa "Sua fila de hoje" (progresso do dia): desligada por enquanto, será implementada depois. Para ligar: FL_FAIXA = true. */
+  if (FL_FAIXA && row && !$("#flStrip")) row.insertAdjacentHTML("afterend", `<section id="flStrip" class="fl-strip" aria-label="Progresso da fila de hoje"></section>`);
+  const k=$("#kpiStrip"); if (k && !$("#flKpiLbl")) k.insertAdjacentHTML("beforebegin", `<div id="flKpiLbl" class="fl-kpil">Carteira · indicadores gerais (não mudam com o trabalho do dia)</div>`);
+  renderPriorities = function(){ flAtualiza(); };
+  if (typeof renderDims==="function"){ const o=renderDims; renderDims=function(){ o(); flAtualiza(); }; }
+  if (typeof gtRender==="function"){ const o=gtRender; gtRender=function(){ o(); try{ flAtualiza(); }catch(e){} }; }
+  try{ Object.defineProperty(CART,"prios",{configurable:true, get(){ return flFila().pend.slice(0,5).map(i=>({company:i.emp, nivel:i.nivel, desc:i.desc})); }}); }catch(e){}
+  document.addEventListener("click", e=>{
+    const t=s=>e.target.closest(s); let b;
+    if (t("#prioAll") || t("[data-fl-todas]")){ e.preventDefault(); e.stopImmediatePropagation(); flTodas(); return; }
+    if ((b=t("[data-fl]"))){ e.stopImmediatePropagation(); flAbrir(b.dataset.fl); return; }
+    if ((b=t("[data-fl-act]"))){ const id=b.dataset.id, st=b.dataset.flAct; flSet(id,st); toast(st==="ag"?"Marcado como resolvido: aguardando a confirmação pela leitura dos XMLs.":"Item em andamento."); flAtualiza(); flAbrir(id); return; }
+    if ((b=t("[data-fl-dm]"))){ flMotivos(b.dataset.flDm); return; }
+    if ((b=t("[data-fl-mot]"))){ const id=b.dataset.id, m=b.dataset.flMot; if (id.startsWith("gs-")) gtAcao(id.slice(3),"desc",m); else { flSet(id,"desc",m); toast("Item descartado: "+m+"."); } flAtualiza(); flAbrir(id); return; }
+    if ((b=t("[data-fl-und]"))){ flDesfazer(b.dataset.flUnd); toast("Item de volta para a fila."); flAtualiza(); flAbrir(b.dataset.flUnd); return; }
+    if ((b=t("[data-fl-gs]"))){ gtAcao(b.dataset.id, b.dataset.flGs); flAtualiza(); flAbrir("gs-"+b.dataset.id); return; }
+    if ((b=t("[data-fl-gsu]"))){ gtDesfazer(b.dataset.flGsu); flAtualiza(); flAbrir("gs-"+b.dataset.flGsu); return; }
+    if ((b=t("[data-fl-ir]"))){ const i=flFila().L.find(x=>x.id===b.dataset.flIr); if(i) flIr(i); return; }
+    if (t("[data-fl-argos]")){ toast("Abre o item no Argos, com o cliente e o período já aplicados (demonstração)."); return; }
+    if (t("[data-fl-leit]")){ flLeitura(); flTodas(); return; }
+    if (t("[data-fl-zerar]")){ flFila().pend.forEach(i=>{ if(i.org==="gs") GT_ACAO[i.gid]={t:"avis",motivo:null,por:GT_USER,ts:gtAgora()}; else flSet(i.id,"ag"); }); gtSaveAcao(); try{ gtRender(); }catch(_){} flAtualiza(); flTodas(); return; }
+    if (t("[data-fl-reset]")){ FL_DB={it:{},hoje:{},leit:0}; flSave(); GT_ACAO={}; gtSaveAcao(); try{ gtRender(); }catch(_){} flAtualiza(); flTodas(); toast("Fila reiniciada."); return; }
+  }, true);
+  flAtualiza();
 })();
 
 </script>
