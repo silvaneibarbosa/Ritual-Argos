@@ -1415,6 +1415,122 @@
   .rl-keep .ic{width:22px;height:22px;border-radius:50%;background:#0d7a52;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
   .rl-keep>div{flex:1;min-width:0}
   .rl-keep .sn-link{flex:none;white-space:nowrap}
+  /* ===== Camada visual: tipo de ato em destaque, card só com o cabeçalho ===== */
+  .rl-card.rlh{display:grid;grid-template-columns:86px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:10px 12px}
+  .rlh-tipo{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+  .rlh-ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,#fff);border:1px solid color-mix(in srgb,var(--tc) 28%,#fff)}
+  .rlh-ic svg{width:22px;height:22px}
+  .rlh-ic.big{width:52px;height:52px;flex:none}.rlh-ic.big svg{width:28px;height:28px}
+  .rlh-tl{font-size:10px;font-weight:800;line-height:1.15;color:var(--tc);text-transform:uppercase;letter-spacing:.2px}
+  .rl-card.rlh:hover .rlh-ic{background:var(--tc);color:#fff;transition:.15s}
+  .rlh-body{min-width:0;display:block}
+  .rlh-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .rlh-nv{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#0b5e46;background:#e7f6f1;border-radius:6px;padding:3px 7px}
+  .rlh-nv i{width:6px;height:6px;border-radius:50%;background:#16a34a;display:inline-block;animation:rlxPulse 1.8s ease-out infinite}
+  @keyframes rlxPulse{0%{box-shadow:0 0 0 0 #16a34a88}100%{box-shadow:0 0 0 7px #16a34a00}}
+  .rlh-ab{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted)}
+  .rlh-ab svg{width:11px;height:11px;color:#d6225a}
+  .rl-card.rlh h3{font-size:14px;font-weight:800;line-height:1.35;margin:5px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rlh-line{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-weight:600}
+  .rlh-line b{color:var(--ink)}
+  .rlh-area{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);font-weight:700}
+  .rlh-area svg{width:12px;height:12px}
+  .rlh-go{color:#9aa8ad}.rlh-go svg{width:18px;height:18px}
+  .rl-card.rlh:hover .rlh-go{color:var(--tc)}
+  .rl-list .rl-card.rlh{margin-bottom:8px}
+  .rlh-tipos{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-4px 0 12px;padding:8px 10px;background:#f6f8f8;border-radius:12px}
+  .rlh-tipos-l{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);margin-right:4px}
+  .rlh-tipos button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+  .rlh-tipos button svg{width:14px;height:14px;color:var(--tc)}
+  .rlh-tipos button span{opacity:.6}
+  .rlh-tipos button.on{background:var(--tc,#062c35);border-color:var(--tc,#062c35);color:#fff}
+  .rlh-tipos button.on svg{color:#fff}
+  .rlh-tipos button:disabled{opacity:.42;cursor:default}
+  .rlh-tipos button:focus-visible,.rl-card.rlh:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .rl-areas button.rlx-chip{display:inline-flex;align-items:center;gap:6px}
+  .rl-areas button.rlx-chip svg{width:14px;height:14px}
+  .rlx-hi{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#e7f3f2;color:#0b7a74}
+  .rlx-hi svg{width:15px;height:15px}
+  .rlx-due-ic{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;margin-bottom:1px}
+  .rlx-due-ic svg{width:12px;height:12px}
+  .rlh-dhead{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--tc) 8%,#fff);border:1px solid color-mix(in srgb,var(--tc) 25%,#fff);margin-bottom:10px}
+  .rlh-dhead small{display:block;font-size:11px;font-weight:800;color:var(--tc);text-transform:uppercase;letter-spacing:.3px}
+  .rlh-dhead b{display:block;font-size:15px}
+  .rlh-dhead span{font-size:12px;color:var(--muted)}
+  .rlh-dres{margin-bottom:14px}.rlh-dres p{font-size:13.5px;line-height:1.55;margin:0 0 8px}
+  .rlh-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0b5e57;background:#e7f3f2;border-radius:99px;padding:4px 10px}
+  .rlh-chip svg{width:13px;height:13px}
+  @media(max-width:700px){.rl-card.rlh{grid-template-columns:60px minmax(0,1fr)}.rlh-go{display:none}.rlh-tl{font-size:9px}}
+  @media (prefers-reduced-motion:reduce){.rlh-nv i{animation:none}.rl-card.rlh:hover .rlh-ic{transition:none}}
+  .rlh-bt{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.2px;color:var(--tc)}
+  .rlh-bt svg{width:13px;height:13px}
+  /* ===== Esferas no topo (Federal · Estadual · Municipal) ===== */
+  .rle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 14px}
+  @media(max-width:900px){.rle-grid{grid-template-columns:minmax(0,1fr)}}
+  .rle-card{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(13,37,48,.05);cursor:pointer;font:inherit;color:inherit}
+  .rle-card:hover{border-color:color-mix(in srgb,var(--ec) 45%,#fff)}
+  .rle-card.on{border-color:var(--ec);box-shadow:0 0 0 3px color-mix(in srgb,var(--ec) 16%,transparent)}
+  .rle-card:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .rle-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--ec);background:color-mix(in srgb,var(--ec) 10%,#fff);border:1px solid color-mix(in srgb,var(--ec) 22%,#fff);grid-row:span 2}
+  .rle-ic svg{width:25px;height:25px}
+  .rle-ic.sm{width:30px;height:30px;border-radius:9px;grid-row:auto}.rle-ic.sm svg{width:17px;height:17px}
+  .rle-card.on .rle-ic{background:var(--ec);color:#fff}
+  .rle-num{display:flex;align-items:baseline;gap:8px}
+  .rle-num b{font-size:30px;font-weight:800;line-height:1;color:var(--ec)}
+  .rle-num span{font-size:15px;font-weight:800;color:var(--ink)}
+  .rle-nv{justify-self:end}
+  .rle-desc{grid-column:2/4;font-size:11.5px;color:var(--muted);line-height:1.35}
+  .rle-ver{grid-column:1/-1;display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:11.5px;font-weight:800;color:var(--ec);margin-top:4px}
+  .rle-ver svg{width:13px;height:13px}
+  .rle-card.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:1.5px solid var(--ec);border-bottom:1.5px solid var(--ec);transform:translateX(-50%) rotate(45deg)}
+  .rle-open{border:1.5px solid color-mix(in srgb,var(--ec) 40%,#fff);background:color-mix(in srgb,var(--ec) 4%,#fff);border-radius:14px;padding:12px 14px 4px;margin-bottom:14px}
+  .rle-open-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .rle-open-h b{font-size:15px}
+  .rle-open-h>span:not(.rle-ic){font-size:12.5px;color:var(--muted);font-weight:600}
+  .rle-open-h .rle-cart{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
+  .rle-open .rl-areas{margin-bottom:10px}
+  .rle-open .rlh-tipos{margin:0 0 10px;background:#fff}
+  /* ===== Entram em vigor: calendário (compacto e chamativo) ===== */
+  .rlc-hero{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;padding:11px 13px;margin-bottom:10px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--dc),color-mix(in srgb,var(--dc) 50%,#062c35));overflow:hidden;font:inherit;box-shadow:0 6px 16px color-mix(in srgb,var(--dc) 30%,transparent)}
+  .rlc-hero::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:#ffffff14}
+  .rlc-big{display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;border-radius:12px;background:#ffffff26;border:1px solid #ffffff40;flex:none}
+  .rlc-big b{font-size:24px;line-height:1;font-weight:800}
+  .rlc-big small{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;opacity:.9}
+  .rlc-ht small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;opacity:.85}
+  .rlc-ht b{display:block;font-size:18px;line-height:1.15}
+  .rlc-ht span{font-size:11.5px;opacity:.9}
+  .rlc-pulse{position:absolute;right:16px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#fff;animation:rlcPulse 1.8s ease-out infinite}
+  @keyframes rlcPulse{0%{box-shadow:0 0 0 0 #ffffffaa}100%{box-shadow:0 0 0 14px #ffffff00}}
+  .rlc-box{background:linear-gradient(180deg,#f3f8f8,#fff);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px}
+  .rlc-nav{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}
+  .rlc-nav b{font-size:13px;text-transform:capitalize;text-align:center;line-height:1.15}
+  .rlc-nav b span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:none}
+  .rlc-nav button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink2)}
+  .rlc-nav button svg{width:14px;height:14px}
+  .rlc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+  .rlc-w{font-size:9.5px;font-weight:800;color:var(--muted);padding:1px 0}
+  .rlc-d{position:relative;display:grid;place-items:center;height:26px;border-radius:8px;font-size:11.5px;font-weight:600;color:#8a979c}
+  .rlc-d.hoje{outline:1.5px solid var(--teal);color:var(--teal);font-weight:800}
+  .rlc-d.ev{border:0;cursor:pointer;color:#fff;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--dc),color-mix(in srgb,var(--dc) 60%,#062c35));box-shadow:0 3px 8px color-mix(in srgb,var(--dc) 45%,transparent);transition:transform .15s}
+  .rlc-d.ev::after{content:"";position:absolute;inset:-3px;border-radius:10px;border:2px solid var(--dc);opacity:.35}
+  .rlc-d.ev:hover{transform:scale(1.08)}
+  .rlc-d.ev.sel{transform:scale(1.1);outline:2.5px solid #062c35;outline-offset:2px}
+  .rlc-d i{position:absolute;top:-6px;right:-5px;min-width:15px;height:15px;border-radius:99px;background:#062c35;color:#fff;font-size:9px;font-style:normal;display:grid;place-items:center;border:1.5px solid #fff;z-index:1}
+  .rlc-box.mini .rlc-d{height:30px}
+  .rlc-dica{margin:6px 0 0;font-size:10.5px;color:var(--muted);text-align:center}
+  .rlc-mes{display:flex;align-items:center;gap:4px;margin:6px auto 0;border:0;background:none;font:800 11px inherit;font-family:inherit;color:var(--teal);cursor:pointer}
+  .rlc-mes svg{width:13px;height:13px}
+  .rlc-d:focus-visible,.rlc-nav button:focus-visible,.rlc-hero:focus-visible,.rlc-it:focus-visible,.rlc-mes:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .rlc-sel{margin-top:10px;display:flex;flex-direction:column;gap:6px;animation:rlcIn .2s ease-out}
+  @keyframes rlcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .rlc-sel small{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--muted)}
+  .rlc-it{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-left:3px solid var(--tc);border-radius:10px;background:#fbfcfc;padding:7px 9px;cursor:pointer;font:inherit;color:inherit}
+  .rlc-it:hover{background:#fff;box-shadow:0 3px 10px rgba(13,37,48,.08)}
+  .rlc-it em{display:block;font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--tc)}
+  .rlc-it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3}
+  @media (prefers-reduced-motion:reduce){.rlc-pulse,.rlc-sel{animation:none}.rlc-d.ev{transition:none}.rlc-d.ev:hover,.rlc-d.ev.sel{transform:none}}
+  .rlc-hero.past{background:linear-gradient(135deg,#56656b,#2b3a40);box-shadow:0 6px 16px #2b3a4033}
+  .rlc-hero.past .rlc-pulse{display:none}
 
 /* ===== Guardião do Simples + Travessia (prefixos gs- e tv-) ===== */
 .gt-row{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:18px 0}
@@ -1561,6 +1677,68 @@
 /* Fase 2 sem a fila; Fase 3 em implementação */
 .tv-f2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
 .tv-soon{font-size:10px;font-weight:800;color:#7a5a00;background:#fff1dc;border-radius:99px;padding:1px 7px;margin-left:4px;text-transform:none;letter-spacing:0}
+
+/* Travessia · Essential: lista das empresas bloqueada (Insight ou superior) */
+.tv-lockl{position:relative;border:1.5px dashed #d9cdb8;border-radius:14px;background:#fffcf6;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.tv-lockl-h{display:flex;gap:12px;align-items:flex-start}
+.tv-lockl-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#062c35;color:#fff;flex:none}
+.tv-lockl-h b{display:block;font-size:15px;color:#062c35}
+.tv-lockl-h span{font-size:12.5px;color:#6b7c82}
+.tv-lockl-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tv-lockl-n div{background:#fff;border:1px solid #eee4d4;border-radius:10px;padding:8px 10px}
+.tv-lockl-n b{display:block;font-size:22px;line-height:1}
+.tv-lockl-n span{font-size:11.5px;color:#6b7c82}
+.tv-lockl-sk{display:flex;flex-direction:column;gap:8px;filter:blur(1.5px);opacity:.55}
+.tv-lockl-sk div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 50px;gap:12px;align-items:center}
+.tv-lockl-sk i{display:block;height:10px;border-radius:99px;background:#d8dfe1}
+.tv-lockl-sk div i:first-child{height:12px}
+.tv-lockl .sn-btn{align-self:flex-start}
+@media(max-width:700px){.tv-lockl-n{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Fase 2 como cenário (sem contagem enquanto não houver data oficial) */
+.tv-cen{border:1.5px dashed #c9d4d8;border-radius:14px;padding:14px 16px;background:#f7f9f9}
+.tv-cen-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#56656b;background:#eceff0;border-radius:99px;padding:3px 9px;margin-bottom:8px}
+.tv-cen b{display:block;font-size:22px;color:#062c35}
+.tv-cen span:not(.tv-cen-tag){font-size:13.5px;color:#2b3a40}
+.tv-tl-cen div{grid-template-columns:120px minmax(0,1fr)}
+.tv-tl-cen div:before{background:#c9d4d8 !important;box-shadow:none !important}
+.tv-q{font-size:11px;font-weight:700;color:#7a8a90;font-style:italic}
+.tv-tl-cen div{align-items:baseline}
+
+/* ---- Guardião: Pendentes × Tratadas ou sem risco ---- */
+.gs-vis button{display:inline-flex;align-items:center;gap:6px}
+.gs-cnt{font-size:11px;font-weight:800;min-width:20px;padding:1px 7px;border-radius:99px;background:#e9eef0;color:#56656b;text-align:center}
+.gs-cnt.p{background:#fde4e8;color:#c0163f}
+.gs-tabs.n2{grid-template-columns:repeat(2,minmax(0,260px))}
+.gs-tabs.n3{grid-template-columns:repeat(3,minmax(0,260px))}
+.gs-head.pend,.gs-row.pend{grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px 104px 300px}
+.gs-head.trat,.gs-row.trat{grid-template-columns:minmax(0,190px) minmax(0,1fr) 104px 290px}
+.gs-acao{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.gs-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.gs-qa{font:600 12px inherit;font-family:inherit;padding:5px 9px;border-radius:7px;border:1px solid #d7dfe2;background:#fff;color:#2b3a40;cursor:pointer;white-space:nowrap}
+.gs-qa:hover{filter:brightness(.97)}
+.gs-qa:focus-visible,.gs-undo:focus-visible,.gs-grp:focus-visible{outline:2px solid #0b7a74;outline-offset:2px}
+.gs-qa.conf{background:#eaf7f1;border-color:#9fd8bf;color:#0d7a52}
+.gs-qa.avis{background:#eaf2fb;border-color:#a9c7ea;color:#24589a}
+.gs-mot{align-items:center}
+.gs-mot small{width:100%;text-align:right;font-size:11px;color:#6b7c82;font-weight:600}
+.gs-qa.x{border-color:transparent;background:none;color:#6b7c82}
+.gs-st{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1}
+.gs-st small{font-size:11px;color:#6b7c82}
+.gs-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-tag.avis{background:#e3effc;color:#24589a}
+.gs-tag.conf{background:#fff1d6;color:#8a5600}
+.gs-tag.desc{background:#eceff0;color:#56656b}
+.gs-undo{font:600 12px inherit;font-family:inherit;background:none;border:0;color:#56656b;cursor:pointer;white-space:nowrap;padding:4px}
+.gs-undo:hover{color:#062c35;text-decoration:underline}
+.gs-none{font-size:12px;color:#93a1a6;width:100%}
+.gs-grp{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:700 12.5px inherit;font-family:inherit;color:#2b3a40;background:#f4f6f7;border:0;border-top:1px solid #e6ebed;padding:8px 10px;cursor:pointer}
+.gs-chev{display:inline-block;width:12px;color:#6b7c82}
+@media(max-width:1100px){.gs-head.pend,.gs-row.pend,.gs-head.trat,.gs-row.trat{grid-template-columns:minmax(0,1fr) 96px;row-gap:6px}
+ .gs-head .gs-scale,.gs-row .gs-duo{grid-column:1/-1}.gs-head.pend .gs-num:first-of-type,.gs-row.pend .gs-num:first-of-type{display:none}
+ .gs-acao{grid-column:1/-1;justify-content:flex-start}.gs-head>span:last-child{display:none}}
+
+.gs-head .gs-num{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2482,43 +2660,43 @@ const ICO = {
 
 /* ---------- Dados simulados da carteira (ref. mockups) ---------- */
 const COMPANIES = [
-  {name:"Empresa Alfa Comércio Ltda.",        cnpj:"12.345.678/0001-90", regime:"Simples Nacional", docs:4980,  pend:200,  regularidade:96, sector:"Comércio varejista"},
-  {name:"Empresa Beta Indústria S.A.",        cnpj:"98.765.432/0001-11", regime:"Lucro Real",       docs:12430, pend:1480, regularidade:88, sector:"Indústria de alimentos"},
-  {name:"Empresa Gama Distribuidora Ltda.",   cnpj:"45.678.901/0001-22", regime:"Lucro Presumido",  docs:7360,  pend:660,  regularidade:91, sector:"Atacado e distribuição"},
-  {name:"Empresa Delta Serviços Eireli",      cnpj:"34.567.890/0001-33", regime:"Simples Nacional", docs:3920,  pend:120,  regularidade:97, sector:"Prestação de serviços"},
-  {name:"Empresa Épsilon Transportes Ltda.",  cnpj:"23.456.789/0001-44", regime:"Lucro Real",       docs:6840,  pend:1440, regularidade:85, sector:"Transporte rodoviário de cargas"},
-  {name:"Empresa Zeta Alimentos Ltda.",       cnpj:"56.789.012/0001-55", regime:"Lucro Presumido",  docs:5210,  pend:410,  regularidade:92, sector:"Indústria de alimentos"},
-  {name:"Empresa Eta Tech Soluções S.A.",     cnpj:"67.890.123/0001-66", regime:"Lucro Real",       docs:8930,  pend:980,  regularidade:89, sector:"Serviços de tecnologia"},
-  {name:"Empresa Theta Cosméticos Ltda.",     cnpj:"78.901.234/0001-77", regime:"Simples Nacional", docs:2740,  pend:85,   regularidade:97, sector:"Comércio varejista"}
+  {name:"Empresa Alfa Comércio Ltda.",        cnpj:"12.345.678/0001-95", regime:"Simples Nacional", docs:4980,  pend:200,  regularidade:96, sector:"Comércio varejista"},
+  {name:"Empresa Beta Indústria S.A.",        cnpj:"98.765.432/0001-98", regime:"Lucro Real",       docs:12430, pend:1480, regularidade:88, sector:"Indústria de alimentos"},
+  {name:"Empresa Gama Distribuidora Ltda.",   cnpj:"45.678.901/0001-75", regime:"Lucro Presumido",  docs:7360,  pend:660,  regularidade:91, sector:"Atacado e distribuição"},
+  {name:"Empresa Delta Serviços Ltda.",      cnpj:"34.567.890/0001-30", regime:"Simples Nacional", docs:3920,  pend:120,  regularidade:97, sector:"Prestação de serviços"},
+  {name:"Empresa Épsilon Transportes Ltda.",  cnpj:"23.456.789/0001-95", regime:"Lucro Real",       docs:6840,  pend:1440, regularidade:85, sector:"Transporte rodoviário de cargas"},
+  {name:"Empresa Zeta Alimentos Ltda.",       cnpj:"56.789.012/0001-00", regime:"Lucro Presumido",  docs:5210,  pend:410,  regularidade:92, sector:"Indústria de alimentos"},
+  {name:"Empresa Eta Tech Soluções S.A.",     cnpj:"67.890.123/0001-16", regime:"Lucro Real",       docs:8930,  pend:980,  regularidade:89, sector:"Serviços de tecnologia"},
+  {name:"Empresa Theta Cosméticos Ltda.",     cnpj:"78.901.234/0001-05", regime:"Simples Nacional", docs:2740,  pend:85,   regularidade:97, sector:"Comércio varejista"}
 ];
 
 /* Prioridades ordenadas pela metodologia: criticidade × impacto × prazo × evidência × responsabilidade */
 const PRIORITIES = [
-  {id:"p1", company:"Empresa Alfa", full:"Empresa Alfa Comércio Ltda.", cnpj:"12.345.678/0001-90", dim:"inteligencia",
+  {id:"p1", company:"Empresa Alfa", full:"Empresa Alfa Comércio Ltda.", cnpj:"12.345.678/0001-95", dim:"inteligencia",
    desc:"Vendas declaradas com ST sem ICMS-ST retido na compra (CFOP 5.405 — R$ 48.500)",
    enc:"Conferir a ST na entrada e retificar o PGDAS-D com o contador", nivel:"Crítica", cor:"#e02b2b", badge:"b-crit",
    prazo:"Vence em 2 dias", resp:"Contador responsável", evidencia:"14 XMLs divergentes",
    score:{Criticidade:10, Impacto:9, Prazo:9, Evidência:8, Responsabilidade:7},
    steps:["Conferir as 14 NF-e de entrada dos produtos vendidos com CFOP 5.405 e o ICMS-ST retido.","Confirmar com o cliente se houve erro de cadastro ou de operação.","Corrigir no Argos ou com o cliente — o Ritual confirma na próxima leitura dos XMLs."]},
-  {id:"p2", company:"Empresa Beta", full:"Empresa Beta Indústria S.A.", cnpj:"98.765.432/0001-11", dim:"impacto",
+  {id:"p2", company:"Empresa Beta", full:"Empresa Beta Indústria S.A.", cnpj:"98.765.432/0001-98", dim:"impacto",
    desc:"Produtos vendidos com margem indicativa negativa (NF-e de entrada × saída)",
    enc:"Analisar custos e política de preços", nivel:"Alta", cor:"#f58a0a", badge:"b-alta",
    prazo:"Revisão esta semana", resp:"Sócio-contador", evidencia:"NF-e de entrada × saída por produto",
    score:{Criticidade:7, Impacto:10, Prazo:6, Evidência:9, Responsabilidade:8},
    steps:["Abrir no Impacto Econômico os produtos com margem indicativa negativa e a memória de cálculo de cada um.","Cruzar custo de aquisição, tributos e preço de venda atuais.","Levar proposta de ajuste de preços à reunião com o cliente."]},
-  {id:"p3", company:"Empresa Gama", full:"Empresa Gama Distribuidora Ltda.", cnpj:"45.678.901/0001-22", dim:"docs",
-   desc:"Quebra na sequência de notas fiscais (4 falhas nas buscas)",
+  {id:"p3", company:"Empresa Gama", full:"Empresa Gama Distribuidora Ltda.", cnpj:"45.678.901/0001-75", dim:"docs",
+   desc:"Falha nas buscas e quebra na sequência de NF-e (8.412 → 8.417)",
    enc:"Verificar XMLs faltantes e SEFAZ", nivel:"Alta", cor:"#f58a0a", badge:"b-alta",
    prazo:"Verificar hoje", resp:"Equipe fiscal", evidencia:"Sequência 8.412 → 8.417",
    score:{Criticidade:8, Impacto:7, Prazo:8, Evidência:10, Responsabilidade:9},
    steps:["Comparar a numeração esperada com os XMLs recebidos no mês.","Consultar inutilizações e notas em contingência na SEFAZ.","Solicitar os documentos faltantes ao cliente/emissor."]},
-  {id:"p4", company:"Empresa Épsilon", full:"Empresa Épsilon Transportes Ltda.", cnpj:"23.456.789/0001-44", dim:"dna",
+  {id:"p4", company:"Empresa Épsilon", full:"Empresa Épsilon Transportes Ltda.", cnpj:"23.456.789/0001-95", dim:"dna",
    desc:"Alteração relevante no perfil fiscal: predomínio de CT-e com ST",
-   enc:"Investigar padrão com ST em 96 empresas", nivel:"Moderada", cor:"#e6b800", badge:"b-mod",
+   enc:"Investigar a mudança para CT-e com ST", nivel:"Moderada", cor:"#e6b800", badge:"b-mod",
    prazo:"Revisar no mês", resp:"Analista fiscal", evidencia:"Padrão mudou em 30 dias",
    score:{Criticidade:5, Impacto:6, Prazo:5, Evidência:7, Responsabilidade:6},
    steps:["Comparar o perfil atual com os últimos 3 meses de operações.","Validar se a mudança decorre de novo contrato ou erro de cadastro.","Documentar a justificativa no DNA Fiscal da empresa."]},
-  {id:"p5", company:"Empresa Delta", full:"Empresa Delta Serviços Eireli", cnpj:"34.567.890/0001-33", dim:"docs",
+  {id:"p5", company:"Empresa Delta", full:"Empresa Delta Serviços Ltda.", cnpj:"34.567.890/0001-30", dim:"docs",
    desc:"Integridade documental em 97% — 120 pendências em NFS-e",
    enc:"Cobrar NFS-e faltantes do prestador", nivel:"Moderada", cor:"#e6b800", badge:"b-mod",
    prazo:"Até o dia 15", resp:"Equipe fiscal", evidencia:"120 documentos pendentes",
@@ -2526,6 +2704,12 @@ const PRIORITIES = [
    steps:["Gerar a lista de NFS-e pendentes por competência.","Enviar solicitação padronizada ao prestador de serviços.","Acompanhar o recebimento até a regularidade voltar a 100%."]}
 ];
 
+/* Coerência: nome curto igual ao das demais telas ("Alfa Comércio", não "Empresa Alfa", que existe em vários ramos)
+   e CNPJ lido do cadastro. */
+function cohPrioSync(){
+  PRIORITIES.forEach(p=>{ const c=DOC_ALL.find(x=>x.name===p.full); if(!c) return;
+    p.cnpj=c.cnpj; p.company=c.name.replace(/^Empresa\s+/,"").replace(/\s+(Ltda\.?|S\.A\.|ME|EPP)$/,""); });
+}
 /* Evolução das pendências — séries por período selecionável */
 const EVO = {
   "4w": {labels:["Sem. 1","Sem. 2","Sem. 3","Sem. 4"], crit:[17,14,11,8],  altas:[34,28,22,17]},
@@ -2562,11 +2746,11 @@ function renderGreeting(){
   /* última atualização efetiva simulada: hoje 07h30 (referência) — refresh atualiza para o instante real */
   $("#updatedAt").textContent = "07h30";
   if (PLAN === "essential")
-    $("#greetingMsg").innerHTML = "A integridade dos documentos da sua carteira em uma visão estratégica. Comece pelas <b>4 falhas nas buscas</b>: elas podem esconder notas que ainda não chegaram.";
+    $("#greetingMsg").innerHTML = `A integridade dos documentos da sua carteira em uma visão estratégica. Comece pelas <b>${CART.falhas} falhas nas buscas</b>: elas podem esconder notas que ainda não chegaram.`;
   else if (PLAN === "prime")
-    $("#greetingMsg").innerHTML = "O cenário das suas empresas cruzando <b>XMLs, Apuração Assistida, RAD e Split Payment</b>. Comece pelas <b>8 empresas</b> que pedem ação hoje.";
+    $("#greetingMsg").innerHTML = `O cenário das suas empresas cruzando <b>XMLs, Apuração Assistida, RAD e Split Payment</b>. Comece pelas <b>${CART.crit} empresas</b> em situação crítica e depois confira o dinheiro na mesa: <b>${impMil(IMPK().opo)}</b> em potencial identificado.`;
   else
-    $("#greetingMsg").innerHTML = "O cenário das suas empresas em uma visão estratégica. Comece pelas <b>8 empresas</b> que pedem ação hoje e depois confira o dinheiro na mesa: <b>R$ 209 mil</b> em potencial identificado.";
+    $("#greetingMsg").innerHTML = `O cenário das suas empresas em uma visão estratégica. Comece pelas <b>${CART.crit} empresas</b> em situação crítica e depois confira o dinheiro na mesa: <b>${impMil(IMPK().opo)}</b> em potencial identificado.`;
 }
 $("#refreshBtn").addEventListener("click", function(){
   this.classList.add("spin");
@@ -2581,18 +2765,19 @@ $("#refreshBtn").addEventListener("click", function(){
 
 /* ---------- KPIs estratégicos (por plano) ---------- */
 function renderKpis(){
+  try{ cohPrioSync(); }catch(e){}
   const wrap = $("#kpiStrip");
   let items;
   if (PLAN === "essential") items = [
     {icon:ICO.building, num:"120",    lbl:"Empresas monitoradas",        sub:"com documentos no período",        act:"empresas"},
-    {icon:ICO.file,     num:"3.900",  lbl:"Pendências documentais",      sub:"8% de 48.720 documentos",          act:"docsPend"},
-    {icon:ICO.alert,    num:"4",      lbl:"Falhas nas buscas",           sub:"sequências a verificar",           act:"falhas"},
-    {icon:ICO.check,    num:"92%",    lbl:"Regularidade documental",     sub:"44.820 sem alertas",               act:"regularidade"}
+    {icon:ICO.file,     num:fmt(CART.pend),  lbl:"Pendências documentais",      sub:`${CART.pendPct}% de ${fmt(CART.docs)} documentos`,          act:"docsPend"},
+    {icon:ICO.alert,    num:String(CART.falhas), lbl:"Falhas nas buscas",       sub:"empresas com captura incompleta",           act:"falhas"},
+    {icon:ICO.check,    num:CART.reg+"%",    lbl:"Regularidade documental",     sub:`${fmt(CART.ok)} sem alertas`,               act:"regularidade"}
   ];
   else items = [
     {icon:ICO.building, num:"120", lbl:"Empresas monitoradas",      sub:"no Ritual Argos",                                        act:"empresas"},
-    {icon:ICO.bell,     num:"32",  lbl:"Novas ocorrências",         sub:"desde o último acesso (ontem 18h42)",                      act:"novas"},
-    {icon:ICO.shield,   num:"8",   lbl:"Atenção imediata",          sub:"criticidade máxima",                                       act:"atencao"},
+    {icon:ICO.bell,     num:String(CART.novas),  lbl:"Novas ocorrências",         sub:"desde o último acesso (ontem 18h42)",                      act:"novas"},
+    {icon:ICO.shield,   num:String(CART.crit),   lbl:"Atenção imediata",          sub:"empresas em situação crítica",                                       act:"atencao"},
     {icon:ICO.bulb,     get num(){return String(IMPK().opoN)},  lbl:"Oportunidades",             sub: PLAN==="prime" ? "XMLs, Apuração Assistida e RAD" : "identificadas nos XMLs", act:"oportunidades"}
   ];
   wrap.innerHTML = items.map(k =>
@@ -2611,11 +2796,11 @@ function barsSVG(heights, color){
     heights.map((h,i)=>`<rect x="${i*(w+gap)}" y="${base-h}" width="${w}" height="${h}" rx="4" fill="${color}" opacity="${0.45+i*0.16}"/>`).join("") + `</svg>`;
 }
 const DIMS = {
-  docs:   {title:"Análise de<br>Documentos", icon:ICO.docCard,  cls:"dim-docs",   big:"4",  cap:"Falhas nas buscas",               cap2:"92% regularidade",
+  docs:   {title:"Análise de<br>Documentos", icon:ICO.docCard,  cls:"dim-docs",   get big(){return String(CART.falhas)},  cap:"Falhas nas buscas",               get cap2(){return CART.reg+"% regularidade"},
            grad:"#0b5f63", waveC:"#12b5a5", chart:()=>barsSVG([14,22,30,42,50],"#2ee6d6")},
-  dna:    {title:"DNA Fiscal",               icon:ICO.dnaCard,  cls:"dim-dna",    big:"12", cap:"Quebras de sequência",            cap2:"mudanças de perfil",
+  dna:    {title:"DNA Fiscal",               icon:ICO.dnaCard,  cls:"dim-dna",    get big(){return String(DNA_CHANGES.length)}, cap:"Alterações de perfil",            cap2:"mudanças de padrão no trimestre",
            grad:"#5b21b6", waveC:"#c026d3", chart:()=>`<svg width="112" height="52" viewBox="0 0 118 52" aria-hidden="true"><defs><linearGradient id="gDNA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e879f9" stop-opacity=".75"/><stop offset="1" stop-color="#e879f9" stop-opacity=".05"/></linearGradient></defs><path d="M4 44 C26 44 34 18 56 26 C78 34 84 12 112 8 L112 52 L4 52 Z" fill="url(#gDNA)"/><path d="M4 44 C26 44 34 18 56 26 C78 34 84 12 112 8" fill="none" stroke="#f0abfc" stroke-width="2.4" stroke-linecap="round"/><circle cx="112" cy="8" r="3.6" fill="#fff"/></svg>`},
-  intel:  {title:"Inteligência<br>Fiscal",    icon:ICO.brainCard,cls:"dim-intel",  big:"8",  cap:"Riscos críticos",                 cap2:"25 alertas ativos",
+  intel:  {title:"Inteligência<br>Fiscal",    icon:ICO.brainCard,cls:"dim-intel",  get big(){return String(CART.crit)},  cap:"Empresas em situação crítica",                 get cap2(){return CART.prio+" em risco alto ou crítico"},
            grad:"#8e1155", waveC:"#ec2a7a", chart:()=>`<svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="24" fill="none" stroke="rgba(255,120,180,.28)" stroke-width="9"/><circle cx="31" cy="31" r="24" fill="none" stroke="#ff5da2" stroke-width="9" stroke-linecap="round" stroke-dasharray="113 151" transform="rotate(118 31 31)"/></svg>`},
   impacto:{title:"Impacto<br>Econômico",     icon:ICO.coinsCard,cls:"dim-impact", get big(){return String(IMPK().opoN)},  cap:"Oportunidades a validar",  get cap2(){return impMil(IMPK().opo)+" em potencial"},
            grad:"#9a5a00", waveC:"#f5a300", chart:()=>barsSVG([16,26,20,38,48],"#ffd166")}
@@ -2624,10 +2809,10 @@ function dimCard(key, wide){
   const d = DIMS[key];
   const badge = "";
   const extra = wide ? `<div class="dim-extra">
-      <span class="chip"><b>92%</b>Regularidade</span>
-      <span class="chip"><b>48.720</b>Documentos analisados</span>
-      <span class="chip"><b>44.820</b>Sem alertas</span>
-      <span class="chip"><b>3.900</b>Com pendências (8%)</span>
+      <span class="chip"><b>${CART.reg}%</b>Regularidade</span>
+      <span class="chip"><b>${fmt(CART.docs)}</b>Documentos analisados</span>
+      <span class="chip"><b>${fmt(CART.ok)}</b>Sem alertas</span>
+      <span class="chip"><b>${fmt(CART.pend)}</b>Com pendências (${CART.pendPct}%)</span>
     </div>` : "";
   return `<button class="dim ${d.cls} ${wide?"dim-wide":""}" data-dim="${key}" aria-label="Abrir painel ${d.title.replace(/<br>/g," ")}">
     ${badge}${wave(d.waveC)}
@@ -2816,6 +3001,26 @@ function companyRow(c, extra){
     <span class="meta">CNPJ ${c.cnpj} · ${c.regime} · ${c.sector}</span></span></div>`;
 }
 
+/* ---------- Novas ocorrências desde o último acesso (ontem 18h42): lista real das quatro dimensões ---------- */
+let _novas = null;
+function ritualNovas(){
+  if (_novas) return _novas;
+  const L=[], hora=i=>{ const m=[[7,12],[6,58],[6,47],[6,31],[6,15],[5,52],[5,40],[5,21],[5,5],[4,48],[4,31],[3,10],[2,44],[1,20],[0,35],[23,58],[22,40],[21,15],[20,30],[19,55],[19,22],[19,5],[18,58],[18,51],[18,47]][i%25];
+    return (m[0]>=18?"ontem, ":"hoje, ")+String(m[0]).padStart(2,"0")+"h"+String(m[1]).padStart(2,"0"); };
+  const NV={critico:["Crítica",0],alto:["Alta",1],moderado:["Moderada",2],baixo:["Baixa",3]};
+  INTEL_OCC.filter(o=>o.month==="mar27").forEach(o=>L.push({co:DOC_ALL[o.companyIdx].name, de:o.title, dim:"Inteligência Fiscal", n:NV[o.level][0], r:NV[o.level][1]}));
+  DOC_ALL.forEach(c=>{
+    if (c.falhaBusca) L.push({co:c.name, de:"Falha nas buscas: captura de documentos incompleta", dim:"Análise de Documentos", n:"Alta", r:1});
+    if (c.quebra) L.push({co:c.name, de:"Quebra na sequência de numeração das notas", dim:"Análise de Documentos", n:"Alta", r:1});
+    if (c.falhaIntegracao) L.push({co:c.name, de:"Falha de integração (Argos Sync / ERP)", dim:"Análise de Documentos", n:"Moderada", r:2});
+    if (c.certDias) L.push({co:c.name, de:`Certificado digital vence em ${c.certDias} dias`, dim:"Análise de Documentos", n:"Moderada", r:2});
+  });
+  DNA_CHANGES.forEach(x=>L.push({co:"Carteira", de:x.title, dim:"DNA Fiscal", n:"Moderada", r:2}));
+  IMP_OCC.filter(o=>o.semana===12).forEach(o=>L.push({co:DOC_ALL[o.companyIdx].name, de:o.title, dim:"Impacto Econômico", n:o.tipo==="exposicao"?"Alta":"Baixa", r:o.tipo==="exposicao"?1:3}));
+  L.sort((a,b)=>a.r-b.r); L.forEach((x,i)=>x.qd=hora(i));
+  return (_novas=L);
+}
+
 /* ---------- Ações dos KPIs / jornada ---------- */
 function openKpi(act){
   if (act==="docsPend"||act==="falhas"||act==="regularidade"){ openDocsPanel(act==="falhas"?"falhas":undefined); return; }
@@ -2827,16 +3032,13 @@ function openKpi(act){
       `<div class="empty-note" style="margin-top:14px">E outras 112 empresas seguem a mesma regra de monitoramento — a lista completa está no painel <b>Análise de Documentos</b> (menu Inteligência Empresarial).</div>`});
   }
   else if (act === "novas"){
-    const items = [
-      ["Empresa Alfa Comércio Ltda.","Vendas com CFOP de ST sem ICMS-ST retido na compra","hoje, 07h12"],
-      ["Empresa Beta Indústria S.A.","Margem de contribuição reduzida em 4,2 p.p.","hoje, 06h58"],
-      ["Empresa Gama Distribuidora Ltda.","Quebra na sequência de notas fiscais detectada","hoje, 06h47"],
-      ["Empresa Épsilon Transportes Ltda.","Mudança de perfil fiscal em CT-e com ST","ontem, 18h37"],
-      ["Empresa Zeta Alimentos Ltda.","120 NFS-e pendentes de recebimento","ontem, 18h20"]
-    ];
-    openDrawer({icon:ICO.bell, bg:"#fdefd9", title:"Novas ocorrências", sub:"32 ocorrências identificadas desde o último acesso (ontem, 18h42). Exibindo as mais recentes e relevantes:",
-      html: items.map((it,i)=>`<div class="d-item"><span class="info"><span class="co">${it[0]}</span><span class="de">${it[1]}</span><span class="meta">${it[2]}</span></span><span class="badge ${i===0?"b-crit":i<3?"b-alta":"b-mod"}">${i===0?"Crítica":i<3?"Alta":"Moderada"}</span></div>`).join("") +
-      `<div class="empty-note" style="margin-top:14px">As demais 27 ocorrências estão distribuídas entre Análise de Documentos, DNA Fiscal, Inteligência Fiscal e Impacto Econômico.</div>`});
+    const L = ritualNovas(), top = L.slice(0,5), cnt = {};
+    L.slice(5).forEach(x=>cnt[x.dim]=(cnt[x.dim]||0)+1);
+    const resto = Object.entries(cnt).map(([d,n])=>`${n} em ${d}`).join(", ");
+    const bd = {"Crítica":"b-crit","Alta":"b-alta","Moderada":"b-mod","Baixa":"b-baixa"};
+    openDrawer({icon:ICO.bell, bg:"#fdefd9", title:"Novas ocorrências", sub:`${L.length} ocorrências identificadas desde o último acesso (ontem, 18h42). Exibindo as mais relevantes:`,
+      html: top.map(it=>`<div class="d-item"><span class="info"><span class="co">${it.co}</span><span class="de">${it.de}</span><span class="meta">${it.dim} · ${it.qd}</span></span><span class="badge ${bd[it.n]}">${it.n}</span></div>`).join("") +
+      (L.length>5?`<div class="empty-note" style="margin-top:14px">As demais ${L.length-5} ocorrências: ${resto}.</div>`:"")});
   }
   else if (act === "atencao"){
     openDrawer({icon:ICO.shield, bg:"#fde3e3", title:"Atenção imediata", sub:"8 empresas em criticidade máxima — trate estas primeiro, nesta ordem:",
@@ -2877,17 +3079,17 @@ function openDimension(key){
   const d = DIMS[key];
   const conf = {
     docs:{bg:"linear-gradient(135deg,#07333d,#0e9484)", sub:"Conformidade e consistência dos documentos fiscais da sua carteira.",
-      stats:[["92%","Regularidade"],["48.720","Documentos analisados"],["4","Falhas nas buscas"]],
+      stats:[[CART.reg+"%","Regularidade"],[fmt(CART.docs),"Documentos analisados"],[String(CART.falhas),"Falhas nas buscas"]],
       rows: COMPANIES.slice(0,5).map(c=>companyRow(c,`${fmt(c.docs)} documentos · ${fmt(c.pend)} pendências · regularidade de ${c.regularidade}%`)).join("")},
     dna:{bg:"linear-gradient(135deg,#2c0a52,#8b2fd6)", sub:"Perfil fiscal, padrões das operações e alterações relevantes (quebras de sequência).",
-      stats:[["186,5 mil","Documentos fiscais"],["R$ 41,7 mi","Valor das operações"],["12","Quebras de sequência"]],
+      stats:[[cohMil(DNA_PERIODS.tri.docs),"Documentos fiscais"],[cohMi(DNA_PERIODS.tri.valor),"Valor das operações"],[String(DNA_CHANGES.length),"Alterações de perfil"]],
       rows: [["Empresa Gama Distribuidora","Quebra na sequência de NF-e (8.412 → 8.417)","b-alta","Alta"],
              ["Empresa Beta Indústria","Padrão de compra com ST alterado em 30 dias","b-mod","Moderada"],
              ["Empresa Épsilon Transportes","Predomínio de CT-e com ST acima do perfil","b-mod","Moderada"],
              ["Empresa Zeta Alimentos","Novo CFOP predominante nas vendas","b-baixa","Regular"]]
         .map(r=>`<div class="d-item"><span class="info"><span class="co">${r[0]}</span><span class="de">${r[1]}</span></span><span class="badge ${r[2]}">${r[3]}</span></div>`).join("")},
     intel:{bg:"linear-gradient(135deg,#3d0a26,#c2186b)", sub:"Riscos, alertas e oportunidades tributárias priorizadas da carteira.",
-      stats:[["25","Alertas ativos"],["8","Prioridade máxima"],["120","Empresas monitoradas"]],
+      stats:[[String(CART.prio),"Em risco alto ou crítico"],[String(CART.crit),"Em situação crítica"],["120","Empresas monitoradas"]],
       rows: PRIORITIES.map(prioRow).join("")},
     impacto:{bg:"linear-gradient(135deg,#4a2400,#d98a00)", sub:"Custos, margens, preços e tributos com foco em oportunidades de resultado.",
       stats:[[impMil(IMPK().opo),"Potencial identificado"],[impMil(IMPK().exp),"Exposição estimada"],[String(IMPK().margEmp),"Empresas com margens a revisar"]],
@@ -3217,18 +3419,17 @@ function reportContent(id){
   const pf = primeFacts();
   const isPrime = PLAN==="prime" && pf.ok;
   const riskRows = [
-    {n:"Crítico", v:8, lbl:"8 empresas", c:"#e02b2b"}, {n:"Alto", v:17, lbl:"17 empresas", c:"#f58a0a"},
-    {n:"Moderado", v:35, lbl:"35 empresas", c:"#e6b800"}, {n:"Baixo", v:54, lbl:"54 empresas", c:"#149a6c"},
-    {n:"Não analisada", v:6, lbl:"6 empresas", c:"#b8c4c9"}];
+    ["Crítico","critico","#e02b2b"],["Alto","alto","#f58a0a"],["Moderado","moderado","#e6b800"],["Baixo","baixo","#149a6c"],["Não analisada","nao","#b8c4c9"]]
+    .map(([n,k,c])=>({n, v:INTEL_SNAPSHOTS.mar27[k], lbl:INTEL_SNAPSHOTS.mar27[k]+" empresas", c}));
   if (id==="docs") return {
     accent:"#0b5f63",
-    headline:"<b>92%</b> dos 48.720 documentos de fevereiro passaram em todas as verificações. As pendências se concentram em poucas empresas — e <b>4 quebras de sequência</b> podem esconder notas que ainda não chegaram.",
+    headline:`<b>${CART.reg}%</b> dos ${fmt(CART.docs)} documentos de fevereiro passaram em todas as verificações. As pendências se concentram em poucas empresas — e <b>${CART.quebras} quebras de sequência</b> e <b>${CART.falhas} falhas nas buscas</b> podem esconder notas que ainda não chegaram.`,
     contexto:[`O Argos confere se cada documento fiscal da carteira (NF-e, NFS-e e CT-e) <b>chegou</b>, está <b>íntegro</b> e é <b>coerente</b> com os demais. É a base de tudo: um documento que falta é uma receita, um crédito ou um imposto que fica fora da apuração.`,
       `Este relatório responde se a carteira está com a “matéria-prima” fiscal em ordem e onde estão os buracos.`],
-    stats:[{v:"48.720",k:"documentos verificados em Fev/2027",nat:"doc"},{v:"92%",k:"sem nenhuma pendência (44.820)",nat:"doc",c:"#0d7a52"},
-           {v:"3.900",k:"documentos com alguma pendência",nat:"doc",c:"#b45f00"},{v:"4",k:"quebras na numeração das notas",nat:"ind",c:"#c22020"}],
+    stats:[{v:fmt(CART.docs),k:"documentos verificados em Fev/2027",nat:"doc"},{v:CART.reg+"%",k:`sem nenhuma pendência (${fmt(CART.ok)})`,nat:"doc",c:"#0d7a52"},
+           {v:fmt(CART.pend),k:"documentos com alguma pendência",nat:"doc",c:"#b45f00"},{v:String(CART.quebras),k:"quebras na numeração das notas",nat:"ind",c:"#c22020"}],
     chart:hBars(COMPANIES.slice().sort((a,b)=>a.regularidade-b.regularidade).map(c=>({n:c.name.replace(/ (Ltda\.|S\.A\.|Eireli)$/,""), v:c.regularidade, lbl:c.regularidade+"%", c:c.regularidade<90?"#f58a0a":"#0e9484"})),
-      {title:"Regularidade documental por empresa", sub:"% de documentos sem pendência · Fev/2027 · empresas em destaque · linha = média da carteira (92%)", max:100, ref:92, refLbl:"Média da carteira: 92%",
+      {title:"Regularidade documental por empresa", sub:`% de documentos sem pendência · Fev/2027 · empresas em destaque · linha = média da carteira (${CART.reg}%)`, max:100, ref:CART.reg, refLbl:`Média da carteira: ${CART.reg}%`,
        note:"Laranja: abaixo de 90%. Regularidade alta não significa ausência de risco — só cobre os documentos que chegaram ao Argos."}),
     mean:[`<b>A carteira está saudável no geral</b>, mas a média esconde diferenças: Épsilon (85%) e Beta (88%) estão claramente abaixo das demais.`,
       `<b>A Empresa Gama tem um buraco na numeração</b> (notas 8.412 a 8.417). Pode ser nota cancelada, inutilizada ou não recebida — até ser esclarecido, a apuração dela está incompleta.`,
@@ -3242,32 +3443,32 @@ function reportContent(id){
   };
   if (id==="exec") return {
     accent:"#025159",
-    headline:`Das <b>120 empresas</b>, <b>8 pedem ação imediata</b>. Há <b>${impMil(IMPK().opo)} em oportunidades estimadas</b> e, separadamente, <b>${impMil(IMPK().exp)} em exposição a investigar</b> — dois números de natureza diferente, que não se compensam.`
+    headline:`Das <b>120 empresas</b>, <b>${CART.crit} pedem ação imediata</b>. Há <b>${impMil(IMPK().opo)} em oportunidades estimadas</b> e, separadamente, <b>${impMil(IMPK().exp)} em exposição a investigar</b> — dois números de natureza diferente, que não se compensam.`
       + (isPrime?` Na Reforma, <b>${pf.nIssues} divergências de CBS</b> entre XMLs e Apuração Assistida pedem conferência.`:""),
     contexto:[`Este é o retrato da carteira em uma página, reunindo as quatro dimensões do Ritual: a qualidade dos documentos, o perfil fiscal das empresas, os riscos tributários e o impacto econômico.`,
       `Serve para decidir <b>onde colocar a energia da equipe</b> nos próximos dias e para conversar com sócios sobre o estado da carteira.`],
-    stats:[{v:"120",k:"empresas monitoradas no Ritual",nat:"doc"},{v:"8",k:"empresas em situação crítica",nat:"ind",c:"#c22020"},
+    stats:[{v:"120",k:"empresas monitoradas no Ritual",nat:"doc"},{v:String(CART.crit),k:"empresas em situação crítica",nat:"ind",c:"#c22020"},
            {v:impMil(IMPK().opo),k:"em oportunidades identificadas",nat:"opo",c:"#0d7a52"},{v:impMil(IMPK().exp),k:"em exposição a investigar",nat:"est",c:"#b45f00"}],
     chart:hBars(riskRows,{title:"Empresas por nível de risco tributário", sub:"Quantidade de empresas · últimos 3 meses · total de 120", max:60,
       note:"“Não analisada” significa sem dados suficientes no período — não significa sem risco."}),
-    mean:[`<b>Documentos:</b> 92% de regularidade. A base está boa, com 4 quebras de sequência a esclarecer.`,
+    mean:[`<b>Documentos:</b> ${CART.reg}% de regularidade. A base está boa, com ${CART.quebras} quebras de sequência e ${CART.falhas} falhas nas buscas a esclarecer.`,
       `<b>Perfil fiscal:</b> três mudanças de padrão no trimestre (vendas com ST, CST 60 em compras e concentração em um NCM) — descrevem a carteira, não são erros em si.`,
-      `<b>Riscos:</b> 25 empresas em nível crítico ou alto. O caso mais urgente é a Empresa Alfa, com R$ 48.500 de ICMS-ST possivelmente não recolhido.`,
+      `<b>Riscos:</b> ${CART.prio} empresas em nível crítico ou alto. O caso mais urgente é a Alfa Comércio, com R$ 48.500 de ICMS-ST possivelmente não recolhido.`,
       `<b>Dinheiro:</b> ${impMil(IMPK().creditos)} das oportunidades estão em créditos tributários, que só viram dinheiro depois de validados.`]
       .concat(isPrime?[`<b>Reforma (Prime):</b> ${pf.nIssues} divergências de CBS somam ${brl(pf.diff)}; ${brl(pf.st.condicionado)} em créditos aguardam quitação via RAD; o Split Payment retém cerca de ${brl(pf.retido)} por mês (estimativa).`]:[]),
     steps:PRIORITIES.slice(0,3).map(p=>({t:`${p.company}: ${p.enc}`, d:p.desc+".", quem:p.resp, prazo:p.prazo})),
-    limits:["Oportunidades e exposições são estimativas de trabalho, sujeitas à validação profissional.","6 empresas não tiveram dados suficientes para análise no período."],
+    limits:["Oportunidades e exposições são estimativas de trabalho, sujeitas à validação profissional.",`${CART.nao} empresas não tiveram dados suficientes para análise no período.`],
     gloss:[["Situação crítica","Combinação de alto impacto, prazo curto e evidência forte, conforme a metodologia de priorização do Ritual."],["Exposição estimada","Valor que pode ser questionado se o indício se confirmar. Não inclui multas e não é prejuízo confirmado."],["Oportunidade","Ganho possível (economia, crédito, margem) identificado nos documentos e ainda não validado."]],
     drill:{lbl:"Voltar ao Ritual Argos", fn:()=>showView("viewDash")}
   };
   if (id==="dna") return {
     accent:"#5b21b6",
-    headline:"A carteira movimentou <b>R$ 41,7 milhões</b> em 3 meses, <b>59,5% em vendas</b>. Três mudanças de padrão merecem conferência antes do fechamento — não por serem erros, mas porque mudam a forma de calcular os impostos.",
+    headline:`A carteira movimentou <b>${cohMi(DNA_PERIODS.tri.valor)}</b> em 3 meses, <b>59,5% em vendas</b>. Três mudanças de padrão merecem conferência antes do fechamento — não por serem erros, mas porque mudam a forma de calcular os impostos.`,
     contexto:["O DNA Fiscal descreve <b>como cada empresa opera</b>: o que vende, o que compra, com quais códigos fiscais e com qual tributação. É o “jeito de ser” fiscal da carteira.",
       "Quando o padrão muda, o cálculo dos tributos precisa acompanhar. Este relatório mostra o perfil atual e o que mudou."],
-    stats:[{v:"120",k:"empresas analisadas",nat:"doc"},{v:"186,5 mil",k:"documentos fiscais no período",nat:"doc"},
-           {v:"R$ 41,7 mi",k:"em operações (sem dupla contagem)",nat:"doc"},{v:"5.420",k:"produtos distintos (NCMs)",nat:"doc"}],
-    chart:hBars([{n:"Vendas",v:24.8,lbl:"R$ 24,8 mi"},{n:"Compras",v:15,lbl:"R$ 15 mi"},{n:"Devoluções",v:.834,lbl:"R$ 834 mil"},{n:"Outras naturezas",v:.601,lbl:"R$ 601 mil"},{n:"Transferências",v:.417,lbl:"R$ 417 mil"}],
+    stats:[{v:"120",k:"empresas analisadas",nat:"doc"},{v:cohMil(DNA_PERIODS.tri.docs),k:"documentos fiscais no período",nat:"doc"},
+           {v:cohMi(DNA_PERIODS.tri.valor),k:"em operações (sem dupla contagem)",nat:"doc"},{v:"5.420",k:"produtos distintos (NCMs)",nat:"doc"}],
+    chart:hBars(DNA_NATURE.slice().sort((a,b)=>b.valor-a.valor).map(x=>{ const v=x.valor*DNA_PERIODS.tri.valor/DNA_MOD.valor; return {n:x.label, v:v/1e6, lbl:v>=1e6?cohMi(v):"R$ "+fmt(Math.round(v/1000))+" mil"}; }),
       {title:"Operações por natureza", sub:"Valor das operações em R$ · últimos 3 meses · 120 empresas", color:"#8b2fd6"}),
     mean:["<b>Mais vendas com substituição tributária:</b> o CFOP 5.405 ganhou 4,1 pontos de participação. Se for mudança real de mix, ótimo; se for cadastro, o imposto pode estar sendo calculado errado.",
       "<b>Compras com CST 60 apareceram em 12 empresas</b> que antes compravam com CST 00. Pode ser novo fornecedor ou erro de classificação — muda o crédito de ICMS.",
@@ -3281,19 +3482,19 @@ function reportContent(id){
   };
   if (id==="intel") return {
     accent:"#a3124f",
-    headline:"<b>25 empresas</b> têm riscos prioritários e <b>8</b> estão no nível crítico. O caso mais urgente é a <b>Empresa Alfa</b>: R$ 48.500 de ICMS-ST possivelmente não recolhido, com prazo de 2 dias.",
+    headline:`<b>${CART.prio} empresas</b> têm riscos prioritários e <b>${CART.crit}</b> estão no nível crítico. O caso mais urgente é a <b>Alfa Comércio</b>: R$ 48.500 de ICMS-ST possivelmente não recolhido, com prazo de 2 dias.`,
     contexto:["A Inteligência Fiscal cruza os documentos com as regras tributárias para encontrar <b>situações que podem virar autuação, perda de crédito ou imposto pago a mais</b>.",
       "Cada situação é um <b>indício</b>: precisa de validação profissional antes de virar conclusão. Este relatório diz o que tratar primeiro e por quê."],
-    stats:[{v:"25",k:"empresas com risco crítico ou alto",nat:"ind",c:"#a3124f"},{v:"8",k:"empresas em situação crítica",nat:"ind",c:"#c22020"},
-           {v:"27",k:"novas ocorrências tributárias no período",nat:"doc"},{v:impMil(IMPK().exp),k:"exposição estimada (sem multas)",nat:"est",c:"#b45f00"}]
+    stats:[{v:String(CART.prio),k:"empresas com risco crítico ou alto",nat:"ind",c:"#a3124f"},{v:String(CART.crit),k:"empresas em situação crítica",nat:"ind",c:"#c22020"},
+           {v:String(INTEL_OCC.filter(o=>["jan27","fev27","mar27"].includes(o.month)).length),k:"ocorrências tributárias nos últimos 3 meses",nat:"doc"},{v:impMil(IMPK().exp),k:"exposição estimada (sem multas)",nat:"est",c:"#b45f00"}]
       .concat(isPrime?[]:[]),
     chart:hBars(riskRows,{title:"Empresas por nível de risco", sub:"Quantidade de empresas · últimos 3 meses · total de 120", max:60, note:"O nível combina criticidade, impacto, prazo, evidência e responsabilidade."}),
     mean:["<b>Crítico</b> não quer dizer “erro confirmado”: quer dizer que, se o indício se confirmar, o efeito é grande e o prazo é curto.",
       `<b>A exposição de ${impMil(IMPK().exp)} é um teto de trabalho</b>, não uma multa. Ela não deve ser somada às oportunidades.`,
-      "<b>A Alfa concentra o maior risco imediato:</b> 14 notas com CFOP incompatível com o crédito aproveitado."]
+      "<b>A Alfa Comércio concentra o maior risco imediato:</b> 14 notas de venda com CFOP 5.405 sem ICMS-ST retido na compra."]
       .concat(isPrime?[`<b>CBS na Reforma (Prime):</b> ${pf.nIssues} divergências entre o Argos e a Apuração Assistida, somando ${brl(pf.diff)} — entram na mesma fila de alertas.`]:[]),
     steps:PRIORITIES.filter(p=>p.nivel!=="Moderada").map(p=>({t:`${p.company}: ${p.enc}`, d:p.steps[0], quem:p.resp, prazo:p.prazo})),
-    limits:["6 empresas não foram analisadas por falta de dados — <b>não significa que estejam sem risco</b>.","Exposição estimada não inclui multas, juros ou encargos."],
+    limits:[`${CART.nao} empresas não foram analisadas por falta de dados — <b>não significa que estejam sem risco</b>.`,"Exposição estimada não inclui multas, juros ou encargos."],
     gloss:[["Indício","Sinal encontrado nos dados que sugere um problema, mas que precisa de conferência."],["Crédito de ICMS","Imposto pago nas compras que a empresa pode abater do imposto das vendas, se a operação permitir."],["Exposição estimada","Quanto pode ser questionado se o indício se confirmar."]],
     drill:{lbl:"Abrir Inteligência Fiscal", fn:()=>openIntelPanel()}
   };
@@ -3905,17 +4106,17 @@ function iaraSay(text, me){
 function iaraAnswer(q){
   const t = q.toLowerCase();
   if (t.includes("primeiro") || t.includes("começar") || t.includes("hoje"))
-    return `Comece pela <b>Empresa Alfa</b>: é a única prioridade <b>crítica</b> do dia (vendas com ST sem ICMS-ST na compra, R$ 48.500 em jogo, prazo em 2 dias). Depois, trate as duas <b>altas</b> — Beta (margens) e Gama (sequência de notas). Toque em qualquer prioridade na tela para abrir o encaminhamento completo.`;
+    return `Comece pela <b>${CART.prios[0].company}</b> (${CART.prios[0].nivel.toLowerCase()}): ${CART.prios[0].desc}. Depois: ${CART.prios.slice(1).map(p=>`<b>${p.company}</b> (${p.nivel.toLowerCase()})`).join(", ")}. Toque em qualquer prioridade na tela para abrir o encaminhamento completo.`;
   if (t.includes("falha") || t.includes("busca") || t.includes("sequência") || t.includes("sequencia"))
-    return `São <b>4 falhas nas buscas</b> em Análise de Documentos — a principal é a Empresa Gama (sequência 8.412 → 8.417). Costumam ser XML faltante, nota inutilizada ou contingência. Abra o card <b>Análise de Documentos</b> no dashboard ou a prioridade da Gama para conferir uma a uma.`;
+    return `São <b>${CART.falhas} falhas nas buscas</b> em Análise de Documentos — a principal é a Gama Distribuidora (sequência 8.412 → 8.417). Costumam ser XML faltante, nota inutilizada ou contingência. Abra o card <b>Análise de Documentos</b> no dashboard ou a prioridade da Gama para conferir uma a uma.`;
   if (t.includes("impacto") || t.includes("margem") || t.includes("fornecedor") || t.includes("preço") || t.includes("preco"))
     return `No <b>Impacto Econômico</b> ficam as consequências para o negócio: <b>${impMil(IMPK().opo)}</b> em oportunidades estimadas (compras, créditos, margens) e, separadamente, <b>${impMil(IMPK().exp)}</b> em exposição a investigar — os dois nunca são somados. Margens ali são <b>indicativas</b>, não lucro. Abra o card âmbar no topo do Ritual.`;
   if (t.includes("oportunidade") || t.includes("dinheiro") || t.includes("crédito") || t.includes("credito"))
     return `Há <b>${impMil(IMPK().opo)}</b> de potencial identificado em <b>${IMPK().opoN} oportunidades</b> de <b>${IMPK().cos.length} empresas</b> (${PLAN==="prime"?"cruzados com Apuração Assistida, RAD e Split Payment":"a partir dos XMLs"}). Maiores: ${IMPK().cos.slice(0,3).map(x=>`${x.short} (${impMil1(x.v)})`).join(", ")}.`;
   if (t.includes("resumo") || t.includes("dia") || t.includes("cenário") || t.includes("cenario") || t.includes("status"))
-    return `Seu dia em uma linha: <b>120 empresas</b> monitoradas · <b>32 novas ocorrências</b> desde ontem · <b>8</b> em atenção imediata · <b>${IMPK().opoN} oportunidades</b>. As correções são feitas no Argos ou com o cliente; aqui você acompanha o que segue aberto.`;
+    return `Seu dia em uma linha: <b>120 empresas</b> monitoradas · <b>${CART.novas} novas ocorrências</b> desde ontem · <b>${CART.crit}</b> em atenção imediata · <b>${IMPK().opoN} oportunidades</b>. As correções são feitas no Argos ou com o cliente; aqui você acompanha o que segue aberto.`;
   if (t.includes("risco") || t.includes("alerta") || t.includes("crític") || t.includes("critic") || t.includes("inteligência fiscal") || t.includes("inteligencia fiscal"))
-    return `Na <b>Inteligência Fiscal</b> estão as <b>8 empresas em situação crítica</b> e as 25 prioritárias (crítico + alto), com score do Painel de Riscos, evidências e ação recomendada. Lembre: são <b>indícios a validar</b> — exposição estimada não é penalidade confirmada. Abra o card magenta no topo do Ritual.`;
+    return `Na <b>Inteligência Fiscal</b> estão as <b>${CART.crit} empresas em situação crítica</b> e as ${CART.prio} prioritárias (crítico + alto), com score do Painel de Riscos, evidências e ação recomendada. Lembre: são <b>indícios a validar</b> — exposição estimada não é penalidade confirmada. Abra o card magenta no topo do Ritual.`;
   if (t.includes("dna") || t.includes("perfil fiscal") || t.includes("cfop") || t.includes("ncm") || t.includes("padrão") || t.includes("padrao"))
     return `O <b>DNA Fiscal</b> descreve o perfil das empresas: o radar tem 5 eixos de <b>cobertura de identificação</b> (regime, CFOP, NCM, CST/CSOSN e tributos) — não é um índice de conformidade. Abaixo ficam os padrões por CFOP/NCM e as alterações recentes para investigar. Abra o card roxo <b>DNA Fiscal</b> no topo do Ritual para explorar empresa por empresa.`;
   if (t.includes("plano") || t.includes("essential") || t.includes("insight") || t.includes("prime"))
@@ -3994,9 +4195,14 @@ const DOC_EVO_MONTHS = [
 /* --- Carteira documental: 120 empresas (8 da referência + 112 geradas, dados simulados) --- */
 function fmtDT(ts){ const d=new Date(ts), p=n=>String(n).padStart(2,"0");
   return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function cnpjDV(b){ const c=(n,w)=>{let t=0;for(let i=0;i<w.length;i++)t+=(+n[i])*w[i];const r=t%11;return r<2?0:11-r;};
+  const d1=c(b,[5,4,3,2,9,8,7,6,5,4,3,2]), d2=c(b+d1,[6,5,4,3,2,9,8,7,6,5,4,3,2]); return ""+d1+d2; }
 function genCNPJ(){ const dig=()=>String(Math.floor(_rng()*10));
-  let s=""; for(let i=0;i<14;i++) s+=dig();
-  return `${s.slice(0,2)}.${s.slice(2,5)}.${s.slice(5,8)}/${s.slice(8,12)}-${s.slice(12,14)}`; }
+  let s=""; for(let i=0;i<14;i++) s+=dig();            /* mesma quantidade de sorteios: o restante da simulação não muda */
+  const b=s.slice(0,8)+"0001", d=b+cnpjDV(b);          /* estabelecimento matriz e dígitos verificadores válidos */
+  return `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12,14)}`; }
+/* Endereço cadastral (matriz) por empresa: fonte única para Apuração do Simples, Calculadora e Radar */
+const CO_ENDERECOS=[["GO","Goiânia","5208707"],["GO","Goiânia","5208707"],["GO","Goiânia","5208707"],["GO","Aparecida de Goiânia","5201405"],["GO","Anápolis","5201108"],["GO","Goiânia","5208707"],["GO","Rio Verde","5218805"],["SP","São Paulo","3550308"],["MG","Uberlândia","3170206"],["BA","Salvador","2927408"]];
 const DOC_ALL = (function(){
   const list = [];
   const fixedTimes = [[7,18],[6,52],[6,47],[5,39],[5,21],[5,5],[4,48],[4,31]];
@@ -4012,7 +4218,7 @@ const DOC_ALL = (function(){
       falhaBusca:false, quebra:false, certDias:null, falhaIntegracao:false, pendRecup:0});
   });
   const GREEK=["Alfa","Beta","Gama","Delta","Épsilon","Zeta","Eta","Theta","Iota","Kappa","Lambda","Mu","Nu","Xi","Ômicron","Pi","Rho","Sigma","Tau","Ípsilon","Fi","Qui","Psi","Ômega"];
-  const CORES=[["Comércio Ltda.","Comércio varejista"],["Indústria S.A.","Indústria"],["Serviços Eireli","Prestação de serviços"],["Transportes Ltda.","Transporte rodoviário de cargas"],["Alimentos Ltda.","Indústria de alimentos"],["Distribuidora Ltda.","Atacado e distribuição"],["Cosméticos Ltda.","Comércio varejista"],["Construção Ltda.","Construção civil"],["Saúde Ltda.","Serviços de saúde"],["Tech Soluções S.A.","Serviços de tecnologia"]];
+  const CORES=[["Comércio Ltda.","Comércio varejista"],["Indústria S.A.","Indústria"],["Serviços Ltda.","Prestação de serviços"],["Transportes Ltda.","Transporte rodoviário de cargas"],["Alimentos Ltda.","Indústria de alimentos"],["Distribuidora Ltda.","Atacado e distribuição"],["Cosméticos Ltda.","Comércio varejista"],["Construção Ltda.","Construção civil"],["Saúde Ltda.","Serviços de saúde"],["Tech Soluções S.A.","Serviços de tecnologia"]];
   const used = new Set(list.map(c=>c.name));
   const combos=[];
   for(const g of GREEK) for(const [core,sec] of CORES){ const n=`Empresa ${g} ${core}`; if(!used.has(n)) combos.push({n,sec}); }
@@ -4029,7 +4235,7 @@ const DOC_ALL = (function(){
     const dO={}; DOC_TYPES.forEach((t,j)=>{dO[t.key]=dArr[j];});
     const r=_rng();
     list.push({id:"c"+i, idx:i, name:cb.n, cnpj:genCNPJ(),
-      regime:r<.58?"Simples Nacional":(r<.86?"Lucro Presumido":"Lucro Real"), sector:cb.sec,
+      regime:(r<.58 && !/S\.A\./.test(cb.n))?"Simples Nacional":(r<.86?"Lucro Presumido":"Lucro Real"), sector:cb.sec,   /* S.A. é vedada no Simples (LC 123, art. 3º, § 4º, X) */
       docs, pend, pendByType:o, docsByType:dO,
       lastTs:baseToday.getTime()-Math.floor(_rng()*3.2*24*3600000),
       falhaBusca:false, quebra:false, certDias:null, falhaIntegracao:false, pendRecup:0});
@@ -4041,9 +4247,43 @@ const DOC_ALL = (function(){
   [5,6,8].forEach(i=>list[i].falhaIntegracao=true);
   list[2].pendRecup=412; list[1].pendRecup=386; list[4].pendRecup=204; list[6].pendRecup=180;
   list[118].regime="Não identificado"; list[119].regime="Não identificado";
+  list.forEach(c=>{ if(c.idx===118||c.idx===119){ c.uf=null; c.mun=null; c.ibge=null; return; } const e=CO_ENDERECOS[c.idx%10]; c.uf=e[0]; c.mun=e[1]; c.ibge=e[2]; });
+  /* Coerência: a carteira fecha Fev/2027 com 92% de regularidade (8% com pendência). As 8 empresas de referência
+     ficam como estão; as pendências das geradas são ajustadas na mesma proporção, por tipo de documento. */
+  (function(){
+    const D=list.reduce((a,c)=>a+c.docs,0), alvo=Math.round(D*.08), fixo=list.slice(0,8).reduce((a,c)=>a+c.pend,0);
+    const ger=list.slice(8), soma=ger.reduce((a,c)=>a+c.pend,0), k=(alvo-fixo)/soma;
+    ger.forEach(c=>{ if(!c.pend) return; c.pend=Math.min(c.docs-1, Math.round(c.pend*k)); });
+    let dif=alvo-fixo-ger.reduce((a,c)=>a+c.pend,0); const top=ger.slice().sort((a,b)=>b.pend-a.pend)[0]; top.pend+=dif;
+    ger.forEach(c=>{ const w=DOC_TYPES.map(t=>c.pendByType[t.key]||0), tot=w.reduce((a,b)=>a+b,0);
+      const arr=c.pend?splitTotal(c.pend, tot?w:DOC_TYPES.map(t=>t.pendShare)):DOC_TYPES.map(()=>0); DOC_TYPES.forEach((t,j)=>c.pendByType[t.key]=arr[j]); });
+    /* Delta Serviços: as 120 pendências são NFS-e de serviços tomados (como dizem as Prioridades e o relatório) */
+    DOC_TYPES.forEach(t=>list[3].pendByType[t.key]=t.key==="nfse"?list[3].pend:0);
+  })();
   return list;
 })();
 function companyReg(c){ return c.docs ? (1-c.pend/c.docs)*100 : 100; }
+/* Fonte única dos totais documentais: soma das empresas. Jan, Dez e trimestre mantêm a proporção e a regularidade originais (90%, 91%). */
+const DOC_FEV = DOC_ALL.reduce((a,c)=>a+c.docs,0), DOC_FEV_P = DOC_ALL.reduce((a,c)=>a+c.pend,0);
+(function(){
+  const P=DOC_PERIODS, j=Math.round(DOC_FEV*47510/48720), d=Math.round(DOC_FEV*46180/48720);
+  P.fev27.docs=DOC_FEV; P.fev27.pend=DOC_FEV_P;
+  P.jan27.docs=j; P.jan27.pend=Math.round(j*.09);
+  P.dez26.docs=d; P.dez26.pend=Math.round(d*.10);
+  P.tri.docs=P.fev27.docs+P.jan27.docs+P.dez26.docs; P.tri.pend=P.fev27.pend+P.jan27.pend+P.dez26.pend;
+})();
+/* Números da carteira usados nos textos (painel, relatórios, Iara) */
+const CART = {
+  get docs(){ return DOC_FEV; }, get pend(){ return DOC_FEV_P; }, get ok(){ return DOC_FEV-DOC_FEV_P; },
+  get reg(){ return Math.round((1-DOC_FEV_P/DOC_FEV)*100); }, get pendPct(){ return 100-this.reg; },
+  get falhas(){ return DOC_ALL.filter(c=>c.falhaBusca).length; }, get quebras(){ return DOC_ALL.filter(c=>c.quebra).length; },
+  get crit(){ return INTEL_SNAPSHOTS.mar27.critico; }, get alto(){ return INTEL_SNAPSHOTS.mar27.alto; },
+  get prio(){ return this.crit+this.alto; }, get nao(){ return INTEL_SNAPSHOTS.mar27.nao; },
+  get novas(){ return ritualNovas().length; },
+  get prios(){ return (typeof gtPrioAll==="function"?gtPrioAll():PRIORITIES).slice(0,5); }
+};
+const cohMi = v => "R$ "+(v/1e6).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mi";
+const cohMil = v => v>=1e6 ? (Math.round(v/1e4)/100).toLocaleString("pt-BR")+" mi" : (v>=1000 ? (Math.round(v/100)/10).toLocaleString("pt-BR")+" mil" : String(v));
 
 /* --- Estado do painel --- */
 const docF = {empresa:"all", periodo:"fev27", origem:"all", tipo:"all"};
@@ -4079,7 +4319,7 @@ function computeScope(){
   const cSel = docF.empresa!=="all" ? DOC_ALL.find(c=>c.id===docF.empresa) : null;
   let baseDocs, basePend, pendShares, docShares;
   if(cSel){
-    const pScale=P.docs/48720;
+    const pScale=P.docs/DOC_FEV;
     baseDocs=cSel.docs*pScale; basePend=cSel.pend*pScale;
     pendShares=DOC_TYPES.map(t=>cSel.pendByType[t.key]);
     docShares=DOC_TYPES.map(t=>cSel.docsByType[t.key]);
@@ -4307,7 +4547,7 @@ function renderDocPend(scope){
 /* --- Tabela de empresas --- */
 function scaledRow(c){
   const P=DOC_PERIODS[docF.periodo], O=DOC_ORIGINS[docF.origem];
-  const pScale=P.docs/48720;
+  const pScale=P.docs/DOC_FEV;
   let docs, pend;
   if(docF.tipo==="all"){ docs=c.docs*pScale*O.docsF; pend=c.pend*pScale*O.pendF; }
   else { docs=c.docsByType[docF.tipo]*pScale*O.docsF; pend=c.pendByType[docF.tipo]*pScale*O.pendF; }
@@ -4413,7 +4653,7 @@ function openDocCompany(id){
   const treated=docTreated.has(c.id);
   /* documentos envolvidos (amostra determinística) */
   const typeOrder=[...DOC_TYPES].sort((a,b)=>c.pendByType[b.key]-c.pendByType[a.key]);
-  const partners=["Distribuidora Horizonte Ltda.","Comercial Prisma S.A.","Transportes Vale Sul Eireli","Serviços Nuvem Corporativa Ltda.","Atacado Serra Azul Ltda."];
+  const partners=["Distribuidora Horizonte Ltda.","Comercial Prisma S.A.","Transportes Vale Sul Ltda.","Serviços Nuvem Corporativa Ltda.","Atacado Serra Azul Ltda."];
   const situations=i=> c.falhaBusca&&i===1 ? ["Falha na busca","b-alta"] : (c.pendRecup>0&&i===2 ? ["Chave sem retorno do XML","b-mod"] : (c.quebra&&i===3 ? ["Sequência com lacuna","b-alta"] : ["Com pendência","b-mod"]));
   const sampleDocs=[0,1,2,3,4].map(i=>{
     const t=typeOrder[i%Math.min(3,typeOrder.length)].key;
@@ -4617,6 +4857,42 @@ const DNA_PERIODS={
   tri:{label:"Últimos 3 meses", docs:186500, valor:41700000, items:5420, empresas:120},
   sem6:{label:"Últimos 6 meses",docs:364200, valor:81300000, items:5840, empresas:120}
 };
+/* Coerência: os valores acima são o MODELO das distribuições (naturezas, CFOP, NCM somam R$ 41,7 mi e 186,5 mil docs).
+   Os totais exibidos passam a vir das empresas:
+   - documentos = os mesmos da Análise de Documentos (Fev, trimestre Dez–Fev, semestre);
+   - valor = soma do valor de cada empresa. No Simples, as vendas (59,5% do valor) = faturamento da Apuração do Simples
+     nos mesmos meses; nos demais regimes, documentos × ticket, com o Lucro Presumido abaixo de R$ 78 mi por ano. */
+const DNA_MOD = {docs:186500, valor:41700000};
+const DNA_MESES = {mes:["2027-02"], tri:["2026-12","2027-01","2027-02"], sem6:["2026-09","2026-10","2026-11","2026-12","2027-01","2027-02"]};
+const _dnaVal = {};
+/* Valor das operações da empresa no período do DNA (mes, tri, sem6) */
+function dnaValorP(c, k){
+  k = k||"tri"; const key=k+"|"+c.id; if (key in _dnaVal) return _dnaVal[key];
+  let v, sn=null; if (c.regime==="Simples Nacional"){ try{ sn=snCos().find(x=>x.id===c.id); }catch(e){} }
+  if (sn) v = DNA_MESES[k].reduce((a,m)=>a+snMonthRev(sn,m),0) / dnaShareVendas(c,k);     /* vendas = faturamento da Apuração do Simples */
+  else {
+    const docsP = c.docs*DNA_PERIODS[k].docs/DOC_FEV;
+    v = docsP*companyTicket(c);
+    const meses = DNA_MESES[k].length;
+    if (c.regime==="Lucro Presumido") v = Math.min(v, 70e6/12*meses/.595);  /* receita anual abaixo do limite do Presumido */
+  }
+  return (_dnaVal[key] = Math.round(v));
+}
+const dnaValorTri = c => dnaValorP(c, "tri");
+/* Parte das vendas no valor da empresa: a da amostra de notas detalhadas (8 empresas de referência) ou a da carteira (59,5%) */
+function dnaShareVendas(c, k){
+  if (c.idx>7 || typeof veDocs!=="function") return .595;
+  const its=veDocs(c.idx, DNA_PER_MONTHS[k]||DNA_PER_MONTHS.tri).filter(d=>!d.onlyRec).flatMap(d=>d.items.map(it=>({d,it})));
+  const tot=its.reduce((a,x)=>a+x.it.base,0), ven=its.filter(x=>x.d.dir==="s").reduce((a,x)=>a+x.it.base,0);
+  return tot&&ven ? ven/tot : .595;
+}
+(function(){
+  Object.keys(DNA_PERIODS).forEach(k=>{
+    const o=DNA_PERIODS[k];
+    Object.defineProperty(o,"docs",{get(){ return k==="mes"?DOC_PERIODS.fev27.docs : k==="tri"?DOC_PERIODS.tri.docs : Math.round(DOC_PERIODS.tri.docs*364200/186500); }});
+    Object.defineProperty(o,"valor",{get(){ return DOC_ALL.reduce((a,c)=>a+dnaValorP(c,k),0); }});
+  });
+})();
 const DNA_AXES=[
   {key:"regime",  label:"Regime tributário", short:"Regime"},
   {key:"cfop",    label:"CFOP",              short:"CFOP"},
@@ -4709,7 +4985,7 @@ const dnaF={empresa:"all",periodo:"tri",atividade:"all",regime:"all"};
 let dnaTab="all", dnaCompare="historico", dnaFocusCfop=null, dnaFocusNature=null, dnaInited=false, lastDnaScope=null, lastDnaAxes=null;
 const pct1=v=>new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 const compactValor=v=> v>=1e6 ? "R$ "+pct1(v/1e6)+" mi" : (v>=1000 ? "R$ "+pct1(v/1000)+" mil" : "R$ "+fmt(Math.round(v)));
-const compactDocs=v=> v>=1000 ? (Math.round(v/100)/10).toLocaleString("pt-BR")+" mil" : fmt(Math.round(v));
+const compactDocs=v=> v>=1e6 ? (Math.round(v/1e4)/100).toLocaleString("pt-BR")+" mi" : v>=1000 ? (Math.round(v/100)/10).toLocaleString("pt-BR")+" mil" : fmt(Math.round(v));
 function dnaMatches(c){
   if(dnaF.regime!=="all" && c.regime!==dnaF.regime) return false;
   if(dnaF.atividade!=="all" && activityOf(c)!==dnaF.atividade) return false;
@@ -4719,8 +4995,8 @@ function computeDnaScope(){
   const P=DNA_PERIODS[dnaF.periodo];
   const cSel=dnaF.empresa!=="all"?DOC_ALL.find(c=>c.id===dnaF.empresa):null;
   if(cSel){
-    const docs=Math.round(cSel.docs*(P.docs/48720));
-    const valor=Math.round(cSel.docs*3.828*companyTicket(cSel)*(P.docs/186500));
+    const docs=Math.round(cSel.docs*(P.docs/DOC_FEV));
+    const valor=dnaValorP(cSel, dnaF.periodo);
     const items=Math.round(companyItemsDna(cSel)*(dnaF.periodo==="mes"?.82:dnaF.periodo==="sem6"?1.08:1));
     return {P,company:cSel,empList:[cSel],docs,valor,items,empresas:1};
   }
@@ -4729,7 +5005,7 @@ function computeDnaScope(){
   const share=empList.reduce((a,c)=>a+c.docs,0)/totalDocs;
   const filtered=dnaF.regime!=="all"||dnaF.atividade!=="all";
   return {P,company:null,empList,
-    docs:Math.round(P.docs*share), valor:Math.round(P.valor*share),
+    docs:Math.round(P.docs*share), valor:empList.reduce((a,c)=>a+dnaValorP(c,dnaF.periodo),0),
     items:Math.round(P.items*Math.pow(share,.65)), empresas:empList.length, filtered};
 }
 function dnaPeriodAdj(){
@@ -5439,7 +5715,7 @@ function renderIntKpis(){
   const crit=snap.counts.critico, prio=snap.counts.critico+snap.counts.alto;
   const novas=INTEL_OCC.filter(o=>occPasses(o,{nivel:true,natureza:true,resp:true,situacao:true})).length;
   const items=[
-    {k:"monitoradas",icon:ICO.building,num:intF.empresa!=="all"?"1":"120",lbl:"Empresas monitoradas",sub:intF.empresa!=="all"?(INTEL_LEVEL_OF[companies[0].idx]==="nao"?"ainda não analisada":"analisada"):"114 analisadas · 6 sem análise"},
+    {k:"monitoradas",icon:ICO.building,num:intF.empresa!=="all"?"1":"120",lbl:"Empresas monitoradas",sub:intF.empresa!=="all"?(INTEL_LEVEL_OF[companies[0].idx]==="nao"?"ainda não analisada":"analisada"):`${snap.analisadas} analisadas · ${120-snap.analisadas} sem análise`},
     {k:"prioritarias",icon:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c2186b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="#c2186b"/></svg>',num:fmt(intF.empresa!=="all"?(prio?1:0):prio),lbl:"Empresas com riscos prioritários",sub:"empresas — crítico + alto"},
     {k:"criticas",icon:ICO.shield,num:fmt(intF.empresa!=="all"?(crit?1:0):crit),lbl:"Empresas em situação crítica",sub:"empresas no nível crítico"},
     {k:"novas",icon:ICO.bell,num:fmt(novas),lbl:"Novas ocorrências tributárias",sub:"ocorrências no período (não empresas)"}
@@ -5823,6 +6099,14 @@ function initIntelControls(){
    Oportunidades e exposições separadas (nunca somadas).
    Mesma estrutura no Insight (XMLs) e no Prime (+Apuração Assistida, RAD e Split).
    ================================================================ */
+/* Coerência: ocorrência com termos do Simples (CSOSN, DAS, PGDAS-D) em empresa fora do Simples vira a regra do regime normal */
+INTEL_OCC.forEach(o=>{
+  if (DOC_ALL[o.companyIdx].regime==="Simples Nacional") return;
+  const fx=t=>t==null?t:String(t).replace(/CSOSN divergente do regime em saídas no Simples Nacional/g,"CST divergente da regra da operação em saídas")
+    .replace(/ no Simples Nacional| do Simples Nacional| do Simples/g,"").replace(/Ajustar CSOSN e rever DAS do período/g,"Ajustar o CST e rever a apuração do período")
+    .replace(/CST\/CSOSN/g,"CST").replace(/CSOSN/g,"CST").replace(/PGDAS-D/g,"apuração").replace(/\bDAS\b/g,"apuração");
+  o.title=fx(o.title); o.detail=fx(o.detail); o.action=fx(o.action);
+});
 const IMP_CATS={
   compras:{label:"Economia potencial em compras",short:"Compras",color:"#0b7a74"},
   creditos:{label:"Créditos tributários (sujeitos à validação)",short:"Créditos",color:"#159a8c"},
@@ -6090,7 +6374,7 @@ function renderImpTable(){
 }
 /* --- Detalhamento (§6) --- */
 /* ---------- Detalhe da ocorrência de Impacto Econômico — evidência estruturada pela natureza ---------- */
-const IMP_SUP=["Metalúrgica Santa Rita Ltda.","Química Paulista S.A.","Embalagens Vale Verde Ltda.","Distribuidora Horizonte Ltda.","Plásticos Ribeirão ME","Insumos Agro Sul Ltda.","Transportes Serra Azul Ltda.","Comercial Prisma S.A.","Atacado Norte Eireli","João Batista (produtor rural PF)","Gráfica Moderna ME","Elétrica Central Ltda."];
+const IMP_SUP=["Metalúrgica Santa Rita Ltda.","Química Paulista S.A.","Embalagens Vale Verde Ltda.","Distribuidora Horizonte Ltda.","Plásticos Ribeirão ME","Insumos Agro Sul Ltda.","Transportes Serra Azul Ltda.","Comercial Prisma S.A.","Atacado Norte ME","João Batista (produtor rural PF)","Gráfica Moderna ME","Elétrica Central Ltda."];
 const IMP_ITEMS=[["Chapa de aço galvanizado 0,9 mm","7210.49.10","7891000010013"],["Resina de polipropileno","3902.10.20","7891000020029"],["Caixa de papelão ondulado","4819.10.00","7891000030035"],["Solvente industrial 20 L","3814.00.00","7891000040041"],["Óleo lubrificante 20 L","2710.19.31","7891000050057"],["Parafuso sextavado M8","7318.15.00","7891000060063"],["Etiqueta adesiva (milheiro)","4821.10.00","7891000070079"],["Filme stretch 500 mm","3920.10.99","7891000080085"]];
 const IMP_TOMADORES=["Hospital Santa Clara Ltda.","Condomínio Edifício Aurora","Indústria Beta Metais S.A.","Prefeitura (órgão contratante)","Rede Varejo Sul S.A.","Construtora Pilar Ltda."];
 const impH=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
@@ -6543,7 +6827,7 @@ const VE_PROFILE_OF=["varejo","industria","atacado","servicos","transporte","ind
 const VE_SUPPLIERS=[
   {name:"Distribuidora Horizonte Ltda.",regime:"Lucro Real"},{name:"Atacado Serra Azul Ltda.",regime:"Lucro Presumido"},
   {name:"Agro Vale Verde S.A.",regime:"Lucro Real"},{name:"Comercial Ponto Certo ME",regime:"Simples Nacional"},
-  {name:"Papel & Cia Industrial",regime:"Lucro Presumido"},{name:"João Reparos MEI",regime:"MEI"},
+  {name:"Papel & Cia Industrial Ltda.",regime:"Lucro Presumido"},{name:"João Reparos MEI",regime:"MEI"},
   {name:"Contábil Parceria Ltda.",regime:"Simples Nacional"},{name:"Petro Rota Combustíveis S.A.",regime:"Lucro Real"}];
 const VE_CLIENTS=[
   {name:"Comercial Prisma S.A.",regime:"Lucro Real"},{name:"Mercado Bom Preço Ltda.",regime:"Lucro Presumido"},
@@ -7207,7 +7491,8 @@ function dnaEmpData(){
   const c=DOC_ALL.find(x=>x.id===dnaF.empresa); if(!c||c.idx>7) return null;
   const docs=veDocs(c.idx,DNA_PER_MONTHS[dnaF.periodo]||DNA_PER_MONTHS.tri).filter(d=>!d.onlyRec);
   const items=docs.flatMap(d=>d.items.map(it=>({d,it})));
-  return {c,docs,items};
+  const tot=items.reduce((a,x)=>a+x.it.base,0)||1, P=DNA_PERIODS[dnaF.periodo]||DNA_PERIODS.tri;
+  return {c,docs,items, k:dnaValorP(c, dnaF.periodo)/tot, kd:(c.docs*P.docs/DOC_FEV)/(docs.length||1)};
 }
 function dnaEmpKpis(D){
   const prods=new Map(); D.items.forEach(({it})=>{ const k=it.isService?"S"+it.d:"P"+it.d; if(!prods.has(k)) prods.set(k,it); });
@@ -7404,7 +7689,7 @@ document.addEventListener("click",e=>{
 function docEmpBodyHtml(c){
   const treated=docTreated.has(c.id);
   const typeOrder=[...DOC_TYPES].sort((a,b)=>c.pendByType[b.key]-c.pendByType[a.key]);
-  const partners=["Distribuidora Horizonte Ltda.","Comercial Prisma S.A.","Transportes Vale Sul Eireli","Serviços Nuvem Corporativa Ltda.","Atacado Serra Azul Ltda."];
+  const partners=["Distribuidora Horizonte Ltda.","Comercial Prisma S.A.","Transportes Vale Sul Ltda.","Serviços Nuvem Corporativa Ltda.","Atacado Serra Azul Ltda."];
   const situations=i=> c.falhaBusca&&i===1 ? ["Falha na busca","b-alta"] : (c.pendRecup>0&&i===2 ? ["Chave sem retorno do XML","b-mod"] : (c.quebra&&i===3 ? ["Sequência com lacuna","b-alta"] : ["Com pendência","b-mod"]));
   const sample=[0,1,2,3,4].map(i=>{ const t=typeOrder[i%Math.min(3,typeOrder.length)].key; const numero=10000+c.idx*311+i*17+(c.quebra&&i===3?5:0); const [sit,cls]=situations(i);
     return {tLbl:DOC_TYPES.find(x=>x.key===t).label,numero,sit,cls,partner:partners[(c.idx+i)%partners.length],origem:["XML importado","Consulta SEFAZ","Argos Sync","Fila de chaves","Manifestação"][i%5],chave:chaveNF(c,numero)}; });
@@ -7457,13 +7742,13 @@ function renderDnaNatureEmp(D){
     {k:"sp",lbl:"Serviços prestados",color:"#c026d3",f:x=>x.d.dir==="s"&&x.it.isService},
     {k:"cm",lbl:"Compras de mercadorias",color:"#0e9484",f:x=>x.d.dir==="e"&&!x.it.isService},
     {k:"st",lbl:"Serviços tomados",color:"#2f5fb8",f:x=>x.d.dir==="e"&&x.it.isService}];
-  const tot=D.items.reduce((s,x)=>s+x.it.base,0)||1;
+  const tot=D.items.reduce((s,x)=>s+x.it.base,0)*(D.k||1)||1;
   $("#dnaNature").style.gridTemplateColumns="repeat(4,1fr)";
-  $("#dnaNature").innerHTML=groups.map(g=>{ const its=D.items.filter(g.f); const v=its.reduce((s,x)=>s+x.it.base,0); const nd=new Set(its.map(x=>x.d.id)).size;
+  $("#dnaNature").innerHTML=groups.map(g=>{ const its=D.items.filter(g.f); const v=its.reduce((s,x)=>s+x.it.base,0)*(D.k||1); const nd=Math.round(new Set(its.map(x=>x.d.id)).size*(D.kd||1));
     return `<div class="nat-card" style="border-left:4px solid ${g.color}"><span class="nl"><i style="background:${g.color}"></i>${g.lbl}</span><span class="nv">${brlK(v)}</span><span class="ns">${fmt(nd)} documento(s) · ${pct2(v/tot*100)} do valor</span></div>`; }).join("");
 }
 function renderDnaTribEmp(D){
-  const sum=(dir,f)=>D.docs.filter(d=>d.dir===dir).reduce((s,d)=>s+f(d),0);
+  const sum=(dir,f)=>D.docs.filter(d=>d.dir===dir).reduce((s,d)=>s+f(d),0)*(D.k||1);
   const cD=sum("s",d=>d.cbs), cC=sum("e",d=>d.cbs), iD=sum("s",d=>d.ibs), iC=sum("e",d=>d.ibs);
   const its=D.items.length||1, semG=D.items.filter(x=>!x.it.hasGroup).length, red=D.items.filter(x=>CCLASS[x.it.cc]&&CCLASS[x.it.cc][2]>0).length;
   $("#dnaTribCard").innerHTML=`
@@ -7661,7 +7946,7 @@ function snCos(){
   const r=mulberry32(c.idx*7919+11),prof=snProfOf(c.sector),P=SN_PROF[prof];
   let base=260e3+r()*2.9e6; if(c.idx%17===5) base=3.75e6+r()*.5e6; if(c.idx%11===4) base=120e3+r()*80e3;
   const frT=prof==='tec'?.3+r()*.12:prof==='sau'?(c.idx%2?.18+r()*.06:.3+r()*.06):.1+r()*.12;
-  return {id:c.id,idx:c.idx,nome:c.name,cnpj:c.cnpj,cnpjD:c.cnpj.replace(/\D/g,''),sector:c.sector,prof,cnaes:P.cnaes,map:P.map||[],item:P.item,base,frT,ibge:'3550308',mun:'São Paulo/SP',modalidade:'Simples Padrão'};
+  return {id:c.id,idx:c.idx,nome:c.name,cnpj:c.cnpj,cnpjD:c.cnpj.replace(/\D/g,''),sector:c.sector,prof,cnaes:P.cnaes,map:P.map||[],item:P.item,base,frT,ibge:c.ibge,mun:c.mun+'/'+c.uf,modalidade:'Simples Padrão'};
  }).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
  SN_COS.forEach((c,i)=>{ if([3,6,9].includes(i)) c.argosStart='2027-03'; }); /* clientes que chegaram ao Argos em mar/2027 */
  return SN_COS;
@@ -7723,12 +8008,12 @@ function snDocs(co,k){
   add({mod:'57',cStat:101,cfop:'6353',trib:'00',v:Math.round(T*.02*100)/100});
  } else {
   const it=co.item,ret=p==='con'?2:0,parts=split(T*.96,p==='con'?4:8);
-  parts.forEach((v,i)=>add({mod:'99',cTribNac:it,v,ret:(ret&&i%2===0)||(!ret&&i===2)?2:1,loc:'3550308',locInc:i===1?'3304557':'3550308',tribISS:1}));
+  parts.forEach((v,i)=>add({mod:'99',cTribNac:it,v,ret:(ret&&i%2===0)||(!ret&&i===2)?2:1,loc:co.ibge,locInc:i===1?'3304557':co.ibge,tribISS:1}));
   const rest=Math.round((T-parts.reduce((a,b)=>a+b,0))*100)/100;
-  if(co.idx%3===0) add({mod:'99',cTribNac:'99.01',v:rest,ret:1,loc:'3550308',tribISS:1}); else add({mod:'99',cTribNac:it,v:rest,ret:1,loc:'3550308',tribISS:1});
+  if(co.idx%3===0) add({mod:'99',cTribNac:'99.01',v:rest,ret:1,loc:co.ibge,tribISS:1}); else add({mod:'99',cTribNac:it,v:rest,ret:1,loc:co.ibge,tribISS:1});
   if(p==='tec'&&co.idx%2===1) add({mod:'99',cTribNac:it,v:Math.round(T*.05*100)/100,ret:1,loc:'EX',tribISS:3});
-  if(co.idx%3===1) add({mod:'99',cTribNac:it,v:Math.round(T*.03*100)/100,ret:1,loc:'3550308',tribISS:1,susp:1}); /* ISS com exigibilidade suspensa, sem nº do processo no XML */
-  add({mod:'99',cStat:101,cTribNac:it,v:Math.round(T*.02*100)/100,ret:1,loc:'3550308',tribISS:1});
+  if(co.idx%3===1) add({mod:'99',cTribNac:it,v:Math.round(T*.03*100)/100,ret:1,loc:co.ibge,tribISS:1,susp:1}); /* ISS com exigibilidade suspensa, sem nº do processo no XML */
+  add({mod:'99',cStat:101,cTribNac:it,v:Math.round(T*.02*100)/100,ret:1,loc:co.ibge,tribISS:1});
  }
  return D;
 }
@@ -9043,7 +9328,7 @@ function aaSeed(){
 /* ================= CALCULADORA DA REFORMA ================= */
 /* Base: Calculadora de Tributos da RFB (POST /calculadora/regime-geral; dados abertos de alíquotas, cClassTrib e versão da base).
    Saída no leiaute do grupo IBSCBS (gIBSCBS, gIBSUF, gIBSMun, gCBS, gRed) e totais IBSCBSTot. Neste protótipo o motor é simulado no navegador. */
-const CALC_MUN=[[3550308,'São Paulo','SP'],[3304557,'Rio de Janeiro','RJ'],[3106200,'Belo Horizonte','MG'],[4106902,'Curitiba','PR'],[4314902,'Porto Alegre','RS'],[2927408,'Salvador','BA'],[5300108,'Brasília','DF']];
+const CALC_MUN=[[5208707,'Goiânia','GO'],[5201405,'Aparecida de Goiânia','GO'],[5201108,'Anápolis','GO'],[5218805,'Rio Verde','GO'],[3170206,'Uberlândia','MG'],[3550308,'São Paulo','SP'],[3304557,'Rio de Janeiro','RJ'],[3106200,'Belo Horizonte','MG'],[4106902,'Curitiba','PR'],[4314902,'Porto Alegre','RS'],[2927408,'Salvador','BA'],[5300108,'Brasília','DF']];
 /* Alíquotas por ano do fato gerador: 2026 teste; 2027+ com alíquotas de referência estimadas (sujeitas à fixação oficial) */
 function calcAliq(ano){
  if(ano<=2026) return {cbs:.9,ibsUF:.1,ibsMun:0,ref:false};
@@ -9055,7 +9340,7 @@ function calcAliq(ano){
 const CALC={emp:null,per:'2027-02',dt:'2027-05-15',mun:3550308,items:[{ncm:'34022000',desc:'Detergente líquido 500 ml',cc:'000001',base:1000},{ncm:'19059090',desc:'Biscoito recheado',cc:'200034',base:600}],res:null,src:''};
 const CALC_PERS=['2027-03','2027-02','2027-01','2026-12','2026-11','2028-01','2029-01','2030-01','2031-01','2032-01','2033-01'];
 const calcPerLbl=k=>k>'2027-03'?'Jan/'+k.slice(0,4)+' (simulação)':snPerLbl(k);
-const calcMunOf=c=>CALC_MUN[[0,0,1,0,2,3,0,4,5,6][c.idx%10]][0];
+const calcMunOf=c=>c.ibge?+c.ibge:CALC_MUN[0][0];   /* município cadastral da empresa */
 const calcLastDay=k=>new Date(+k.slice(0,4),+k.slice(5),0).getDate();
 function calcSetEmp(id){
  const c=DOC_ALL.find(x=>x.id===id); CALC.emp=id; CALC.mun=calcMunOf(c); CALC.src='';
@@ -10134,8 +10419,8 @@ document.addEventListener('click',e=>{
    análise → classificação → publicação. Três níveis: 1) publicação automática de
    norma oficial confirmada; 2) monitoramento (consultas, decisões, notícias);
    3) revisão especializada (interpretações controversas — não publicadas).
-   PROTÓTIPO: normas marcadas como "número ilustrativo" são fictícias, só para
-   validar a tela. Em produção cada item traz o link do documento oficial.
+   PROTÓTIPO: as publicações são normas REAIS, com link da fonte oficial (conferidas em
+   21/12/2026). Os itens de monitoramento vêm de imprensa especializada e não são norma.
    ===================================================================== */
 const RL_TODAY = new Date(2027,2,10).getTime(), RL_D = 86400000;
 const rlDt = ts => { const d=new Date(ts), p=n=>String(n).padStart(2,"0"); return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear(); };
@@ -10146,7 +10431,7 @@ const rlT = (d,m,y) => new Date(y||2027,m-1,d).getTime();
 /* ---------- Perfil por empresa (para cruzar a norma com a carteira) ---------- */
 const RL_CITIES = [["GO","Goiânia"],["GO","Goiânia"],["GO","Goiânia"],["GO","Aparecida de Goiânia"],["GO","Anápolis"],["GO","Goiânia"],["GO","Rio Verde"],["SP","São Paulo"],["MG","Uberlândia"],["BA","Salvador"]];
 function rlProf(c){
-  const semEnd=[118,119].includes(c.idx), [uf,mun]=semEnd?[null,null]:RL_CITIES[c.idx%10], s=(c.sector||"").toLowerCase();
+  const semEnd=[118,119].includes(c.idx), [uf,mun]=semEnd?[null,null]:("uf" in c ? [c.uf,c.mun] : RL_CITIES[c.idx%10]), s=(c.sector||"").toLowerCase();   /* endereço cadastral da empresa, quando existir */
   return { uf, mun,
     servicos:/servi|transporte|tecnologia|saúde|saude|consult/.test(s),
     mercadorias:/comércio|comercio|indústria|industria|atacado|distribui|alimentos|varej|cosm/.test(s),
@@ -10171,136 +10456,108 @@ const RL_ICO = {
    nivel: 1 publicado · 2 monitoramento · 3 revisão especializada
    ilustr: true = número/ato fictício do protótipo                              */
 const RL_ITEMS = [
- { id:"RL-2027-0311", nivel:1, ilustr:true, area:"reforma", areas:["reforma","fiscal","obr"], abr:"Nacional", urg:"critica", status:"Publicada · efeitos futuros", conf:"oficial",
-   titulo:"NF-e e NFC-e passam a rejeitar notas sem o grupo IBS/CBS e sem cClassTrib válido a partir de 01/04/2027",
-   resumo:"Uma nova nota técnica liga em produção a validação que hoje só gera alerta: a nota de mercadoria sem o grupo de IBS/CBS preenchido ou com cClassTrib inexistente será rejeitada pela SEFAZ. Quem não ajustar o cadastro de produtos fica sem faturar a partir de 01/04/2027.",
-   mudou:"As regras de validação do grupo de IBS/CBS deixam de ser apenas informativas e passam a rejeitar a autorização da NF-e (modelo 55) e da NFC-e (modelo 65) quando o grupo estiver ausente, quando o CST de IBS/CBS for incompatível com o cClassTrib informado, ou quando o cClassTrib não constar da tabela vigente.",
-   anterior:"Grupo IBS/CBS aceito com alerta (rejeição desativada em produção); notas autorizadas mesmo sem cClassTrib.",
-   nova:"Rejeição em produção a partir de 01/04/2027 para nota sem o grupo, com cClassTrib inválido ou com CST incompatível.",
-   base:{tipo:"Nota Técnica", numero:"2027.00X (número ilustrativo)", ano:"2027", orgao:"Portal Nacional da NF-e (ENCAT/RFB)", pub:rlT(9,3), disp:"Regras de validação do grupo de tributação IBS/CBS"},
-   quem:"Empresas que emitem NF-e ou NFC-e no regime regular (Lucro Presumido e Lucro Real). Para o Simples Nacional, vale o cronograma próprio informado na nota.",
-   rotina:"Revisar o cadastro de produtos (CST e cClassTrib de IBS/CBS), testar emissão em homologação e conferir os XMLs de março para achar notas que seriam rejeitadas.",
-   empresario:"Se o cadastro de produtos não for ajustado, a empresa não consegue emitir nota a partir de 01/04 — o faturamento para. Não há aumento de imposto nesta mudança.",
-   fazer:["Levantar os produtos sem cClassTrib nos XMLs emitidos em fevereiro e março","Corrigir CST e cClassTrib no ERP ou emissor do cliente","Emitir notas de teste em homologação antes de 25/03","Avisar os clientes que emitem nota pelo próprio sistema"],
-   prazos:{pub:rlT(9,3), vig:rlT(9,3), efeitos:rlT(1,4), adeq:"até 31/03/2027", cumpr:"a partir de 01/04/2027 em produção"},
-   fonte:{nome:"Portal Nacional da NF-e — Notas Técnicas", url:"https://www.nfe.fazenda.gov.br/"},
-   analise:"Risco operacional alto: a falha não gera multa, mas interrompe o faturamento. O cClassTrib depende da classificação do produto e da operação, então o ajuste não é automático — exige revisão item a item nos cadastros com maior volume. Os XMLs que o Argos já captura permitem medir o problema antes do prazo.",
-   ritual:"No DNA Fiscal, as notas de saída sem cClassTrib aparecem como alteração recente de padrão.",
-   afeta:(c,p)=>p.regular&&p.mercadorias, verif:rlT(10,3)+2.9*3600000, versoes:[["v1 · 09/03/2027 03:30","Publicação inicial após validação no portal oficial"],["v2 · 10/03/2027 02:54","Data de efeitos reconfirmada; incluída referência à tabela de cClassTrib vigente"]], kw:["nf-e","nfc-e","cclasstrib","rejei","cst"] },
+ /* ---- Normas REAIS publicadas (cada uma com link da fonte oficial; conferidas em 21/12/2026) ---- */
+ { id:"RL-2026-0701", nivel:1, ilustr:false, area:"reforma", areas:["reforma","obr"], abr:"Nacional", urg:"critica", status:"Vigente", conf:"oficial",
+   titulo:"Ato Conjunto RFB/CGIBS nº 7/2026 muda o cronograma das notas fiscais com IBS e CBS",
+   resumo:"Receita Federal e Comitê Gestor do IBS alteraram o Ato Conjunto nº 4/2026. Para o Simples Nacional, a emissão de documentos fiscais com IBS e CBS passou a ser obrigatória em 1º/03/2027 na maior parte das hipóteses, e em 1º/01/2027 nas hipóteses das alíneas \"d\" a \"h\" (como bens imateriais, locações e demais serviços).",
+   mudou:"Datas de início da obrigatoriedade de emissão dos documentos fiscais eletrônicos com IBS e CBS (art. 112 dos regulamentos do IBS e da CBS) e calendário dos eventos periódicos da DeRE.",
+   anterior:"Cronograma do Ato Conjunto RFB/CGIBS nº 4/2026, com hipóteses que começariam em dezembro de 2026.",
+   nova:"Simples Nacional: 1º/01/2027 para as alíneas \"d\" a \"h\" do inciso III e 1º/03/2027 para as demais hipóteses. Plataformas digitais e serviços dos itens 1.03, 1.05, 1.09 e 16.01: 1º/03/2027. Bens imateriais, cobrança condominial, locações e demais serviços: 1º/01/2027.",
+   base:{tipo:"Ato Conjunto", numero:"RFB/CGIBS nº 7", ano:"2026", orgao:"Receita Federal do Brasil e Comitê Gestor do IBS", pub:rlT(13,11,2026), disp:"Altera o art. 1º do Ato Conjunto RFB/CGIBS nº 4/2026"},
+   quem:"Todos os emissores de documentos fiscais eletrônicos, com datas próprias para os optantes do Simples Nacional.",
+   rotina:"Conferir, por cliente, em qual hipótese do cronograma ele se enquadra e se as notas de saída já trazem os campos de IBS e CBS (ver Travessia, Fase 1).",
+   empresario:"Define a partir de quando a nota precisa sair com IBS e CBS. O ato não cria imposto novo.",
+   fazer:["Enquadrar cada cliente na hipótese do cronograma","Conferir as notas de saída na Travessia (Fase 1)","Avisar quem usa emissor próprio sobre a data"],
+   prazos:{pub:rlT(13,11,2026), vig:rlT(13,11,2026), efeitos:rlT(1,3,2027), adeq:"até 28/02/2027 (Simples, demais hipóteses)", cumpr:"1º/01/2027 e 1º/03/2027, conforme a hipótese"},
+   fonte:{nome:"Comitê Gestor do IBS — íntegra do Ato Conjunto RFB/CGIBS nº 7/2026", url:"https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf"},
+   analise:"Ato oficial em vigor desde a publicação no DOU de 13/11/2026. As datas valem por hipótese de operação: o enquadramento de cada cliente precisa ser conferido.",
+   ritual:"A Travessia (Fase 1) usa estas datas para apontar quem segue emitindo fora do padrão.",
+   afeta:(c,p)=>true, verif:rlT(10,3)+2.9*3600000, versoes:[["v1 · 13/11/2026","Publicação no DOU e no sítio do CGIBS"]], kw:["ato conjunto","cronograma","ibs","cbs","simples","documentos fiscais"] },
 
- { id:"RL-2027-0312", nivel:1, ilustr:true, area:"est", areas:["est","fiscal"], abr:"Estadual · GO", uf:"GO", urg:"critica", status:"Publicada · efeitos futuros", conf:"oficial",
-   titulo:"Goiás altera a MVA do ICMS-ST de bebidas e produtos alimentícios a partir de 01/04/2027",
-   resumo:"Decreto estadual de Goiás muda a margem de valor agregado (MVA) usada no cálculo do ICMS-ST de bebidas e de parte dos produtos alimentícios. Compras e vendas com ST em GO terão novo cálculo a partir de 01/04/2027. Vale só para operações em Goiás.",
-   mudou:"Atualiza os percentuais de MVA dos anexos de substituição tributária de bebidas e de produtos alimentícios do regulamento do ICMS de Goiás, para operações internas e interestaduais destinadas a GO.",
-   anterior:"MVA vigente desde a última atualização dos anexos de ST de Goiás.",
-   nova:"Novos percentuais de MVA para os itens listados no decreto, com efeitos a partir de 01/04/2027.",
-   base:{tipo:"Decreto estadual", numero:"10.XXX/2027 (número ilustrativo)", ano:"2027", orgao:"Governo do Estado de Goiás · SEFAZ-GO", pub:rlT(9,3), disp:"Anexos de substituição tributária do RCTE-GO"},
-   quem:"Contribuintes de Goiás que compram, vendem ou industrializam bebidas e produtos alimentícios sujeitos a ST, e fornecedores de outros estados que vendem para GO.",
-   rotina:"Atualizar as tabelas de MVA no sistema fiscal, revisar a precificação com ST e conferir as notas de entrada de abril para checar se o fornecedor aplicou a nova MVA.",
-   empresario:"O custo das mercadorias com ST pode mudar e a margem de venda também. Vale rever preços antes de abril.",
-   fazer:["Atualizar a tabela de MVA no sistema fiscal","Simular o novo ICMS-ST nos itens de maior giro","Avisar compras e comercial sobre possível mudança de custo","Conferir as primeiras notas de entrada de abril"],
-   prazos:{pub:rlT(9,3), vig:rlT(9,3), efeitos:rlT(1,4), adeq:"até 31/03/2027", cumpr:"operações a partir de 01/04/2027"},
-   fonte:{nome:"SEFAZ-GO — Legislação tributária", url:"https://goias.gov.br/economia/"},
-   analise:"Regra estadual: não se aplica a operações internas de outras UFs. Empresas de GO com ST nas entradas precisam conferir se o fornecedor de outro estado aplicou a MVA certa — o erro costuma aparecer como diferença de ICMS-ST a recolher.",
-   ritual:"Na Inteligência Fiscal, as vendas com ST sem ICMS-ST na compra já aparecem como ocorrência.",
-   afeta:(c,p)=>p.uf==="GO"&&p.st, verif:rlT(10,3)+2.8*3600000, versoes:[["v1 · 10/03/2027 03:30","Publicação inicial"]], kw:["icms-st","icms st","mva","goiás","goias","substituição"] },
+ { id:"RL-2026-0702", nivel:1, ilustr:false, area:"folha", areas:["folha","trab","prev"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
+   titulo:"eSocial publica a Nota Técnica S-1.3 nº 08/2026 com ajustes nos leiautes",
+   resumo:"Ajustes nos eventos de admissão e alteração contratual (S-2200 e S-2206), com novos valores para o tipo de jornada para atender à Emenda Constitucional nº 141/2026, e no evento S-5001. Produção em 1º/12/2026 e 14/12/2026.",
+   mudou:"S-2200 e S-2206: campo tpJornada com os valores 13 a 19, nova validação e novo tamanho; descrição do grupo horContratual conforme a Portaria Consolidada MTE nº 1/2025. S-5001: ajustes em campos da base de contribuição.",
+   anterior:"Leiautes S-1.3 consolidados até a NT 07/2026.",
+   nova:"Leiautes S-1.3 consolidados até a NT 08/2026.",
+   base:{tipo:"Nota Técnica", numero:"S-1.3 nº 08/2026", ano:"2026", orgao:"eSocial", pub:rlT(24,11,2026), disp:"Ajustes dos leiautes versão S-1.3"},
+   quem:"Empregadores que enviam eventos ao eSocial, e quem desenvolve os sistemas de folha.",
+   rotina:"Confirmar com o fornecedor do sistema de folha a atualização para a NT 08/2026, principalmente o tipo de jornada no S-2200 e no S-2206.",
+   empresario:"Ajuste técnico de envio. Não muda cálculo de verbas.",
+   fazer:["Confirmar a versão do sistema de folha","Conferir admissões e alterações contratuais enviadas após 1º/12/2026"],
+   prazos:{pub:rlT(24,11,2026), vig:rlT(1,12,2026), efeitos:rlT(14,12,2026), adeq:"antes de 1º/12/2026 (S-2200/S-2206)", cumpr:"produção em 1º/12/2026 e 14/12/2026"},
+   fonte:{nome:"Portal eSocial — Nota Técnica S-1.3 nº 08/2026", url:"https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/nota-tecnica-s-1-3-08-2026.pdf"},
+   analise:"Mudança de leiaute, não de direito trabalhista. O risco é de rejeição de eventos se o sistema não estiver atualizado.",
+   ritual:"",
+   afeta:(c,p)=>p.folha, verif:rlT(10,3)+2.6*3600000, versoes:[["v1 · 24/11/2026","Publicação no Portal eSocial"]], kw:["esocial","nota técnica","s-2200","s-2206","jornada","s-5001"] },
 
- { id:"RL-2027-0313", nivel:1, ilustr:true, area:"folha", areas:["folha","prev","obr"], abr:"Nacional", urg:"alta", status:"Publicada · efeitos futuros", conf:"oficial",
-   titulo:"eSocial publica nova versão do leiaute com mudanças nos eventos de remuneração e desligamento",
-   resumo:"Nova versão do leiaute do eSocial altera campos dos eventos de remuneração (S-1200) e de desligamento (S-2299). Produção restrita em 15/03/2027 e produção em 01/05/2027. Sistemas de folha precisam ser atualizados antes.",
-   mudou:"Inclui campos e regras de validação nos eventos S-1200 e S-2299 e ajusta tabelas de rubricas. A versão anterior continua aceita até 30/04/2027.",
-   anterior:"Leiaute vigente aceito sem os novos campos.",
-   nova:"Novos campos obrigatórios nos eventos S-1200 e S-2299 a partir de 01/05/2027.",
-   base:{tipo:"Nota Técnica / Leiaute", numero:"Leiaute S-1.3 · NT 0X/2027 (número ilustrativo)", ano:"2027", orgao:"Comitê Gestor do eSocial", pub:rlT(9,3), disp:"Eventos S-1200 e S-2299"},
-   quem:"Empregadores e escritórios que transmitem a folha pelo eSocial.",
-   rotina:"Confirmar com o fornecedor do sistema de folha a data da atualização, revisar o cadastro de rubricas e testar na produção restrita.",
-   empresario:"Sem impacto em custo. Se o escritório não atualizar a tempo, eventos podem ser rejeitados e atrasar guias e informações ao trabalhador.",
-   fazer:["Confirmar a versão do sistema de folha","Revisar rubricas afetadas","Testar a transmissão na produção restrita a partir de 15/03","Planejar a virada para 01/05"],
-   prazos:{pub:rlT(9,3), vig:rlT(9,3), efeitos:rlT(1,5), adeq:"produção restrita a partir de 15/03/2027", cumpr:"produção a partir de 01/05/2027"},
-   fonte:{nome:"Portal do eSocial — Documentação técnica", url:"https://www.gov.br/esocial/"},
-   analise:"Mudança de leiaute, não de direito trabalhista: não altera cálculo de verbas. O risco está na janela curta de testes.",
-   afeta:(c,p)=>p.folha, verif:rlT(10,3)+2.7*3600000, versoes:[["v1 · 10/03/2027 03:30","Publicação inicial"]], kw:["esocial","s-1200","s-2299","folha","leiaute"] },
+ { id:"RL-2026-0703", nivel:1, ilustr:false, area:"obr", areas:["obr","fiscal"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
+   titulo:"Resolução CGSN nº 189/2026 determina o Emissor Nacional para a NFS-e do Simples",
+   resumo:"O Comitê Gestor do Simples Nacional determinou o uso exclusivo do Emissor Nacional da NFS-e para as notas de serviço das empresas do Simples. A data de início segue o cronograma de cada município.",
+   mudou:"A NFS-e do optante pelo Simples Nacional passa a ser emitida somente pelo Emissor Nacional (portal web ou integração por API).",
+   anterior:"Emissão pelo sistema próprio de cada município.",
+   nova:"Emissão exclusiva pelo Emissor Nacional, a partir da data definida em cada município.",
+   base:{tipo:"Resolução", numero:"CGSN nº 189", ano:"2026", orgao:"Comitê Gestor do Simples Nacional", pub:rlT(23,4,2026), disp:"Uso do Emissor Nacional da NFS-e pelos optantes do Simples Nacional"},
+   quem:"Prestadores de serviço optantes pelo Simples Nacional.",
+   rotina:"Verificar, por município do cliente, a data em que o sistema municipal deixa de emitir e se o cliente já está habilitado no Emissor Nacional.",
+   empresario:"Muda onde a nota de serviço é emitida. Não muda o imposto.",
+   fazer:["Levantar os clientes do Simples prestadores de serviço","Confirmar a habilitação no Emissor Nacional","Conferir a data do município de cada cliente"],
+   prazos:{pub:rlT(23,4,2026), vig:rlT(23,4,2026), efeitos:null, adeq:"conforme o município", cumpr:"conforme o município (São Paulo: 1º/11/2026)"},
+   fonte:{nome:"Portal NFS-e — obrigatoriedade do Emissor Nacional para o Simples Nacional", url:"https://www.gov.br/nfse/pt-br/noticias/nfs-e-informa-diretrizes-sobre-a-obrigatoriedade-da-emissao-da-nfs-e-nacional-para-optantes-do-simples-nacional"},
+   analise:"Norma nacional com data por município: o alcance real depende da cidade de cada cliente.",
+   ritual:"",
+   afeta:(c,p)=>p.simples&&p.servicos, verif:rlT(10,3)+2.4*3600000, versoes:[["v1 · 23/04/2026","Registro da resolução"]], kw:["cgsn","189","emissor nacional","nfs-e","simples"] },
 
- { id:"RL-2027-0314", nivel:1, ilustr:true, area:"fiscal", areas:["fiscal","reforma"], abr:"Nacional", urg:"alta", status:"Vigente", conf:"oficial",
-   titulo:"Receita Federal publica nova versão do manual do PGDAS-D com o detalhamento das receitas sujeitas a IBS/CBS",
-   resumo:"O manual do PGDAS-D ganha nova versão com orientações para informar receitas sujeitas a IBS e CBS no Simples Nacional. Não muda prazo nem alíquota: muda como preencher. Vale para as apurações transmitidas a partir de agora.",
-   mudou:"Atualiza o manual do PGDAS-D com orientações de preenchimento das receitas segregadas para IBS/CBS e exemplos de atividades mistas.",
-   anterior:"Manual sem o detalhamento de IBS/CBS.",
-   nova:"Manual com orientações de segregação para IBS/CBS, aplicável às transmissões a partir da publicação.",
-   base:{tipo:"Manual / Comunicado", numero:"Manual do PGDAS-D 2027 · versão X (número ilustrativo)", ano:"2027", orgao:"Receita Federal · Comitê Gestor do Simples Nacional", pub:rlT(9,3), disp:"Capítulo de segregação de receitas"},
-   quem:"Empresas do Simples Nacional e os escritórios que transmitem o PGDAS-D.",
-   rotina:"Conferir a segregação de receitas na apuração de fevereiro, principalmente de quem tem atividades mistas.",
-   empresario:"Não muda o valor do DAS por si só; erro de segregação pode gerar diferença a pagar depois.",
-   fazer:["Ler o capítulo de segregação de receitas","Revisar as empresas com atividades mistas","Conferir as apurações de fevereiro antes de transmitir"],
-   prazos:{pub:rlT(9,3), vig:rlT(9,3), efeitos:rlT(9,3), adeq:"imediato", cumpr:"transmissões a partir de 09/03/2027"},
-   fonte:{nome:"Portal do Simples Nacional", url:"https://www8.receita.fazenda.gov.br/SimplesNacional/"},
-   analise:"Material orientativo: não cria obrigação nova, mas é o que a fiscalização usará como referência de preenchimento.",
-   ritual:"A Apuração do Simples Nacional do Argos já segrega as receitas pelos XMLs — vale revisar as empresas com atividades mistas.",
-   afeta:(c,p)=>p.simples, verif:rlT(10,3)+2.6*3600000, versoes:[["v1 · 10/03/2027 03:30","Publicação inicial"]], kw:["pgdas","simples","das","segrega"] },
+ { id:"RL-2026-0704", nivel:1, ilustr:false, area:"fiscal", areas:["fiscal","est"], abr:"Estadual · GO", uf:"GO", urg:"media", status:"Vigente", conf:"oficial",
+   titulo:"Goiás dispensa o credenciamento para não antecipar o ICMS nas saídas interestaduais de grãos",
+   resumo:"A Instrução Normativa nº 1.664 acaba com a exigência de credenciamento prévio para a dispensa do pagamento antecipado do ICMS, a partir de 1º/01/2027, para quem cumprir os requisitos de regularidade.",
+   mudou:"Dispensa do pagamento antecipado do ICMS (art. 1º da IN nº 598/03-GSF) sem credenciamento prévio, limitada ao ICMS declarado e pago nos 12 períodos anteriores.",
+   anterior:"A dispensa dependia de credenciamento prévio na Secretaria da Economia.",
+   nova:"Sem credenciamento, para quem não tem dívida ativa, está adimplente com o ICMS, entrega a EFD e está no DTe.",
+   base:{tipo:"Instrução Normativa", numero:"nº 1.664", ano:"2026", orgao:"Secretaria de Estado da Economia de Goiás", pub:rlT(22,9,2026), disp:"Altera a regra do art. 1º da IN nº 598/03-GSF"},
+   quem:"Contribuintes goianos nas saídas interestaduais de feijão, milho, soja, sorgo e demais mercadorias do art. 1º da IN nº 598/03-GSF.",
+   rotina:"Conferir os quatro requisitos dos clientes do agro em Goiás e consultar no sistema da Secretaria da Economia o valor máximo coberto.",
+   empresario:"Pode deixar de antecipar o ICMS nessas saídas, se estiver em dia.",
+   fazer:["Listar clientes de Goiás com saídas interestaduais de grãos","Conferir dívida ativa, ICMS em dia, EFD e DTe","Consultar o limite no sistema da Secretaria"],
+   prazos:{pub:rlT(22,9,2026), vig:rlT(22,9,2026), efeitos:rlT(1,1,2027), adeq:"até 31/12/2026", cumpr:"a partir de 1º/01/2027"},
+   fonte:{nome:"Secretaria da Economia de Goiás — Estado altera regra de pagamento antecipado do ICMS", url:"https://goias.gov.br/economia/estado-altera-regra-de-pagamento-antecipado-do-icms/"},
+   analise:"Benefício de fluxo de caixa condicionado à regularidade fiscal do cliente.",
+   ritual:"",
+   afeta:(c,p)=>p.uf==="GO"&&/alimentos|atacado|distribui|agro/i.test(c.sector||""), verif:rlT(10,3)+2.2*3600000, versoes:[["v1 · 22/09/2026","Publicação no DOE-GO"]], kw:["goiás","goias","icms","antecipado","grãos","in 1664"] },
 
- { id:"RL-2027-0315", nivel:1, ilustr:true, area:"mun", areas:["mun","fiscal","obr"], abr:"Municipal · Goiânia-GO", uf:"GO", mun:"Goiânia", urg:"media", status:"Publicada · efeitos futuros", conf:"oficial",
-   titulo:"Goiânia passa a emitir NFS-e somente pelo padrão nacional a partir de 01/05/2027",
-   resumo:"A Prefeitura de Goiânia encerra o emissor municipal de NFS-e e adota o emissor e a API do padrão nacional a partir de 01/05/2027. Vale só para prestadores com inscrição em Goiânia.",
-   mudou:"Desativa o emissor municipal e torna obrigatório o padrão nacional da NFS-e para os prestadores inscritos no município.",
-   anterior:"Emissão pelo sistema próprio da prefeitura.",
-   nova:"Emissão exclusiva pelo emissor nacional ou por API do padrão nacional a partir de 01/05/2027.",
-   base:{tipo:"Decreto municipal", numero:"X.XXX/2027 (número ilustrativo)", ano:"2027", orgao:"Prefeitura de Goiânia · Secretaria Municipal de Finanças", pub:rlT(8,3), disp:"Regulamento da NFS-e"},
-   quem:"Prestadores de serviço inscritos em Goiânia.",
-   rotina:"Cadastrar os clientes prestadores no emissor nacional, configurar a integração e ajustar a captura de NFS-e no Argos para o ambiente nacional.",
-   empresario:"Muda a forma de emitir a nota de serviço; sem impacto no ISS a pagar.",
-   fazer:["Listar os clientes prestadores de Goiânia","Fazer o credenciamento no emissor nacional","Testar a emissão antes de 01/05"],
-   prazos:{pub:rlT(8,3), vig:rlT(8,3), efeitos:rlT(1,5), adeq:"até 30/04/2027", cumpr:"a partir de 01/05/2027"},
-   fonte:{nome:"Portal Nacional da NFS-e", url:"https://www.gov.br/nfse/"},
-   analise:"Regra municipal: prestadores de Aparecida de Goiânia, Anápolis ou outros municípios não são afetados por este decreto.",
-   afeta:(c,p)=>p.mun==="Goiânia"&&p.servicos, verif:rlT(10,3)+2.6*3600000, versoes:[["v1 · 09/03/2027 03:30","Publicação inicial"]], kw:["nfs-e","nfse","goiânia","goiania","iss","serviço"] },
+ { id:"RL-2026-0705", nivel:1, ilustr:false, area:"mun", areas:["mun","obr"], abr:"Municipal · São Paulo-SP", uf:"SP", mun:"São Paulo", urg:"alta", status:"Vigente", conf:"oficial",
+   titulo:"São Paulo: Simples Nacional emite NFS-e só pelo Emissor Nacional desde 1º/11/2026",
+   resumo:"A Secretaria Municipal da Fazenda de São Paulo informa que, desde 1º/11/2026, os optantes pelo Simples Nacional emitem a NFS-e pelo Emissor Nacional. O sistema municipal ficou só para consulta e emissão retroativa de fatos até 31/10/2026.",
+   mudou:"Fim da emissão de NFS-e pelo sistema da Prefeitura para optantes do Simples (fatos geradores a partir de 1º/11/2026).",
+   anterior:"Emissão pelo sistema de NFS-e da Prefeitura de São Paulo.",
+   nova:"Emissão pelo Emissor Nacional (aplicação web ou API).",
+   base:{tipo:"Comunicado", numero:"Boletim Informativo SF — novembro/2026", ano:"2026", orgao:"Secretaria Municipal da Fazenda de São Paulo", pub:rlT(1,11,2026), disp:"Aplicação da Resolução CGSN nº 189/2026 no município"},
+   quem:"Prestadores de serviço optantes pelo Simples Nacional estabelecidos em São Paulo.",
+   rotina:"Conferir se os clientes do Simples em São Paulo já emitem pelo Emissor Nacional.",
+   empresario:"A nota de serviço passa a ser emitida em outro sistema.",
+   fazer:["Conferir a habilitação no Emissor Nacional","Orientar a emissão pela web ou API"],
+   prazos:{pub:rlT(1,11,2026), vig:rlT(1,11,2026), efeitos:rlT(1,11,2026), adeq:"até 31/10/2026", cumpr:"desde 1º/11/2026"},
+   fonte:{nome:"Prefeitura de São Paulo — Boletim Informativo SF, novembro/2026", url:"https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-novembro-pdf"},
+   analise:"Comunicado oficial do município aplicando a Resolução CGSN nº 189/2026.",
+   ritual:"",
+   afeta:(c,p)=>p.mun==="São Paulo"&&p.simples&&p.servicos, verif:rlT(10,3)+2.1*3600000, versoes:[["v1 · 01/11/2026","Registro do comunicado municipal"]], kw:["são paulo","nfs-e","emissor nacional","simples"] },
 
- { id:"RL-2027-0316", nivel:1, ilustr:true, area:"obr", areas:["obr","reforma","fiscal"], abr:"Nacional", urg:"media", status:"Publicada · em testes", conf:"oficial",
-   titulo:"EFD-Reinf: nova versão do leiaute com eventos de retenção ligados a IBS/CBS entra em ambiente de testes",
-   resumo:"A EFD-Reinf ganha versão de leiaute com eventos de retenção relacionados aos novos tributos. Por enquanto só em testes: a data de produção ainda será definida. Não há obrigação nova em vigor.",
-   mudou:"Publica leiaute e manual em ambiente de produção restrita, com novos eventos de retenção.",
-   anterior:"Leiaute atual sem os eventos de retenção de IBS/CBS.",
-   nova:"Novos eventos disponíveis apenas em produção restrita; produção depende de ato futuro.",
-   base:{tipo:"Leiaute / Nota orientativa", numero:"Versão 2.X (número ilustrativo)", ano:"2027", orgao:"Receita Federal · SPED", pub:rlT(9,3), disp:"Leiaute da EFD-Reinf"},
-   quem:"Empresas do Lucro Presumido e Real que fazem ou sofrem retenções.",
-   rotina:"Acompanhar; testar quando o fornecedor do sistema liberar.",
-   empresario:"Nenhum efeito imediato.",
-   fazer:["Acompanhar a definição da data de produção","Verificar o plano do fornecedor do sistema"],
-   prazos:{pub:rlT(9,3), vig:null, efeitos:null, adeq:"a definir", cumpr:"a definir em ato futuro"},
-   fonte:{nome:"Portal do SPED", url:"https://www.gov.br/sped"},
-   analise:"Não tratar como obrigação vigente: é ambiente de testes. Vigência depende de regulamentação complementar.",
-   afeta:(c,p)=>p.regular, verif:rlT(10,3)+2.5*3600000, versoes:[["v1 · 10/03/2027 03:30","Publicação inicial"]], kw:["reinf","retenção","retencao"] },
-
- { id:"RL-2027-0317", nivel:1, ilustr:true, area:"trab", areas:["trab","folha"], abr:"Nacional", urg:"media", status:"Vigente", conf:"oficial",
-   titulo:"Portaria do MTE atualiza regras de registro eletrônico de ponto para empresas com acordo coletivo",
-   resumo:"Portaria do Ministério do Trabalho e Emprego ajusta requisitos de registro eletrônico de ponto quando há acordo ou convenção coletiva. Vale desde a publicação, com 90 dias para adequação dos sistemas.",
-   mudou:"Ajusta requisitos técnicos do registro de ponto alternativo previsto em acordo ou convenção coletiva.",
-   anterior:"Requisitos da portaria anterior de registro de ponto.",
-   nova:"Novos requisitos técnicos, com prazo de 90 dias para adequação.",
-   base:{tipo:"Portaria", numero:"MTE nº X.XXX/2027 (número ilustrativo)", ano:"2027", orgao:"Ministério do Trabalho e Emprego", pub:rlT(5,3), disp:"Registro eletrônico de ponto"},
-   quem:"Empregadores que usam registro de ponto alternativo autorizado por acordo ou convenção coletiva.",
-   rotina:"Orientar os clientes empregadores a confirmar com o fornecedor do ponto eletrônico.",
-   empresario:"Pode exigir atualização do sistema de ponto em até 90 dias.",
-   fazer:["Identificar clientes com ponto alternativo","Orientar a verificação com o fornecedor do ponto"],
-   prazos:{pub:rlT(5,3), vig:rlT(5,3), efeitos:rlT(5,3), adeq:"até 03/06/2027", cumpr:"adequação em 90 dias"},
-   fonte:{nome:"Ministério do Trabalho e Emprego", url:"https://www.gov.br/trabalho-e-emprego/"},
-   analise:"Alcance limitado: só para quem adota ponto alternativo por negociação coletiva.",
-   afeta:(c,p)=>p.folha&&c.idx%4===0, verif:rlT(10,3)+2.5*3600000, versoes:[["v1 · 06/03/2027 03:30","Publicação inicial"]], kw:["ponto","mte","trabalho"] },
-
- { id:"RL-2027-0318", nivel:1, ilustr:true, area:"contabil", areas:["contabil"], abr:"Nacional", urg:"info", status:"Futura", conf:"oficial",
-   titulo:"CFC aprova revisão da norma contábil para pequenas e médias empresas, com efeitos a partir de 2028",
-   resumo:"O Conselho Federal de Contabilidade aprovou a revisão da norma para pequenas e médias empresas, alinhada à atualização internacional. Efeitos para exercícios iniciados a partir de 01/01/2028. Não há ação imediata.",
-   mudou:"Revisa critérios de reconhecimento de receita e de arrendamentos na norma aplicável a PMEs.",
-   anterior:"Norma de PMEs na versão vigente.",
-   nova:"Versão revisada aplicável a exercícios iniciados a partir de 01/01/2028.",
-   base:{tipo:"Norma Brasileira de Contabilidade", numero:"NBC TG 1000 (R2) (referência ilustrativa)", ano:"2027", orgao:"Conselho Federal de Contabilidade", pub:rlT(4,3), disp:"Seções de receita e arrendamentos"},
-   quem:"Escritórios que fazem a contabilidade de PMEs.",
-   rotina:"Planejar treinamento da equipe ao longo de 2027.",
-   empresario:"Sem efeito imediato.",
-   fazer:["Programar estudo da norma revisada","Avaliar impacto nos clientes com contratos de longo prazo"],
-   prazos:{pub:rlT(4,3), vig:rlT(4,3), efeitos:rlT(1,1,2028), adeq:"ao longo de 2027", cumpr:"exercícios a partir de 01/01/2028"},
-   fonte:{nome:"Conselho Federal de Contabilidade", url:"https://www.cfc.org.br/"},
-   analise:"Vigência e produção de efeitos são distintas: a norma já foi publicada, mas só produz efeitos em 2028.",
-   afeta:(c,p)=>true, verif:rlT(10,3)+2.4*3600000, versoes:[["v1 · 05/03/2027 03:30","Publicação inicial"]], kw:["cfc","nbc","contábil","contabil","pme"] },
+ { id:"RL-2026-0706", nivel:1, ilustr:false, area:"mun", areas:["mun","fiscal"], abr:"Municipal · Porto Alegre-RS", uf:"RS", mun:"Porto Alegre", urg:"media", status:"Vigente", conf:"oficial",
+   titulo:"Porto Alegre recusa notas de fornecedores sem os campos de IBS e CBS",
+   resumo:"A partir da competência de 3 de agosto de 2026, a Prefeitura de Porto Alegre exige que as notas fiscais dos fornecedores e prestadores do regime regular tragam os campos de IBS e CBS. Notas sem esses campos são devolvidas para correção. Optantes pelo Simples Nacional ficam de fora.",
+   mudou:"Nota de fornecedor do regime regular sem IBS e CBS deixa de ser aceita pela Prefeitura.",
+   anterior:"Notas aceitas sem os campos de IBS e CBS.",
+   nova:"Notas sem os campos devolvidas para correção, o que pode atrasar liquidação e pagamento.",
+   base:{tipo:"Comunicado", numero:"Receita Municipal — 08/07/2026", ano:"2026", orgao:"Prefeitura de Porto Alegre · Secretaria Municipal da Fazenda", pub:rlT(8,7,2026), disp:"Com base no art. 118 da Resolução CGIBS nº 6/2026"},
+   quem:"Fornecedores e prestadores do regime regular que vendem para a Prefeitura de Porto Alegre.",
+   rotina:"Para clientes que fornecem à Prefeitura de Porto Alegre, conferir os campos de IBS e CBS nas notas emitidas para ela.",
+   empresario:"Em 2026 os valores de IBS e CBS são só informativos: não muda o valor do contrato.",
+   fazer:["Identificar clientes fornecedores da Prefeitura de Porto Alegre","Conferir os campos de IBS e CBS nas notas"],
+   prazos:{pub:rlT(8,7,2026), vig:rlT(3,8,2026), efeitos:rlT(3,8,2026), adeq:"até 02/08/2026", cumpr:"a partir da competência de 03/08/2026"},
+   fonte:{nome:"Prefeitura de Porto Alegre — Receita Municipal", url:"https://prefeitura.poa.br/smf/receita-municipal/noticias/reforma-tributaria-prefeitura-passara-recusar-notas-sem-informacoes"},
+   analise:"Regra de compras da Prefeitura: só afeta quem vende para ela.",
+   ritual:"",
+   afeta:(c,p)=>p.mun==="Porto Alegre", verif:rlT(10,3)+2.0*3600000, versoes:[["v1 · 08/07/2026","Registro do comunicado"]], kw:["porto alegre","ibs","cbs","fornecedores","recusa"] },
 
  /* ---- Normas reais de base (histórico) ---- */
  { id:"RL-2025-0016", nivel:1, ilustr:false, hist:true, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Vigente", conf:"oficial",
@@ -10324,21 +10581,13 @@ const RL_ITEMS = [
    fonte:{nome:"Portal da Legislação do Planalto", url:"https://www.planalto.gov.br/"}, analise:"Referência constitucional da Reforma.",
    afeta:(c,p)=>true, verif:rlT(10,3)+2.2*3600000, versoes:[["v1","Registro na base histórica"]], kw:["ec 132","emenda","132"] },
 
- /* ---- Nível 2: monitoramento (não é fato legislativo) ---- */
- { id:"RL-M-0091", nivel:2, ilustr:true, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Em consulta pública", conf:"acomp",
-   titulo:"Comitê Gestor do IBS abre consulta pública sobre o regulamento do IBS",
-   resumo:"Minuta em consulta pública até 09/04/2027. Não é norma vigente: o texto pode mudar.", fonte:{nome:"Portal da Reforma Tributária", url:"https://www.gov.br/fazenda/pt-br/assuntos/reforma-tributaria"}, pub:rlT(9,3), afeta:(c,p)=>true, kw:["comitê gestor","consulta"] },
- { id:"RL-M-0092", nivel:2, ilustr:true, area:"fiscal", areas:["fiscal"], abr:"Nacional", urg:"info", status:"Em acompanhamento", conf:"acomp",
-   titulo:"STF inicia julgamento com repercussão geral sobre base de cálculo de PIS/Cofins",
-   resumo:"Julgamento em andamento, sem acórdão publicado. Decisão isolada não vira regra geral antes da publicação e da análise do alcance.", fonte:{nome:"Portal do STF", url:"https://portal.stf.jus.br/"}, pub:rlT(9,3), afeta:(c,p)=>p.regular, kw:["stf","pis","cofins"] },
- { id:"RL-M-0093", nivel:2, ilustr:true, area:"obr", areas:["obr","contabil"], abr:"Nacional", urg:"info", status:"Em acompanhamento", conf:"naoval",
-   titulo:"Notícias apontam possível prorrogação do prazo da ECF 2027",
-   resumo:"Encontrada só em publicações especializadas, sem ato oficial. Notícia não validada: nada muda até a publicação no Diário Oficial.", fonte:{nome:"Publicação especializada (fonte complementar)", url:"https://www.in.gov.br/"}, pub:rlT(10,3), afeta:(c,p)=>p.regular, kw:["ecf","prorroga"] },
-
- /* ---- Nível 3: revisão especializada (não publicado) ---- */
- { id:"RL-R-0007", nivel:3, ilustr:true, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"alta", status:"Aguardando revisão", conf:"acomp",
-   titulo:"Crédito de CBS em aquisições de uso e consumo pessoal: orientação divergente do texto da LC 214/2025",
-   resumo:"O agente encontrou divergência entre uma orientação publicada e o texto da lei. Por envolver interpretação controversa, fica com o especialista antes de qualquer publicação.", fonte:{nome:"Receita Federal", url:"https://www.gov.br/receitafederal/"}, pub:rlT(9,3), afeta:(c,p)=>p.regular, kw:["crédito","credito","uso e consumo"] }
+ /* ---- Nível 2: monitoramento (não é fato legislativo; fontes de imprensa especializada) ---- */
+ { id:"RL-M-2026-01", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Anunciado · sem homologação", conf:"acomp",
+   titulo:"Ajuste no prazo de recolhimento da CBS: anunciado, ainda sem homologação",
+   resumo:"A Receita Federal anunciou que pretende encaminhar projeto de Lei Complementar para ajustar o prazo de recolhimento da CBS. Não é norma: nada muda até a aprovação e a publicação.", fonte:{nome:"Jornal Contábil — Receita anunciou trocas que afetam empresas em 2027", url:"https://jornalcontabil.com.br/noticia/reforma-tributaria-receita-anunciou-trocas-que-afetam-empresas-em-2027/"}, pub:rlT(1,12,2026), afeta:(c,p)=>true, kw:["cbs","recolhimento","prazo","plp"] },
+ { id:"RL-M-2026-02", nivel:2, ilustr:false, area:"reforma", areas:["reforma"], abr:"Nacional", urg:"info", status:"Anunciado", conf:"acomp",
+   titulo:"Programa de Conformidade da Reforma Tributária para 2027",
+   resumo:"Apresentado pela Receita Federal para dar assistência aos contribuintes na emissão e correção de documentos fiscais no período de adaptação. Acompanhando a publicação do ato que o institui.", fonte:{nome:"Contábeis — Receita adia novos documentos fiscais para março de 2027", url:"https://www.contabeis.com.br/noticias/80799/cadastro"}, pub:rlT(1,12,2026), afeta:(c,p)=>true, kw:["conformidade","documentos fiscais","2027"] },
 ];
 /* ---------- Fontes: catálogo + validação da carteira ----------
    Antes de cada varredura o agente valida a carteira (endereço do CNPJ da matriz e
@@ -10415,7 +10664,7 @@ const RL_CART = (function(){
     const k=uf+"|"+mun; (muns[k]=muns[k]||{uf,mun,cos:new Set(),fil:0}).cos.add(c.id); if(fil) muns[k].fil++; };
   DOC_ALL.forEach(c=>{
     if(RL_SEMEND[c.idx]){ pend.push({c,motivo:RL_SEMEND[c.idx]}); return; }
-    ok++; const [uf,mun]=RL_CITIES[c.idx%10]; add(uf,mun,c,false);
+    ok++; const [uf,mun]=("uf" in c && c.uf) ? [c.uf,c.mun] : RL_CITIES[c.idx%10]; add(uf,mun,c,false);
     (RL_FILIAIS[c.idx]||[]).forEach(([u,m])=>add(u,m,c,true)); });
   return {ok, pend, ufs, muns};
 })();
@@ -10460,7 +10709,7 @@ function renderRadar(){
    <div class="rl-head"><div class="rl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7ee8dc" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1.3" fill="#7ee8dc"/></svg></div>
      <div><h2>Radar Legislativo</h2><div class="sub">Central de Inteligência Contábil, Tributária, Trabalhista e Previdenciária · o que mudou, quem é afetado na sua carteira e o que fazer</div></div>
      <div class="sp"><span class="rl-run" title="Varredura diária às 02h00 (Brasília)"><i></i>Varredura de hoje: 01:50–03:30 · próxima amanhã 02:00</span><button class="link-btn" data-rl="como">Como funciona</button><button class="link-btn" data-rl="biblio">Biblioteca legislativa</button></div></div>
-   <div class="rl-demo">Demonstração: os atos marcados como <b>número ilustrativo</b> são fictícios e servem só para validar a tela. Em produção, o agente publica apenas normas confirmadas em fonte oficial, com link direto para o documento.</div>
+   <div class="rl-demo">Protótipo com <b>normas reais</b>: cada publicação traz o link da fonte oficial e foi conferida em 21/12/2026. A data da tela (10/03/2027) é a da demonstração do Ritual; por isso nenhum ato aparece como "Novo" e só entram no calendário os efeitos posteriores a essa data.</div>
    ${RL.semNovidade?`<div class="rl-keep"><span class="ic">✓</span><div><b>Sem atualização confirmada na varredura de hoje.</b> As ${RL_FONTES.length} fontes da carteira foram consultadas às 02h00 e nada novo com impacto contábil, fiscal, trabalhista ou previdenciário foi publicado. As publicações já existentes continuam abaixo — a mais recente é de ${rlDt(Math.max(...pub.map(i=>i.base.pub)))}.</div><button class="sn-link" data-rl="voltar">Voltar ao dia com publicações</button></div>`:""}
    <div class="rl-sum">
      <button data-rl-u="all" class="${RL.urg==="all"?"on":""}"><b>${novas}</b> novas nas últimas 24h</button>
@@ -10614,6 +10863,202 @@ renderRadar();
 
 
 /* =====================================================================
+   RADAR · CAMADA VISUAL (esferas no topo; categorias e notícias da esfera aberta; tipo de ato em destaque; sem criticidade)
+   Cada publicação mostra o TIPO DE ATO com ícone e cor próprios (emenda, lei
+   complementar, lei, decreto, nota técnica, leiaute, portaria, instrução,
+   resolução, manual, norma contábil), o título e uma linha curta. O resumo, a
+   análise, os prazos e as empresas afetadas ficam no painel que abre no clique.
+   Ícones em SVG de traço (mesmo estilo do Ritual).
+   ===================================================================== */
+const RLI = (p,w=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const RL_DOC = '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>';
+/* Tipos de ato: ordem = da norma mais forte para a mais operacional */
+const RL_TIPOS = [
+  {k:"emenda",  l:"Emenda Constitucional", s:"Muda a Constituição",               c:"#7f1d1d", re:/emenda/i,                     i:RLI('<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10"/><path d="M2 10h20L12 3Z"/>')},
+  {k:"lc",      l:"Lei Complementar",      s:"Regula a Constituição",             c:"#9f1239", re:/lei complementar/i,           i:RLI('<path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>')},
+  {k:"lei",     l:"Lei",                   s:"Cria ou muda direitos e tributos",  c:"#be123c", re:/^lei\b/i,                     i:RLI('<path d="M12 3v18M5 21h14M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0Z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0Z"/>')},
+  {k:"decreto", l:"Decreto",               s:"Regulamenta a lei",                 c:"#1d4ed8", re:/decreto/i,                    i:RLI('<circle cx="12" cy="9" r="6"/><path d="m9 14-2 8 5-3 5 3-2-8"/><path d="m10 9 1.5 1.5L14 8"/>')},
+  {k:"in",      l:"Instrução Normativa",   s:"Orienta como cumprir",              c:"#0369a1", re:/instrução/i,                  i:RLI(RL_DOC+'<path d="M8 13h8M8 17h5"/>')},
+  {k:"ato",     l:"Ato Conjunto",          s:"Norma conjunta da Receita e do Comitê Gestor", c:"#155e75", re:/ato conjunto/i, i:RLI(RL_DOC+'<path d="M8 15h3M13 15h3M11.5 15h1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/>')},
+  {k:"res",     l:"Resolução",             s:"Decisão de órgão colegiado",        c:"#0e7490", re:/resolução/i,     i:RLI(RL_DOC+'<path d="m9 15 2 2 4-4"/>')},
+  {k:"port",    l:"Portaria",              s:"Ato de ministério ou órgão",        c:"#7c3aed", re:/portaria/i,                   i:RLI(RL_DOC+'<circle cx="12" cy="15" r="3"/>')},
+  {k:"nt",      l:"Nota Técnica",          s:"Regra de emissão e validação",      c:"#0b7a74", re:/^nota técnica/i,              i:RLI(RL_DOC+'<path d="m10 13-2 2 2 2M14 13l2 2-2 2"/>')},
+  {k:"leiaute", l:"Leiaute",               s:"Campos e formato do arquivo",       c:"#0f766e", re:/leiaute|layout/i,             i:RLI('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>')},
+  {k:"manual",  l:"Manual / Comunicado",   s:"Como preencher ou declarar",        c:"#475569", re:/manual|comunicado/i,          i:RLI('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/>')},
+  {k:"nbc",     l:"Norma Contábil",        s:"NBC / CPC do CFC",                  c:"#2b6cb0", re:/contabilidade|nbc|cpc/i,      i:RLI('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>')},
+];
+const RL_TIPO_OUTRO = {k:"outro", l:"Outro ato", s:"Documento oficial", c:"#64748b", i:RLI(RL_DOC)};
+const rlTipo = it => { const t=(it.base&&it.base.tipo)||""; return RL_TIPOS.find(x=>x.re.test(t)) || RL_TIPO_OUTRO; };
+const RL_AREA_ICO = {
+  reforma:RLI('<path d="M12 3v18M5 21h14M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0Z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0Z"/>'),
+  fiscal:RLI('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z"/><path d="M9 7h6M9 11h6M9 15h4"/>'),
+  contabil:RLI('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v4H8z"/>'),
+  folha:RLI('<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/>'),
+  trab:RLI('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'),
+  prev:RLI('<path d="M12 2a10 10 0 0 0-10 10h20A10 10 0 0 0 12 2Z"/><path d="M12 12v7a2 2 0 0 0 4 0"/>'),
+  soc:RLI('<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>'),
+  obr:RLI('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/>'),
+  est:RLI('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>'),
+  mun:RLI('<path d="M3 21h18M4 21V10h16v11M12 3 3 8h18Z"/><path d="M8 13v5M12 13v5M16 13v5"/>'),
+};
+const RL_PIN = RLI('<path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/>',2.4);
+RL.tipo = "all";
+
+/* Card compacto: só o cabeçalho. Tudo o mais no painel do clique. */
+rlCard = function(i){
+  const T=rlTipo(i), ef=i.prazos.efeitos, d=ef?rlDays(ef):null, n=rlCos(i).length;
+  const prazo = !ef ? "efeitos a definir" : d>0 ? `efeitos em <b>${d} dias</b>` : "<b>em vigor</b>";
+  return `<button class="rl-card rlh u-${RL_URG[i.urg][1]}" data-rl-open="${i.id}" data-rl-tipo="${T.k}" style="--tc:${T.c}" aria-label="${rlEsc(T.l)}: ${rlEsc(i.titulo)}. Abrir análise">
+    <span class="rlh-tipo"><span class="rlh-ic">${T.i}</span><span class="rlh-tl">${rlEsc(T.l)}</span></span>
+    <span class="rlh-body">
+      <span class="rlh-top">${rlTag(i.urg)}${rlNew(i)?'<span class="rlh-nv"><i></i>Novo</span>':""}<span class="rlh-ab">${RL_PIN}${rlEsc(i.abr)}</span></span>
+      <h3>${rlEsc(i.titulo)}</h3>
+      <span class="rlh-line"><span class="rlh-area">${RL_AREA_ICO[i.area]||""}${rlEsc(RL_AREAS[i.area])}</span><span>${prazo}</span><span>${n?`<b>${n}</b> empresa${n>1?"s":""} no alcance`:"fora da carteira"}</span></span>
+    </span>
+    <span class="rlh-go" aria-hidden="true">${RLI('<path d="m9 6 6 6-6 6"/>',2.4)}</span>
+  </button>`;
+};
+
+/* Barra "Tipo de ato": todos os tipos aparecem (legenda dos ícones); os sem publicação ficam apagados. */
+/* ---------- Agrupamento por esfera e categorias simplificadas ----------
+   Cada notícia fica em UMA categoria (pela área principal) e em UMA esfera (pela abrangência). */
+const RL_CATS = [
+  {k:"reforma", l:"Reforma Tributária",           de:["reforma"],             i:RL_AREA_ICO.reforma},
+  {k:"trib",    l:"Tributário",                   de:["fiscal","est","mun"],  i:RL_AREA_ICO.fiscal},
+  {k:"trab",    l:"Trabalhista e Previdenciário", de:["folha","trab","prev"], i:RL_AREA_ICO.folha},
+  {k:"cont",    l:"Contábil e Societário",        de:["contabil","soc"],      i:RL_AREA_ICO.contabil},
+  {k:"obr",     l:"Obrigações Acessórias",        de:["obr"],                 i:RL_AREA_ICO.obr},
+];
+const rlCat = it => RL_CATS.find(c=>c.de.includes(it.area)) || RL_CATS[1];
+const RL_ESFERAS = [
+  {k:"fed", l:"Federal",   s:"União, Receita Federal, ministérios e órgãos nacionais", c:"#062c35", i:RLI('<path d="M5 22V3"/><path d="M5 4h12l-2.5 4.5L17 13H5"/>',2)},
+  {k:"est", l:"Estadual",  s:"Governos e secretarias de Fazenda dos estados",          c:"#15803d", i:RL_AREA_ICO.est},
+  {k:"mun", l:"Municipal", s:"Prefeituras e secretarias de Finanças",                  c:"#a16207", i:RL_AREA_ICO.mun},
+];
+const rlEsfera = it => /^estadual/i.test(it.abr||"") ? "est" : /^municipal/i.test(it.abr||"") ? "mun" : "fed";
+RL.cat = "all"; RL.esf = null;   /* esfera aberta; null = a que tem mais publicações */
+/* Card de notícia (layout de lista): tipo de ato à esquerda, só o cabeçalho; sem criticidade. */
+rlCard = function(i){
+  const T=rlTipo(i), ef=i.prazos.efeitos, d=ef?rlDays(ef):null, n=rlCos(i).length, C=rlCat(i);
+  const prazo = !ef ? "efeitos a definir" : d>0 ? `efeitos em <b>${d} dias</b>` : "<b>em vigor</b>";
+  return `<button class="rl-card rlh" data-rl-open="${i.id}" data-rl-tipo="${T.k}" style="--tc:${T.c}" aria-label="${rlEsc(T.l)}: ${rlEsc(i.titulo)}. Abrir análise">
+    <span class="rlh-tipo"><span class="rlh-ic">${T.i}</span><span class="rlh-tl">${rlEsc(T.l)}</span></span>
+    <span class="rlh-body">
+      <span class="rlh-top">${rlNew(i)?'<span class="rlh-nv"><i></i>Novo</span>':""}<span class="rlh-ab">${RL_PIN}${rlEsc(i.abr)}</span></span>
+      <h3>${rlEsc(i.titulo)}</h3>
+      <span class="rlh-line"><span class="rlh-area">${C.i}${rlEsc(C.l)}</span><span>${prazo}</span><span>${n?`<b>${n}</b> empresa${n>1?"s":""} no alcance`:"fora da carteira"}</span></span>
+    </span>
+    <span class="rlh-go" aria-hidden="true">${RLI('<path d="m9 6 6 6-6 6"/>',2.4)}</span>
+  </button>`;
+};
+/* ---------- "Entram em vigor": calendário (menos texto, mais visual) ---------- */
+RL.calM = null; RL.calD = null;   /* calD só é preenchido quando o usuário toca num dia */
+const RL_MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const rlDia = ts => { const d=new Date(ts); return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(); };
+function rlCalendario(){
+  const ICAL=RLI('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',2.2);
+  let due=rlPub().filter(i=>i.prazos.efeitos && i.prazos.efeitos>=rlDia(RL_TODAY)).sort((a,b)=>a.prazos.efeitos-b.prazos.efeitos);
+  const passado=!due.length;   /* sem data à frente: mostra as últimas que entraram em vigor */
+  if(passado) due=rlPub().filter(i=>i.prazos.efeitos).sort((a,b)=>b.prazos.efeitos-a.prazos.efeitos);
+  if(!due.length) return `<h3><span class="rlx-hi">${ICAL}</span>Entram em vigor</h3><p class="sn-note">Nenhuma norma com data de efeitos.</p>`;
+  const prox=due[0], proxD=rlDia(prox.prazos.efeitos), noDia=t=>due.filter(i=>rlDia(i.prazos.efeitos)===t), mesDe=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth();};
+  if(RL.calM==null) RL.calM=mesDe(proxD);
+  const Y=Math.floor(RL.calM/12), M=RL.calM%12, first=new Date(Y,M,1), nDias=new Date(Y,M+1,0).getDate(), off=(first.getDay()+6)%7;
+  const hoje=rlDia(RL_TODAY), dias=Math.abs(Math.ceil((proxD-hoje)/RL_D)), qtdProx=noDia(proxD).length;
+  const sel = RL.calD!=null && mesDe(RL.calD)===RL.calM ? RL.calD : null;   /* dia aberto (só depois do clique) */
+  const evMes=due.filter(i=>mesDe(i.prazos.efeitos)===RL.calM).length;
+  const cel=t=>{ const d=new Date(t).getDate(), ev=noDia(t);
+    return ev.length
+      ? `<button class="rlc-d ev ${sel===t?"sel":""}" data-rl-cd="${t}" style="--dc:${rlTipo(ev[0]).c}" aria-pressed="${sel===t}" aria-label="${d} de ${RL_MESES[M]}: ${ev.length} norma${ev.length>1?"s":""} entra${ev.length>1?"m":""} em vigor">${d}${ev.length>1?`<i>${ev.length}</i>`:""}</button>`
+      : `<span class="rlc-d ${t===hoje?"hoje":""}">${d}</span>`; };
+  let grid="";
+  if(sel){ /* calendário reduzido: só a semana do dia escolhido */
+    const sd=new Date(sel), ini=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()-((sd.getDay()+6)%7));
+    for(let k=0;k<7;k++){ const t=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+k).getTime(); grid+= new Date(t).getMonth()===M ? cel(t) : '<span class="rlc-x"></span>'; }
+  } else {
+    for(let k=0;k<off;k++) grid+='<span class="rlc-x"></span>';
+    for(let d=1; d<=nDias; d++) grid+=cel(new Date(Y,M,d).getTime());
+  }
+  const doDia=sel?noDia(sel):[];
+  return `<h3><span class="rlx-hi">${ICAL}</span>Entram em vigor<span class="sp" style="font-size:11.5px;color:var(--muted)">${passado?"nenhuma data à frente":due.length+" norma"+(due.length>1?"s":"")+" à frente"}</span></h3>
+    <button class="rlc-hero ${passado?"past":""}" data-rl-cm="${mesDe(proxD)}" data-rl-cd="${proxD}" style="--dc:${rlTipo(prox).c}" aria-label="Próxima data: ${new Date(proxD).getDate()} de ${RL_MESES[new Date(proxD).getMonth()]}, em ${dias} dias. Ver as normas">
+      <span class="rlc-big"><b>${String(new Date(proxD).getDate()).padStart(2,"0")}</b><small>${RL_MESES[new Date(proxD).getMonth()].slice(0,3)}</small></span>
+      <span class="rlc-ht"><small>${passado?"Última entrada em vigor":"Próxima data"}</small><b>${passado?"há "+dias+" dia"+(dias>1?"s":""):"em "+dias+" dia"+(dias>1?"s":"")}</b><span>${qtdProx} norma${qtdProx>1?"s":""} ${passado?(qtdProx>1?"entraram":"entrou"):(qtdProx>1?"entram":"entra")} em vigor</span></span>
+      <span class="rlc-pulse" aria-hidden="true"></span>
+    </button>
+    <div class="rlc-box ${sel?"mini":""}">
+      <div class="rlc-nav"><button data-rl-cm="${RL.calM-1}" aria-label="Mês anterior">${RLI('<path d="m15 6-6 6 6 6"/>',2.4)}</button><b>${RL_MESES[M]} ${Y}<span>${evMes?evMes+" norma"+(evMes>1?"s":"")+" no mês":"nenhuma norma no mês"}</span></b><button data-rl-cm="${RL.calM+1}" aria-label="Próximo mês">${RLI('<path d="m9 6 6 6-6 6"/>',2.4)}</button></div>
+      <div class="rlc-grid">${["S","T","Q","Q","S","S","D"].map(x=>`<span class="rlc-w">${x}</span>`).join("")}${grid}</div>
+      ${sel?`<button class="rlc-mes" data-rl-cfechar="1">${RLI('<path d="m6 9 6 6 6-6"/>',2.4)}Ver o mês inteiro</button>`:`<p class="rlc-dica">Toque num dia colorido para ver as normas.</p>`}
+    </div>
+    ${sel?`<div class="rlc-sel"><small>${String(new Date(sel).getDate()).padStart(2,"0")} de ${RL_MESES[new Date(sel).getMonth()]} · ${doDia.length} norma${doDia.length>1?"s":""}</small>`+doDia.map(i=>{ const T=rlTipo(i); return `<button class="rlc-it" data-rl-open="${i.id}" style="--tc:${T.c}"><span class="rlh-ic sm">${T.i}</span><span><em>${rlEsc(T.l)} · ${rlEsc(i.abr)}</em><b>${rlEsc(i.titulo)}</b></span></button>`; }).join("")+`</div>`:""}`;
+}
+function rlMontar(){
+  const el=$("#rlPanel"); if(!el) return;
+  const pub=rlPub(), noCart=i=>!RL.carteira||rlCos(i).length;
+  const porEsf=k=>pub.filter(i=>rlEsfera(i)===k);
+  if(!RL.esf) RL.esf=[...RL_ESFERAS].sort((a,b)=>porEsf(b.k).length-porEsf(a.k).length)[0].k;
+  const E=RL_ESFERAS.find(x=>x.k===RL.esf);
+  /* 1 · sem a linha de criticidade */
+  const sum=el.querySelector(".rl-sum"); if(sum) sum.remove();
+  /* 2 · três cards de esfera (resumo, clicáveis) */
+  const cards=`<div class="rle-grid" role="tablist" aria-label="Esfera">${RL_ESFERAS.map(x=>{ const I=porEsf(x.k), nv=I.filter(rlNew).length;
+    return `<button class="rle-card ${RL.esf===x.k?"on":""}" role="tab" aria-selected="${RL.esf===x.k}" data-rl-esf="${x.k}" style="--ec:${x.c}">
+      <span class="rle-ic">${x.i}</span>
+      <span class="rle-num"><b>${I.length}</b><span>${x.l}</span></span>
+      ${nv?`<span class="rlh-nv rle-nv"><i></i>${nv} nova${nv>1?"s":""}</span>`:""}
+      <span class="rle-desc">${x.s}</span>
+      <span class="rle-ver">${RL.esf===x.k?"Mostrando abaixo":"Ver publicações"} ${RLI('<path d="m6 9 6 6 6-6"/>',2.4)}</span>
+    </button>`; }).join("")}</div>`;
+  /* 3 · dentro da esfera aberta: categorias (uma por notícia) e tipo de ato */
+  const naEsf=porEsf(RL.esf).filter(noCart);
+  const cats=RL_CATS.filter(c=>naEsf.some(i=>rlCat(i).k===c.k));
+  if(RL.cat!=="all" && !cats.some(c=>c.k===RL.cat)) RL.cat="all";
+  const naCat=naEsf.filter(i=>RL.cat==="all"||rlCat(i).k===RL.cat);
+  const tipos=RL_TIPOS.filter(t=>naCat.some(i=>rlTipo(i).k===t.k));
+  if(RL.tipo!=="all" && !tipos.some(t=>t.k===RL.tipo)) RL.tipo="all";
+  const L=naCat.filter(i=>RL.tipo==="all"||rlTipo(i).k===RL.tipo).sort((a,b)=>(a.prazos.efeitos||9e15)-(b.prazos.efeitos||9e15));
+  const areas=el.querySelector(".rl-areas"), tg=areas&&areas.querySelector(".tg");
+  const filtros=`<div class="rle-open" style="--ec:${E.c}">
+      <div class="rle-open-h"><span class="rle-ic sm">${E.i}</span><b>${E.l}</b><span>${naEsf.length} publicaç${naEsf.length===1?"ão":"ões"}${RL.carteira?" que afetam a carteira":""}</span></div>
+      <div class="rl-areas rle-cats"><button data-rl-c="all" class="${RL.cat==="all"?"on":""}">Todas as categorias<span>${naEsf.length}</span></button>${cats.map(c=>{ const n=naEsf.filter(i=>rlCat(i).k===c.k).length; return `<button data-rl-c="${c.k}" class="rlx-chip ${RL.cat===c.k?"on":""}">${c.i}${rlEsc(c.l)}<span>${n}</span></button>`; }).join("")}</div>
+      ${tipos.length>1?`<div class="rlh-tipos"><span class="rlh-tipos-l">Tipo de ato</span><button data-rl-t="all" class="${RL.tipo==="all"?"on":""}">Todos<span>${naCat.length}</span></button>${tipos.map(t=>`<button data-rl-t="${t.k}" class="${RL.tipo===t.k?"on":""}" style="--tc:${t.c}" title="${rlEsc(t.l)}: ${rlEsc(t.s)}">${t.i}${rlEsc(t.l)}<span>${naCat.filter(i=>rlTipo(i).k===t.k).length}</span></button>`).join("")}</div>`:""}
+    </div>`;
+  if(areas){ areas.insertAdjacentHTML("beforebegin", cards+filtros); const novo=el.querySelector(".rle-open"); if(tg){ tg.classList.add("rle-cart"); novo.querySelector(".rle-open-h").appendChild(tg); } areas.remove(); }
+  /* 4 · lista no layout anterior (notícias à esquerda, prazos e acompanhamento à direita) */
+  const list=el.querySelector(".rl-grid .rl-list");
+  if(list) list.innerHTML = L.map(rlCard).join("") || `<div class="rl-empty"><b>Nenhuma publicação ${E.k==="fed"?"federal":E.k==="est"?"estadual":"municipal"} neste filtro.</b>Escolha outra categoria ou outra esfera.</div>`;
+  /* 5 · lateral: ícones e cor do tipo de ato */
+  const ico = {"📅":RLI('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',2.2), "👁":RLI('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',2.2), "🛡":RLI('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/>',2.4)};
+  const calSec=[...el.querySelectorAll(".rl-side section")].find(sec=>{ const h=sec.querySelector("h3"); return h&&h.innerHTML.trim().startsWith("📅"); });
+  if(calSec){ calSec.classList.add("rlc"); calSec.innerHTML=rlCalendario(); }
+  el.querySelectorAll(".rl-side h3").forEach(h=>{ const k=Object.keys(ico).find(e=>h.innerHTML.trim().startsWith(e)); if(k) h.innerHTML='<span class="rlx-hi">'+ico[k]+'</span>'+h.innerHTML.trim().slice(k.length).trim(); });
+  el.querySelectorAll(".rl-side .rl-due[data-rl-open]").forEach(b=>{ const it=RL_ITEMS.find(x=>x.id===b.dataset.rlOpen); if(!it) return; const T=rlTipo(it), dt=b.querySelector(".dt"); if(dt) dt.style.background=T.c; const tx=b.querySelector(".tx"); if(tx&&!tx.querySelector(".rlx-due-ic")) tx.insertAdjacentHTML("afterbegin",`<span class="rlx-due-ic" style="color:${T.c}">${T.i}${rlEsc(T.l)}</span>`); });
+  el.querySelectorAll(".rl-side .rl-tag.critica,.rl-side .rl-tag.alta,.rl-side .rl-tag.media,.rl-side .rl-tag.info").forEach(t=>t.remove());
+}
+/* Painel do clique: abre com o tipo de ato em destaque, e depois tudo o que antes ficava no card. */
+function rlTipoHead(i){
+  const T=rlTipo(i), B=i.base||{}, cos=rlCos(i);
+  return `<div class="rlh-dhead" style="--tc:${T.c}"><span class="rlh-ic big">${T.i}</span><div><small>${rlEsc(T.l)} · ${rlEsc(T.s)}</small><b>${rlEsc(B.tipo||T.l)}${B.numero?" "+rlEsc(B.numero):""}</b><span>${rlEsc(B.orgao||"")}${B.pub?" · publicada em "+rlDt(B.pub):""}</span></div></div>
+    <div class="rlh-dres">${cos.length?`<span class="rlh-chip">${RLI('<path d="M3 21h18M5 21V7l7-4 7 4v14"/>',2.2)}<b>${cos.length}</b> empresa${cos.length>1?"s":""} da carteira no alcance</span>`:""}</div>`;
+}
+(function(){
+  const o=rlOpen; rlOpen=function(id){ o(id); try{ const i=RL_ITEMS.find(x=>x.id===id); const b=$("#drawerBody"); if(i&&b&&!b.querySelector(".rlh-dhead")) b.insertAdjacentHTML("afterbegin",rlTipoHead(i)); b&&b.querySelectorAll(".rl-tag.critica,.rl-tag.alta,.rl-tag.media,.rl-tag.info").forEach(t=>t.remove()); }catch(e){} };
+  /* Biblioteca: o tipo de ato com ícone em cada linha (onde aparecem a Lei Complementar 214 e a Emenda 132) */
+  const bq=rlBiblio; rlBiblio=function(q){ bq(q); try{ document.querySelectorAll("#drawerBody tr").forEach(tr=>{ const btn=tr.querySelector("[data-rl-open]"); const it=btn&&RL_ITEMS.find(x=>x.id===btn.dataset.rlOpen); const td=tr.children[1]; if(it&&td&&!td.querySelector(".rlh-bt")){ const T=rlTipo(it); td.insertAdjacentHTML("afterbegin",`<span class="rlh-bt" style="--tc:${T.c}">${T.i}${rlEsc(T.l)}</span><br>`); } }); }catch(e){} };
+  const r=renderRadar; renderRadar=function(){ r(); try{ rlMontar(); }catch(e){ console.error("Radar visual:",e); } };
+  document.addEventListener("click", e=>{ const b=e.target.closest("[data-rl-t]"); if(!b||b.disabled) return; RL.tipo=b.dataset.rlT; renderRadar(); });
+  document.addEventListener("click", e=>{ const b=e.target.closest("[data-rl-esf]"); if(!b) return; RL.esf=b.dataset.rlEsf; RL.cat="all"; RL.tipo="all"; renderRadar(); });
+  document.addEventListener("click", e=>{ const b=e.target.closest("[data-rl-cd],[data-rl-cm],[data-rl-cfechar]"); if(!b) return;
+    if(b.dataset.rlCfechar){ RL.calD=null; }
+    else { if(b.dataset.rlCm) RL.calM=+b.dataset.rlCm; if(b.dataset.rlCd){ const t=+b.dataset.rlCd; RL.calD = (RL.calD===t && !b.classList.contains("rlc-hero")) ? null : t; } else RL.calD=null; }
+    renderRadar(); });
+  document.addEventListener("click", e=>{ const b=e.target.closest("[data-rl-c]"); if(!b||b.disabled) return; RL.cat=b.dataset.rlC; RL.tipo="all"; renderRadar(); });
+  renderRadar();
+})();
+
+
+/* =====================================================================
    GUARDIÃO DO SIMPLES + TRAVESSIA — motivo novo para abrir o Ritual todo dia
    Guardião: receita bruta acumulada NO ANO-CALENDÁRIO de cada cliente do Simples
    frente ao sublimite (R$ 3,6 mi) e ao teto (R$ 4,8 mi), quanto andou desde ontem
@@ -10635,10 +11080,15 @@ const gtMi = v => v==null ? "—" : (v>=1e6 ? "R$ "+(v/1e6).toLocaleString("pt-B
 const gtPP = v => (v>=0?"+":"")+v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" p.p.";
 const gtShort = n => n.replace(/^Empresa\s+/,"").replace(/\s+(Ltda\.?|S\.A\.|Eireli|ME|EPP)$/i,"");
 const gtDt = ts => { const d=new Date(ts), p=n=>String(n).padStart(2,"0"); return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear(); };
-const GT_LS = "argos.gt.confirmados";
-let GT_CONF = (()=>{ try{ return JSON.parse(localStorage.getItem(GT_LS)||"{}")||{}; }catch(e){ return {}; } })();
-const gtSaveConf = () => { try{ localStorage.setItem(GT_LS, JSON.stringify(GT_CONF)); }catch(e){} };
-const GT = {aba:null, ordem:"perto", todos:false, diaCalmo:false};
+/* Ações do analista sobre cada alerta: {id: {t:"conf"|"avis"|"desc", motivo, por, ts}}.
+   Quem tem ação sai de "Pendentes" e vai para "Tratadas ou sem risco"; Desfazer devolve. */
+const GT_LS = "argos.gt.acoes";
+const GT_USER = "Ana";                       /* usuário da demonstração */
+let GT_ACAO = (()=>{ try{ return JSON.parse(localStorage.getItem(GT_LS)||"{}")||{}; }catch(e){ return {}; } })();
+const gtSaveAcao = () => { try{ localStorage.setItem(GT_LS, JSON.stringify(GT_ACAO)); }catch(e){} };
+const GT_TIPO = {conf:{t:"Risco confirmado", c:"conf"}, avis:{t:"Cliente avisado", c:"avis"}, desc:{t:"Descartado", c:"desc"}};
+const GT_MOTIVOS = ["Receita atípica", "Já tratado com o cliente", "Projeção não reflete a operação", "Cliente vai sair do Simples"];
+const GT = {vista:"pend", aba:null, abaT:"todas", ordem:"perto", todos:false, fech:{}, descartando:null};
 let GT_CACHE = null;
 
 /* ---------- Dados: um registro por cliente do Simples ---------- */
@@ -10667,28 +11117,55 @@ const GT_CURTO = {ok:"sem risco", aten:"risco médio", alto:"pode passar o subli
 /* Escala do gráfico: 0 a 5,76 mi (teto + 20%), para caber quem projeta acima do teto. */
 const GT_ESC = SN_TETO*1.2;
 const gtX = v => Math.max(0, Math.min(v/GT_ESC*100, 100));
+const gtRisco = r => !r.parcial && (GT_RISK.includes(r.lvl) || r.lvl==="aten");
+const gtPend  = r => gtRisco(r) && !GT_ACAO[r.co.id];
+/* Aba Pendentes: só risco elevado e médio sem ação */
 const GT_ABAS = [
-  {k:"alto",  t:"Risco elevado", c:"#e02b2b", f:r=>GT_RISK.includes(r.lvl)},
-  {k:"medio", t:"Risco médio",   c:"#f5a300", f:r=>r.lvl==="aten"},
-  {k:"sem",   t:"Sem risco",     c:"#0b7a74", f:r=>r.lvl==="ok"},
-  {k:"todas", t:"Todas",         c:"#56656b", f:()=>true},
+  {k:"alto",  t:"Risco elevado", c:"#e02b2b", f:r=>gtPend(r) && GT_RISK.includes(r.lvl)},
+  {k:"medio", t:"Risco médio",   c:"#f5a300", f:r=>gtPend(r) && r.lvl==="aten"},
 ];
+/* Aba Tratadas ou sem risco: indicadores consolidados */
+const GT_ABAS_T = [
+  {k:"acao",  t:"Com ação registrada", c:"#2f6fb0", f:r=>gtRisco(r) && !!GT_ACAO[r.co.id]},
+  {k:"sem",   t:"Sem risco",           c:"#0b7a74", f:r=>!r.parcial && r.lvl==="ok"},
+  {k:"todas", t:"Todas",               c:"#56656b", f:r=>!gtPend(r)},
+];
+const gtQuando = ts => { const d=new Date(ts), p=n=>String(n).padStart(2,"0"), t=new Date(GT_TODAY);
+  const dia = (d.getFullYear()===t.getFullYear()&&d.getMonth()===t.getMonth()) ? (d.getDate()===t.getDate()?"hoje":d.getDate()===t.getDate()-1?"ontem":null) : null;
+  return (dia==="ontem" ? "ontem" : p(d.getDate())+"/"+p(d.getMonth()+1)) + " às " + p(d.getHours())+":"+p(d.getMinutes()); };
+/* A ação registra o dia da tela (demonstração) com a hora real do clique */
+const gtAgora = () => { const n=new Date(), d=new Date(GT_TODAY); d.setHours(n.getHours(), n.getMinutes(), 0, 0); return d.getTime(); };
+function gtAcaoCell(r){
+  const id = gtEsc(r.co.id), A = GT_ACAO[r.co.id];
+  if (GT.vista==="pend"){
+    if (GT.descartando===r.co.id) return `<span class="gs-act gs-mot" role="group" aria-label="Motivo do descarte"><small>Motivo do descarte</small>${GT_MOTIVOS.map(m=>`<button class="gs-qa" data-gs-mot="${gtEsc(m)}" data-gs-id="${id}">${gtEsc(m)}</button>`).join("")}<button class="gs-qa x" data-gs-cancel="1">Cancelar</button></span>`;
+    return `<span class="gs-act">
+      <button class="gs-qa conf" data-gs-acao="conf" data-gs-id="${id}" title="Confirmar o risco e avisar o sócio">✓ Confirmar</button>
+      <button class="gs-qa avis" data-gs-acao="avis" data-gs-id="${id}" title="O cliente já foi avisado">✓ Avisado</button>
+      <button class="gs-qa desc" data-gs-acao="desc" data-gs-id="${id}" title="Descartar o alerta com motivo">✕ Descartar</button></span>`;
+  }
+  if (A){ const T = GT_TIPO[A.t];
+    return `<span class="gs-st"><span class="gs-tag ${T.c}">${A.t==="desc"?"✕":"✓"} ${T.t}${A.motivo?" · "+gtEsc(A.motivo):""}</span><small>por ${gtEsc(A.por)} · ${gtQuando(A.ts)}</small></span><button class="gs-undo" data-gs-undo="${id}" title="Desfazer: volta para Pendentes">↺ Desfazer</button>`; }
+  return `<span class="gs-none">${r.parcial?"Buscar histórico":"Sem ação necessária"}</span>`;
+}
 function gtRowHTML(r){
-  const L = gtLv(r), h = gtX(r.hoje), p = r.parcial ? h : gtX(r.P.proj);
+  const L = gtLv(r), h = gtX(r.hoje), p = r.parcial ? h : gtX(r.P.proj), A = GT_ACAO[r.co.id];
   const situ = r.parcial ? `sem histórico: só ${GT_DAY} dias no Argos`
-             : r.foraAno ? `acima do sublimite desde ${+GT_Y-1}` : GT_CURTO[r.lvl];
-  const pill = r.parcial ? '<span class="gs-pill p">PARCIAL</span>' : GT_CONF[r.co.id] ? '<span class="gs-pill c">CONFIRMADO</span>' : "";
-  return `<button class="gs-row" data-gs="${gtEsc(r.co.id)}" aria-label="${gtEsc(r.co.nome)}: faturamento real até hoje ${gtMi(r.hoje)}, projetado até dezembro ${r.parcial?"indisponível":gtMi(r.P.proj)}, ${gtEsc(situ)}. Ver detalhe">
-    <span class="gs-who">${gtEsc(r.nome)}${pill}<small><i class="gs-dot" style="background:${L.c}"></i>${gtEsc(situ)} · ${r._top?"<b>"+gtPP(r.d)+" hoje</b>":gtPP(r.d)+" hoje"}</small></span>
+             : r.foraAno ? `acima do sublimite desde ${+GT_Y-1}` : (r.lvl==="ok" ? "dentro da margem segura" : GT_CURTO[r.lvl]);
+  const pill = r.parcial ? '<span class="gs-pill p">PARCIAL</span>' : "";
+  const cor = (A && A.t==="desc") ? "#f5a300" : L.c;
+  return `<div class="gs-row ${GT.vista}" role="button" tabindex="0" data-gs="${gtEsc(r.co.id)}" aria-label="${gtEsc(r.co.nome)}: faturamento real até hoje ${gtMi(r.hoje)}, projetado até dezembro ${r.parcial?"indisponível":gtMi(r.P.proj)}, ${gtEsc(situ)}. Ver detalhe">
+    <span class="gs-who">${gtEsc(r.nome)}${pill}<small><i class="gs-dot" style="background:${L.c}"></i>${gtEsc(situ)}${r.lvl==="ok"&&!r._top?"":" · "+(r._top?"<b>"+gtPP(r.d)+" hoje</b>":gtPP(r.d)+" hoje")}</small></span>
     <span class="gs-duo">
       <span class="gs-zone s"></span><span class="gs-zone t"></span>
       <span class="gs-mark" style="left:${gtX(SN_SUB)}%"></span><span class="gs-mark t" style="left:${gtX(SN_TETO)}%"></span>
       <span class="gs-b real"><span style="width:${Math.max(h,.8)}%"></span></span>
-      <span class="gs-b proj">${r.parcial?`<em>sem histórico para projetar</em>`:`<span style="width:${Math.max(p,.8)}%;background:${L.c}"></span>`}</span>
+      <span class="gs-b proj">${r.parcial?`<em>sem histórico para projetar</em>`:`<span style="width:${Math.max(p,.8)}%;background:${cor}"></span>`}</span>
     </span>
-    <span class="gs-num"><b style="color:#062c35">${gtMi(r.hoje)}</b></span>
-    <span class="gs-num"><b style="color:${r.parcial?"#7a8a90":L.c}">${r.parcial?"—":gtMi(r.P.proj)}</b>${r.parcial?"":`<small>${Math.round(r.P.proj/SN_SUB*100)}% do sublimite</small>`}</span>
-  </button>`;
+    ${GT.vista==="pend"?`<span class="gs-num"><b style="color:#062c35">${gtMi(r.hoje)}</b></span>`:""}
+    <span class="gs-num"><b style="color:${r.parcial?"#7a8a90":L.c}">${r.parcial?"—":gtMi(r.P.proj)}</b>${r.parcial?"":`<small>${Math.floor(r.P.proj/SN_SUB*100)}% do sublimite</small>`}</span>
+    <span class="gs-acao">${gtAcaoCell(r)}</span>
+  </div>`;
 }
 function gtNews(D){
   const risco = D.filter(r=>["alto","crit"].includes(r.lvl) && r.P.crossS && !r.foraAno).sort((a,b)=>a.P.crossS.localeCompare(b.P.crossS))[0];
@@ -10701,46 +11178,72 @@ function gtNews(D){
 function gtRender(){
   const box = $("#gsPanel"); if (!box) return;
   const D = gtData(), na = D.filter(r=>r.parcial).length;
-  const cnt = Object.fromEntries(GT_ABAS.map(a=>[a.k, D.filter(a.f).length]));
-  if (!GT.aba) GT.aba = cnt.alto ? "alto" : cnt.medio ? "medio" : "todas";
-  const calmo = GT.diaCalmo || (cnt.alto===0 && cnt.medio===0);
-  const aba = GT_ABAS.find(a=>a.k===GT.aba);
-  let L = D.filter(aba.f);
-  L.sort(GT.ordem==="andou" ? (a,b)=>b.d-a.d : (a,b)=>(a.parcial-b.parcial)||(b.ratio-a.ratio));
   const maxD = Math.max(...D.map(r=>r.d)); D.forEach(r=>r._top = r.d===maxD);
-  const shown = GT.todos ? L : L.slice(0,8);
+  const nPend = D.filter(gtPend).length, nTrat = D.length - nPend;
+  const pend = GT.vista==="pend", ABAS = pend ? GT_ABAS : GT_ABAS_T;
+  const cnt = Object.fromEntries(ABAS.map(a=>[a.k, D.filter(a.f).length]));
+  if (pend && (!GT.aba || !cnt[GT.aba])) GT.aba = cnt.alto ? "alto" : "medio";
+  const abaK = pend ? GT.aba : GT.abaT, aba = ABAS.find(a=>a.k===abaK);
+  const ord = GT.ordem==="andou" ? (a,b)=>b.d-a.d : (a,b)=>(a.parcial-b.parcial)||(b.ratio-a.ratio);
   const tick = (v,lbl,cls="") => `<span class="${cls}" style="left:${gtX(v)}%">${lbl}</span>`;
+  const lista = (L, lim) => { const sh = GT.todos ? L : L.slice(0,lim); return {html:sh.map(gtRowHTML).join(""), mais:L.length>lim ? L.length : 0}; };
+  let corpo = "", mais = 0;
+  if (pend){
+    if (!nPend) corpo = `<div class="gs-ok"><b>Nenhuma empresa pendente.</b>Os ${D.length} clientes do Simples estão sem risco ou já têm ação registrada. Veja em "Tratadas ou sem risco".</div>`;
+    else { const L = D.filter(aba.f).sort(ord), X = lista(L, 8); mais = X.mais;
+      corpo = `<div class="gs-list ${GT.todos?"all":""}">${X.html || `<p class="sn-note" style="padding:14px 0">Nenhuma empresa com ${aba.t.toLowerCase()} pendente.</p>`}</div>`; }
+  } else {
+    const G = [];
+    if (abaK!=="sem") G.push({k:"acao", t:"Com ação registrada", L:D.filter(GT_ABAS_T[0].f).sort((a,b)=>GT_ACAO[b.co.id].ts-GT_ACAO[a.co.id].ts), vazio:"Nenhuma ação registrada ainda. Use Confirmar, Avisado ou Descartar na aba Pendentes."});
+    if (abaK!=="acao") G.push({k:"sem", t:"Sem risco previsto", L:D.filter(GT_ABAS_T[1].f).sort(ord), vazio:"Nenhum cliente abaixo de 80% do sublimite."});
+    if (abaK==="todas" && na) G.push({k:"na", t:"Sem histórico para projetar", L:D.filter(r=>r.parcial)});
+    corpo = `<div class="gs-list ${GT.todos?"all":""}">${G.map(g=>{ const f = GT.fech[g.k], X = lista(g.L, g.k==="sem"?8:99);
+      const btn = (!f && X.mais) ? `<button class="link-btn" id="gsMore" style="margin:6px 0 10px">${GT.todos?"Mostrar só os 8 primeiros":"Ver os "+X.mais+" clientes sem risco"}</button>` : "";
+      return `<button class="gs-grp" data-gs-grp="${g.k}" aria-expanded="${!f}"><span class="gs-chev">${f?"›":"⌄"}</span>${g.t} (${g.L.length})</button>${f?"":(X.html||`<p class="sn-note" style="padding:10px 0 12px">${g.vazio}</p>`)}${btn}`; }).join("")}</div>`;
+  }
   box.innerHTML = `
     <div class="panel-head">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b7a74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="M8 14h2l1.5-3 2 5 1.5-2h1"/></svg>
       <h2>Guardião do Simples<span class="gt-new">NOVO</span></h2>
-      <div class="sp"><div class="seg" role="tablist" aria-label="Visão do Guardião">
-        <button data-gsd="0" class="${GT.diaCalmo?"":"on"}">Hoje</button><button data-gsd="1" class="${GT.diaCalmo?"on":""}">Simular dia tranquilo</button>
+      <div class="sp"><div class="seg gs-vis" role="tablist" aria-label="Situação dos alertas">
+        <button role="tab" aria-selected="${pend}" data-gsv="pend" class="${pend?"on":""}">Pendentes <span class="gs-cnt p">${nPend}</span></button><button role="tab" aria-selected="${!pend}" data-gsv="trat" class="${pend?"":"on"}">Tratadas ou sem risco <span class="gs-cnt">${nTrat}</span></button>
       </div></div>
     </div>
     <p class="tv-sub" style="margin:-4px 0 10px">Receita bruta acumulada em ${GT_Y} (ano-calendário) e projeção até dezembro de ${D.length} clientes do Simples. Notas de saída capturadas até ${gtDt(GT_TODAY)}.</p>
-    ${calmo ? `<div class="gs-ok"><b>Sua carteira está saudável hoje.</b>Nenhum dos ${D.length} clientes do Simples projeta mais de 80% do sublimite para ${GT_Y}. Quem mais andou desde ontem: <b>${gtEsc([...D].sort((a,b)=>b.d-a.d)[0].nome)}</b>.</div>` : `
-    <div class="gs-tabs" role="tablist" aria-label="Clientes por risco">${GT_ABAS.map(a=>`<button role="tab" aria-selected="${GT.aba===a.k}" class="gs-tab ${GT.aba===a.k?"on":""}" data-gst="${a.k}" style="--c:${a.c}"><b>${cnt[a.k]}</b>${a.t}</button>`).join("")}</div>
+    ${pend && !nPend ? "" : `<div class="gs-tabs ${pend?"n2":"n3"}" role="tablist" aria-label="Clientes por situação">${ABAS.map(a=>`<button role="tab" aria-selected="${abaK===a.k}" class="gs-tab ${abaK===a.k?"on":""}" data-gst="${a.k}" style="--c:${a.c}"><b>${cnt[a.k]}</b>${a.t}</button>`).join("")}</div>
     <div class="gs-tools"><span class="tv-sub">Ordenar por</span><div class="seg" role="tablist" aria-label="Ordem">
       <button data-gso="perto" class="${GT.ordem!=="andou"?"on":""}">Projeção mais alta</button><button data-gso="andou" class="${GT.ordem==="andou"?"on":""}">Quem mais andou hoje</button>
     </div></div>
-    <div class="gs-head"><span>Cliente</span><span class="gs-scale">${tick(0,"0","z")}${tick(1.2e6,"1,2 mi")}${tick(2.4e6,"2,4 mi")}${tick(SN_SUB,"Sublimite 3,6","k")}${tick(SN_TETO,"Teto 4,8","k")}</span><span class="gs-num">Real até hoje</span><span class="gs-num">Projetado dez</span></div>
-    <div class="gs-list ${GT.todos?"all":""}">${shown.map(gtRowHTML).join("") || `<p class="sn-note" style="padding:14px 0">Nenhum cliente com ${aba.t.toLowerCase()} hoje.</p>`}</div>
-    ${L.length>8?`<button class="link-btn" id="gsMore" style="margin-top:8px">${GT.todos?"Mostrar só os 8 primeiros":"Ver os "+L.length+" clientes"}</button>`:""}
-    <div class="gs-legend">
+    <div class="gs-head ${GT.vista}"><span>Cliente</span><span class="gs-scale">${tick(0,"0","z")}${tick(1.2e6,"1,2 mi")}${tick(2.4e6,"2,4 mi")}${tick(SN_SUB,"Sublimite 3,6","k")}${tick(SN_TETO,"Teto 4,8","k")}</span>${pend?'<span class="gs-num">Real até hoje</span>':""}<span class="gs-num">Projetado dez</span><span>${pend?"":"Status / ação"}</span></div>`}
+    ${corpo}
+    ${mais?`<button class="link-btn" id="gsMore" style="margin-top:8px">${GT.todos?"Mostrar só os 8 primeiros":"Ver os "+mais+" clientes"}</button>`:""}
+    ${pend && !nPend ? "" : `<div class="gs-legend">
       <span><i class="lg-r"></i>Faturamento real acumulado até hoje (barra de cima)</span>
       <span><i class="lg-f"></i>Projetado até dezembro pela média dos últimos 12 meses (barra de baixo, na cor do risco)</span>
       <span><i class="lg-z"></i>Faixa acima do sublimite: ICMS e ISS saem do DAS</span>
-      ${na?`<span>${na} cliente${na>1?"s":""} sem histórico só em "Todas"</span>`:""}
-    </div>
-    <div class="gs-news"><b class="t">Novidade de hoje</b>${gtNews(D)}</div>`}
-    <p class="gs-foot">Risco elevado: projeção passa o sublimite ou o teto. Risco médio: projeção entre 80% e 100% do sublimite. Sem risco: abaixo de 80%. Mesma regra da Apuração do Simples (LC 123/2006, art. 3º e art. 20). Dados de demonstração.</p>`;
+      ${pend && na?`<span>${na} cliente${na>1?"s":""} sem histórico em "Tratadas ou sem risco"</span>`:""}
+    </div>`}
+    ${pend && nPend ? `<div class="gs-news"><b class="t">Novidade de hoje</b>${gtNews(D.filter(r=>!GT_ACAO[r.co.id]))}</div>` : ""}
+    <p class="gs-foot">Risco elevado: projeção passa o sublimite ou o teto. Risco médio: projeção entre 80% e 100% do sublimite. Sem risco: abaixo de 80%. Mesma regra da Apuração do Simples (LC 123/2006, art. 3º e art. 20). O Ritual só registra a ação do analista; não altera nada no cliente. Dados de demonstração.</p>`;
+}
+
+/* Registrar e desfazer ações */
+function gtAcao(id, t, motivo){
+  const r = gtData().find(x=>x.co.id===id); if (!r) return;
+  GT_ACAO[id] = {t, motivo:motivo||null, por:GT_USER, ts:gtAgora()}; gtSaveAcao(); GT.descartando = null;
+  toast(`${gtEsc(r.nome)}: ${GT_TIPO[t].t.toLowerCase()}${motivo?" ("+gtEsc(motivo)+")":""}. Foi para "Tratadas ou sem risco".`);
+  gtRender(); try{ renderPriorities(); }catch(_){}
+}
+function gtDesfazer(id){
+  const r = gtData().find(x=>x.co.id===id); delete GT_ACAO[id]; gtSaveAcao();
+  if (r) toast(`${gtEsc(r.nome)} voltou para Pendentes.`);
+  gtRender(); try{ renderPriorities(); }catch(_){}
 }
 
 /* ---------- Detalhe do cliente (aponta; não trata) ---------- */
 function gtOpen(id){
   const r = gtData().find(x=>x.co.id===id); if (!r) return;
-  const L = gtLv(r), conf = GT_CONF[id];
+  const L = gtLv(r), A = GT_ACAO[id];
   const txt = r.parcial
     ? `Este cliente chegou ao Argos em ${snPerLbl(GT_K)} e ainda não tem as receitas dos meses anteriores. <b>O acumulado mostrado é parcial</b> e não serve para dizer se ele está perto do limite. Busque o histórico nas declarações transmitidas.`
     : r.foraAno
@@ -10759,14 +11262,15 @@ function gtOpen(id){
     <h4 style="margin:14px 0 4px">Caminho do alerta</h4>
     <ol class="gs-steps"><li><b>Analista</b> confere o número e confirma o alerta.</li><li><b>Sócio</b> recebe o aviso com tempo de agir.</li><li><b>Empresário</b> é avisado antes de passar do limite.</li></ol>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-      ${!r.parcial && !r.foraAno && GT_RISK.concat("aten").includes(r.lvl) ? (conf?`<span class="sn-note" style="margin:0">Alerta confirmado em ${gtEsc(conf)}.</span>`:`<button class="sn-btn pri" data-gs-conf="${gtEsc(id)}">Confirmar alerta</button>`) : ""}
+      ${gtRisco(r) ? (A?`<span class="gs-tag ${GT_TIPO[A.t].c}" style="align-self:center">${GT_TIPO[A.t].t}${A.motivo?" · "+gtEsc(A.motivo):""}</span><span class="sn-note" style="margin:0;align-self:center">por ${gtEsc(A.por)} · ${gtQuando(A.ts)}</span><button class="sn-btn" data-gs-undo="${gtEsc(id)}">Desfazer</button>`
+        : `<button class="sn-btn pri" data-gs-acao="conf" data-gs-id="${gtEsc(id)}">Confirmar risco</button><button class="sn-btn" data-gs-acao="avis" data-gs-id="${gtEsc(id)}">Cliente avisado</button>`) : ""}
       <button class="sn-btn" data-gs-sn="${gtEsc(id)}">${r.parcial?"Buscar histórico na Apuração do Simples":"Ver na Apuração do Simples"}</button>
     </div>`});
 }
 
 /* ---------- Prioridades do dia: o Guardião só entra quando há risco real ---------- */
 function gtPrios(){
-  return gtData().filter(r=>GT_RISK.includes(r.lvl) && (!r.foraAno || r.lvl==="teto") && !GT_CONF[r.co.id]).sort((a,b)=>b.ratio-a.ratio).slice(0,2).map(r=>({
+  return gtData().filter(r=>GT_RISK.includes(r.lvl) && (!r.foraAno || r.lvl==="teto") && !GT_ACAO[r.co.id]).sort((a,b)=>b.ratio-a.ratio).slice(0,2).map(r=>({
     id:"gt-"+r.co.id, gid:r.co.id, company:r.nome, full:r.co.nome,
     sc:r.lvl==="alto"?40:44, desc:`Guardião: projeção de ${gtMi(r.P.proj)} para ${GT_Y}${r.P.crossS?" passa o sublimite em "+snPerLbl(r.P.crossS):""}`,
     enc:"Confirmar o alerta e avisar o sócio", nivel:r.lvl==="alto"?"Alta":"Crítica",
@@ -10822,12 +11326,15 @@ const TV_FASES = [
   {n:2, t:"Escolha do regime",        s:"IBS e CBS dentro ou fora do DAS", plano:"insight"},
   {n:3, t:"Impacto e créditos",       s:"Carga e crédito cliente a cliente", plano:"prime"},
 ];
+/* REGRA: contagem regressiva e data só aparecem quando confirmadas em fonte oficial (conf:true).
+   Data em definição vira CENÁRIO, sem dia e sem contagem: o contador se organiza pela contagem,
+   e uma data que muda tira a confiança na informação da Reforma. */
 const TV_MARCOS = [
-  {d:new Date(2027,2,31).getTime(), t:"Fim da janela de março: IBS e CBS dentro ou fora do DAS no 2º semestre de 2027", w:true, ref:"data a confirmar"},
-  {d:new Date(2027,6,1).getTime(),  t:"Começa a valer a opção feita em março (2º semestre)"},
-  {d:new Date(2027,8,30).getTime(), t:"Fim da janela de setembro: opção para o 1º semestre de 2028", w:true, ref:"data a confirmar"},
-  {d:new Date(2028,9,31).getTime(), t:"Senado fixa as alíquotas de CBS e IBS de 2029"},
-];
+  {t:"Janela de opção: IBS e CBS dentro ou fora do DAS para o semestre seguinte", w:true, conf:false, quando:"Data em definição"},
+  {t:"Início dos efeitos da opção feita na janela", conf:false, quando:"Depende da janela"},
+  {t:"Recolhimento da CBS: adiamento anunciado, ainda sem homologação", conf:false, quando:"Em definição"},
+  {t:"Alíquotas de CBS e IBS dos anos seguintes fixadas pelo Senado", conf:false, quando:"Sem data publicada"},
+]
 const TV_EMISSORES = ["Emissor A 4.2","Emissor B 3.1","Emissor C 2.8","Emissor D 5.0","Emissor gratuito SEFAZ"];
 const TV_PROBS = {grupo:"Grupo IBS/CBS ausente", cst:"CST do IBS/CBS ausente", cclass:"cClassTrib ausente", nbs:"NFS-e sem cNBS"};
 const TV_PROBS_L = {grupo:"sem grupo IBS/CBS", cst:"sem CST do IBS/CBS", cclass:"sem cClassTrib", nbs:"NFS-e sem cNBS"};
@@ -10851,14 +11358,14 @@ function tvData(){
     const pctAt = w => nunca ? 0 : Math.max(0, Math.min(1, (w-ini+1)/ramp));
     const serie = Array.from({length:TV_SEM}, (_,i)=>pctAt(i));
     const pct = serie[TV_SEM-1], ontem = serie[TV_SEM-2];
-    const saidas = Math.max(40, Math.round((c.docsByType?.saida||800)/12));   /* notas de saída na semana */
+    const saidas = Math.max(10, Math.round((c.docsByType?.saida||800)*12/52));   /* notas de saída na semana (documentos do mês × 12 / 52, mesma base da Análise de Documentos) */
     const fora = Math.round(saidas*(1-pct));
     const temNfse = (c.docsByType?.nfse||0) > 0;
     const probs = [];
     if (fora>0){
       const g = Math.round(fora*(pct<.05?1:.55)); if (g) probs.push(["grupo",g]);
       if (pct>=.05){ const a=fora-g; const k=tvH(c.id,"p")<.5?"cclass":"cst"; if (a) probs.push([k,a]); }
-      if (temNfse && tvH(c.id,"nb")<.35) probs.push(["nbs", Math.max(3,Math.round((c.docsByType.nfse/12)*(1-pct)))]);
+      if (temNfse && tvH(c.id,"nb")<.35) probs.push(["nbs", Math.max(3,Math.round((c.docsByType.nfse*12/52)*(1-pct)))]);
     }
     const st = pct>=.98 ? "ok" : pct>=.05 ? "and" : "nao";
     const vencido = GT_TODAY >= ob.d;
@@ -10916,25 +11423,31 @@ function tvFase1(){
         <div class="gs-news"><b class="t">Novidade de hoje</b>${venc.length?`<b>${venc.length} clientes</b> seguem emitindo fora do padrão depois do prazo. ${pior.pend>=3?`<b>${pior.pend} deles usam o ${gtEsc(pior.e)}</b>: quando esse emissor for atualizado, todos se resolvem juntos.`:""}`:`Toda a carteira com prazo vencido já emite no padrão novo.`}</div>
       </div>
       <div>
-        <div class="gs-tools"><div class="seg" role="tablist" aria-label="Quem mostrar">${chip("venc","Prazo vencido ("+venc.length+")")}${chip("nao","Não começaram ("+nao+")")}${chip("and","Em adaptação ("+and+")")}${chip("ok","Já adaptados ("+ok+")")}</div>
+      ${PLAN==="essential" ? `<div class="tv-lockl">
+        <div class="tv-lockl-h"><span class="tv-lockl-ic">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'}</span><div><b>Lista das empresas disponível no plano Insight ou superior</b><span>Quem está com o prazo vencido, quem não começou, o campo que falta em cada nota e o sistema emissor de cada cliente.</span></div></div>
+        <div class="tv-lockl-n">${[["Prazo vencido",venc.length,"#d6225a"],["Não começaram",nao,TV_ST.nao.c],["Em adaptação",and,TV_ST.and.c],["Já adaptados",ok,TV_ST.ok.c]].map(([l,n,c])=>`<div><b style="color:${c}">${n}</b><span>${l}</span></div>`).join("")}</div>
+        <div class="tv-lockl-sk" aria-hidden="true">${[78,64,71,58,66].map(w=>`<div><i style="width:${w}%"></i><i></i><i></i></div>`).join("")}</div>
+        <button class="sn-btn pri" id="tvLockGo">Conhecer o Insight</button>
+      </div>` : `<div class="gs-tools"><div class="seg" role="tablist" aria-label="Quem mostrar">${chip("venc","Prazo vencido ("+venc.length+")")}${chip("nao","Não começaram ("+nao+")")}${chip("and","Em adaptação ("+and+")")}${chip("ok","Já adaptados ("+ok+")")}</div>
           <button class="link-btn" id="tvEmis">${TV.porEmissor?"Ver por cliente":"Ver por emissor"}</button></div>
         ${TV.porEmissor ? `<div class="tv-emis">${emis.map(x=>`<div class="tv-er"><b>${gtEsc(x.e)}</b><span>${x.tot} clientes · <b style="color:${x.pend?"#d6225a":"#0b7a74"}">${x.pend} ainda não adaptados</b></span><span class="gs-bar"><span class="gs-fill" style="width:${x.pct*100}%;background:#0b7a74"></span></span></div>`).join("")}
             <p class="tv-note">O emissor vem da tag verProc do XML. Cliente em adaptação costuma depender de atualização do sistema emissor, não de ajuste nota a nota.</p></div>`
           : `<div class="gs-head"><span>Cliente</span><span>Notas de saída no padrão novo</span><span style="text-align:right">%</span></div>
              <div class="gs-list ${TV.todos?"all":""}">${(TV.todos?V:V.slice(0,5)).map(tvRowHTML).join("")||'<p class="sn-note">Nenhum cliente nesta visão.</p>'}</div>
-             ${V.length>5?`<button class="link-btn" id="tvMore" style="margin-top:6px">${TV.todos?"Mostrar só os 5 primeiros":"Ver os "+V.length+" clientes"}</button>`:""}`}
+             ${V.length>5?`<button class="link-btn" id="tvMore" style="margin-top:6px">${TV.todos?"Mostrar só os 5 primeiros":"Ver os "+V.length+" clientes"}</button>`:""}`}`}
       </div>
     </div>
     <p class="gs-foot">Lido das notas de saída capturadas pelo Argos: grupo IBS/CBS, CST e cClassTrib (NF-e e NFC-e) e cNBS (NFS-e). O Ritual aponta; quem ajusta é o cliente ou o fornecedor do sistema emissor. Dados de demonstração.</p>`;
 }
 function tvFase2(){
-  const n = snCos().length, M = TV_MARCOS.find(m=>m.d>=GT_TODAY) || TV_MARCOS[0];
+  const n = snCos().length;
   return `<div class="tv-grid tv-f2"><div>
-      <div class="tv-count"><b>${tvDias(M.d)}</b><span>dias</span></div><div class="tv-what">${gtEsc(M.t)}</div>
-      <div class="tv-sub">${gtDt(M.d)}${M.ref?" · "+M.ref:""}. A opção vale para o semestre inteiro. ${n} clientes do Simples têm essa decisão.</div>
+      <div class="tv-cen"><span class="tv-cen-tag">Cenário · sem data confirmada</span>
+        <b>${n} clientes do Simples</b><span>vão decidir se recolhem IBS e CBS dentro ou fora do DAS.</span></div>
+      <p class="tv-sub" style="margin-top:10px">A opção vale para o semestre inteiro. Com o adiamento da CBS anunciado e ainda sem homologação, nenhuma data desta fase está firme. <b>A contagem regressiva aparece aqui quando a data for publicada em fonte oficial.</b></p>
     </div><div>
-      <h4 class="tv-h4" style="margin-top:0">Próximos marcos</h4>
-      <div class="tv-tl" style="margin-top:6px">${TV_MARCOS.filter(m=>m.d>=GT_TODAY).map((m,i)=>`<div class="${m.w?"w":""} ${i===0?"now":""}"><span>em ${tvDias(m.d)} dias</span><p style="margin:0">${gtEsc(m.t)}${m.ref?` <em style="color:#7a8a90">(${m.ref})</em>`:""}</p></div>`).join("")}</div>
+      <h4 class="tv-h4" style="margin-top:0">Próximos marcos (cenário)</h4>
+      <div class="tv-tl tv-tl-cen" style="margin-top:6px">${TV_MARCOS.map(m=>`<div class="${m.w?"w":""}"><span class="tv-q">${gtEsc(m.quando)}</span><p style="margin:0">${gtEsc(m.t)}</p></div>`).join("")}</div>
     </div></div>`;
 }
 function tvFase3(){
@@ -10997,8 +11510,7 @@ function gtIaraAnswer(q){
   if (/travessia|janela|dentro ou fora|fora do das|regime regular|opção do simples|opcao do simples|padrão novo|padrao novo|emissor|adapta|ibs e cbs na nota|ibs\/cbs na nota|campos do ibs/.test(t)){
     const L = tvData(), and = L.filter(r=>r.st!=="ok"), venc = L.filter(r=>r.vencido&&r.st!=="ok"), sn = TV_OBRIG.find(o=>o.k==="sn");
     if (/janela|dentro ou fora|fora do das|regime regular|opção|opcao|híbrido|hibrido/.test(t)){
-      const M = TV_MARCOS.find(m=>m.d>=GT_TODAY);
-      return `Essa é a <b>Fase 2 da Travessia</b> (escolha do regime). Faltam <b>${tvDias(M.d)} dias</b> para ${gtEsc(M.t.toLowerCase())} (${M.ref||"data oficial"}). São ${snCos().length} clientes do Simples com essa decisão. ${PLAN==="essential"?"A contagem e os marcos ficam na Fase 2, no Insight.":"A contagem e os próximos marcos estão na aba Fase 2."}`;
+      return `Essa é a <b>Fase 2 da Travessia</b> (escolha do regime). Hoje ela é um <b>cenário</b>: com o adiamento da CBS anunciado e ainda sem homologação, <b>não há data confirmada</b> para a próxima janela. São ${snCos().length} clientes do Simples com essa decisão. Assim que a data for publicada em fonte oficial, a contagem aparece no painel.`;
     }
     return `A Travessia está na <b>Fase 1: adaptação dos documentos</b>. Dos ${L.length} clientes, <b>${L.length-and.length}</b> já emitem as notas de saída com IBS e CBS, <b>${and.length}</b> ainda não. Para o Simples (NF-e e NFC-e) a obrigação começou em ${gtDt(sn.d)}; <b>${venc.length}</b> clientes seguem fora do padrão depois do prazo${venc.length?": "+venc.slice(0,3).map(r=>`<b>${gtEsc(r.nome)}</b>`).join(", "):""}. Quem ajusta é o cliente ou o fornecedor do sistema emissor; o Ritual só aponta.`;
   }
@@ -11026,19 +11538,25 @@ document.addEventListener("click", e=>{
   if ((b=g("[data-tva]"))){ const n=+b.dataset.tva; if (tvPode(n)){ TV.aba=n; tvRender(); } else if (n===3){ toast("Fase 3 · Impacto e créditos: em implementação."); } else { const pl=n===2?"insight":"prime"; $("#planSelect").value=pl; setPlan(pl); TV.aba=n; tvRender(); toast(`Visão ${pl==="insight"?"Insight":"Prime"}: Fase ${n} da Travessia.`); } return; }
   if ((b=g("[data-tvf]"))){ TV.filtro=b.dataset.tvf; TV.todos=false; tvRender(); return; }
   if ((b=g("#tvEmis"))){ TV.porEmissor=!TV.porEmissor; tvRender(); return; }
+  if ((b=g("#tvLockGo"))){ $("#planSelect").value="insight"; setPlan("insight"); toast("Visão Insight: a lista das empresas da Travessia está liberada."); return; }
   if ((b=g("#tvMore"))){ TV.todos=!TV.todos; tvRender(); return; }
   if ((b=g("[data-tv-doc]"))){ const id=b.dataset.tvDoc; closeDrawer(); try{ openDimension("docs"); openDocCompany(id); }catch(_){} return; }
   if ((b=g("[data-tv-if]"))){ closeDrawer(); try{ openDimension("intel"); }catch(_){} return; }
+  if ((b=g("[data-gs-acao]"))){ e.stopPropagation(); const id=b.dataset.gsId, t=b.dataset.gsAcao, noDrawer=!b.closest("#gsPanel");
+    if (t==="desc" && !noDrawer){ GT.descartando=id; gtRender(); return; }
+    gtAcao(id, t); if (noDrawer) gtOpen(id); return; }
+  if ((b=g("[data-gs-mot]"))){ e.stopPropagation(); gtAcao(b.dataset.gsId, "desc", b.dataset.gsMot); return; }
+  if ((b=g("[data-gs-cancel]"))){ e.stopPropagation(); GT.descartando=null; gtRender(); return; }
+  if ((b=g("[data-gs-undo]"))){ e.stopPropagation(); const id=b.dataset.gsUndo, noDrawer=!b.closest("#gsPanel"); gtDesfazer(id); if (noDrawer) gtOpen(id); return; }
+  if ((b=g("[data-gs-grp]"))){ const k=b.dataset.gsGrp; GT.fech[k]=!GT.fech[k]; gtRender(); return; }
+  if ((b=g("[data-gsv]"))){ GT.vista=b.dataset.gsv; GT.todos=false; GT.descartando=null; gtRender(); return; }
   if ((b=g("[data-gs]"))){ gtOpen(b.dataset.gs); return; }
-  if ((b=g("[data-gst]"))){ GT.aba=b.dataset.gst; GT.todos=false; gtRender(); return; }
+  if ((b=g("[data-gst]"))){ if (GT.vista==="pend") GT.aba=b.dataset.gst; else GT.abaT=b.dataset.gst; GT.todos=false; gtRender(); return; }
   if ((b=g("[data-gso]"))){ GT.ordem=b.dataset.gso; gtRender(); return; }
-  if ((b=g("[data-gsd]"))){ GT.diaCalmo=b.dataset.gsd==="1"; gtRender(); return; }
   if ((b=g("#gsMore"))){ GT.todos=!GT.todos; gtRender(); return; }
-  if ((b=g("[data-gs-conf]"))){ const id=b.dataset.gsConf, d=new Date(), p=n=>String(n).padStart(2,"0");
-    GT_CONF[id]=`${p(d.getDate())}/${p(d.getMonth()+1)} às ${p(d.getHours())}h${p(d.getMinutes())}`; gtSaveConf();
-    toast("Alerta confirmado. O aviso segue para o sócio; o Ritual não altera nada no cliente."); gtOpen(id); gtRender(); renderPriorities(); return; }
   if ((b=g("[data-gs-sn]"))){ const id=b.dataset.gsSn; closeDrawer(); try{ if(SN_PERS.includes(GT_K)) SN.per=GT_K; }catch(_){} openSimples(id); return; }
 }, true);
+document.addEventListener("keydown", e=>{ const r=e.target.closest && e.target.closest("#gsPanel .gs-row"); if (r && e.target===r && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); gtOpen(r.dataset.gs); } });
 try{ gtRender(); tvRender(); renderPriorities(); }catch(e){ console.error("Guardião/Travessia:", e); }
 
 /* =====================================================================
