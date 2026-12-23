@@ -11751,10 +11751,11 @@ function gtPrioBind(box){
    Fase 1 · Adaptação dos documentos: quem já emite as notas de saída no padrão novo (grupo IBS/CBS,
    CST e cClassTrib; cNBS na NFS-e), lido dos XMLs que o Argos já captura. Documental: entra no Essential.
    Fase 2 · Escolha do regime (dentro ou fora do DAS): Insight.   Fase 3 · Impacto e créditos: Prime.
-   Datas de obrigatoriedade são PARÂMETROS (Ato Conjunto RFB/CGIBS nº 7/2026); conferir antes de produção. */
+   Datas de obrigatoriedade são PARÂMETROS; conferir antes de produção. Regime normal: Ato Conjunto RFB/CGIBS nº 4/2026
+   (03/08/2026, não alterado pelo Ato nº 7). Simples: Ato nº 7/2026, que adiou de 01/01/2027 para 01/03/2027. */
 const TV_OBRIG = [
   {k:"sn",  rotulo:"Simples Nacional · NF-e e NFC-e", d:new Date(2027,2,1).getTime(),  ref:"Ato Conjunto RFB/CGIBS 7/2026"},
-  {k:"rn",  rotulo:"Regime normal · NF-e e NFC-e",    d:new Date(2027,0,1).getTime(),  ref:"Ato Conjunto RFB/CGIBS 7/2026"},
+  {k:"rn",  rotulo:"Regime normal · NF-e e NFC-e",    d:new Date(2026,7,3).getTime(),  ref:"Ato Conjunto RFB/CGIBS 4/2026"},
 ];
 const TV_FASES = [
   {n:1, t:"Adaptação dos documentos", s:"Quem já emite no padrão novo", plano:"essential"},
@@ -11774,7 +11775,8 @@ const TV_MARCOS = [
 const TV_EMISSORES = ["Emissor A 4.2","Emissor B 3.1","Emissor C 2.8","Emissor D 5.0","Emissor gratuito SEFAZ"];
 const TV_PROBS = {grupo:"Grupo IBS/CBS ausente", cst:"CST do IBS/CBS ausente", cclass:"cClassTrib ausente", nbs:"NFS-e sem cNBS"};
 const TV_PROBS_L = {grupo:"sem grupo IBS/CBS", cst:"sem CST do IBS/CBS", cclass:"sem cClassTrib", nbs:"NFS-e sem cNBS"};
-const TV_SEM = 14;                                       /* semanas acompanhadas até hoje */
+const TV_SEM = 33;                                       /* pontos semanais até hoje: a janela começa antes de 03/08/2026 para mostrar os dois prazos */
+const TV_DESL = TV_SEM-14;                               /* demonstração: desloca as 14 semanas finais para o fim da janela */
 const tvDias = ts => Math.ceil((ts-GT_TODAY)/GT_D);
 const tvH = (id,salt) => { let h=2166136261; for (const ch of id+salt) h=Math.imul(h^ch.charCodeAt(0),16777619); return (h>>>0)/4294967295; };
 const TV = {aba:1, filtro:"venc", porEmissor:false, todos:false};
@@ -11792,7 +11794,9 @@ function tvData(){
     const ini = Math.floor(tvH(c.id,"ini")*(sn?16:11)) + atraso - (sn?0:3), ramp = 2+Math.floor(tvH(c.id,"r")*4);
     const nunca = tvH(c.id,"n") < (sn?.12:.05);
     const pctAt = w => nunca ? 0 : Math.max(0, Math.min(1, (w-ini+1)/ramp));
-    const serie = Array.from({length:TV_SEM}, (_,i)=>pctAt(i));
+    let serie = Array.from({length:TV_SEM}, (_,i)=>pctAt(i-TV_DESL));
+    /* regime normal já adaptado: a adaptação se distribui em torno do prazo de 03/08/2026 (a situação atual não muda) */
+    if (!sn && serie[TV_SEM-2]>=1){ const i0 = Math.min(TV_SEM-1-ramp, Math.round((ini+3)*1.8)-3); serie = serie.map((_,i)=>Math.max(0, Math.min(1, (i-i0+1)/ramp))); }
     const pct = serie[TV_SEM-1], ontem = serie[TV_SEM-2];
     const saidas = Math.max(10, Math.round((c.docsByType?.saida||800)*12/52));   /* notas de saída na semana (documentos do mês × 12 / 52, mesma base da Análise de Documentos) */
     const fora = Math.round(saidas*(1-pct));
@@ -11814,13 +11818,22 @@ function tvCurva(L){
   const pts = Array.from({length:TV_SEM}, (_,i)=> L.filter(r=>r.serie[i]>=.98).length/L.length*100);
   const W=520, H=120, x=i=>8+i*(W-16)/(TV_SEM-1), y=v=>H-14-(v/100)*(H-28);
   const semIni = GT_TODAY - (TV_SEM-1)*7*GT_D, xd = ts => x((ts-semIni)/(7*GT_D));
-  const mk = TV_OBRIG.map(o=>{ const xx=xd(o.d); return xx>=8&&xx<=W-8?`<line x1="${xx}" x2="${xx}" y1="6" y2="${H-14}" stroke="#d6225a" stroke-dasharray="3 3"/><text x="${xx>W-130?xx-4:xx+4}" y="14" font-size="10" fill="#d6225a" text-anchor="${xx>W-130?"end":"start"}">${gtDt(o.d).slice(0,5)} · ${o.k==="sn"?"Simples":"Regime normal"}</text>`:""; }).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução da carteira que já emite no padrão novo: de ${Math.round(pts[0])}% para ${Math.round(pts[TV_SEM-1])}% em ${TV_SEM} semanas">
+  const dc = ts => { const t=gtDt(ts); return t.slice(0,6)+t.slice(8); };   /* dd/mm/aa */
+  const mk = TV_OBRIG.map(o=>{ const xx=xd(o.d), dir=xx>W-130; return xx>=8&&xx<=W-8?`<line x1="${xx}" x2="${xx}" y1="6" y2="${H-14}" stroke="#d6225a" stroke-dasharray="3 3"/><text x="${dir?xx-4:xx+4}" y="14" font-size="10" fill="#d6225a" text-anchor="${dir?"end":"start"}">${dc(o.d)} · ${o.k==="sn"?"Simples":"Regime normal"}</text>`:""; }).join("");
+  /* eixo: um traço no dia 1º de cada mês, na posição real da data */
+  let eixo = ""; const d0 = new Date(semIni);
+  for (let m=new Date(d0.getFullYear(), d0.getMonth()+1, 1); m.getTime()<GT_TODAY; m=new Date(m.getFullYear(), m.getMonth()+1, 1)){
+    const xx = xd(m.getTime());
+    eixo += `<line x1="${xx}" x2="${xx}" y1="${H-14}" y2="${H-11}" stroke="#a9b6ba"/>` + (xx>60&&xx<W-80 ? `<text x="${xx}" y="${H-2}" font-size="10" text-anchor="middle" fill="#7a8a90">${m.getMonth()===0?dc(m.getTime()):gtDt(m.getTime()).slice(0,5)}</text>` : "");
+  }
+  const xF = x(TV_SEM-1), xSn = xd(TV_OBRIG.find(o=>o.k==="sn").d), xP = xSn<xF && xF-xSn<34 ? xSn-5 : xF-4;   /* o % não fica sobre a linha do prazo */
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução da carteira que já emite no padrão novo: de ${Math.round(pts[0])}% para ${Math.round(pts[TV_SEM-1])}% em ${TV_SEM-1} semanas. Prazos: ${TV_OBRIG.map(o=>o.rotulo+" em "+gtDt(o.d)).join("; ")}">
+    <line x1="8" x2="${W-8}" y1="${H-14}" y2="${H-14}" stroke="#d8dfe1"/>${eixo}
     <polyline fill="none" stroke="#0b7a74" stroke-width="2.5" points="${pts.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>
     <polygon fill="#0b7a7418" points="${x(0)},${y(0)} ${pts.map((v,i)=>x(i)+","+y(v)).join(" ")} ${x(TV_SEM-1)},${y(0)}"/>
     ${mk}<circle cx="${x(TV_SEM-1)}" cy="${y(pts[TV_SEM-1])}" r="4" fill="#0b7a74"/>
-    <text x="${x(TV_SEM-1)-4}" y="${y(pts[TV_SEM-1])-8}" font-size="11" font-weight="700" text-anchor="end" fill="#062c35">${Math.round(pts[TV_SEM-1])}%</text>
-    <text x="8" y="${H-2}" font-size="10" fill="#7a8a90">${gtDt(semIni).slice(0,5)}</text><text x="${W-8}" y="${H-2}" font-size="10" text-anchor="end" fill="#7a8a90">hoje</text></svg>`;
+    <text x="${xP}" y="${y(pts[TV_SEM-1])-8}" font-size="11" font-weight="700" text-anchor="end" fill="#062c35">${Math.round(pts[TV_SEM-1])}%</text>
+    <text x="8" y="${H-2}" font-size="10" fill="#7a8a90">${dc(semIni)}</text><text x="${W-8}" y="${H-2}" font-size="10" text-anchor="end" fill="#7a8a90">hoje, ${gtDt(GT_TODAY).slice(0,5)}</text></svg>`;
 }
 function tvRowHTML(r){
   const S = TV_ST[r.st], pr = r.probs.slice().sort((a,b)=>b[1]-a[1])[0];
@@ -11833,7 +11846,7 @@ function tvRowHTML(r){
 function tvFase1(){
   const L = tvData(), n = k => L.filter(r=>r.st===k).length, ok=n("ok"), and=n("and"), nao=n("nao");
   const venc = L.filter(r=>r.vencido && r.st!=="ok");
-  const sn = TV_OBRIG.find(o=>o.k==="sn"), dSn = tvDias(sn.d);
+  const sn = TV_OBRIG.find(o=>o.k==="sn"), rn = TV_OBRIG.find(o=>o.k==="rn"), dSn = tvDias(sn.d);
   let V = L.filter(r=>r.st!=="ok");
   if (TV.filtro==="venc") V = venc;
   if (TV.filtro==="nao") V = L.filter(r=>r.st==="nao");
@@ -11851,7 +11864,7 @@ function tvFase1(){
         <div class="tv-what">para o Simples emitir NF-e e NFC-e com IBS e CBS</div>`
         : `<div class="tv-count"><b>${venc.length}</b><span>clientes</span></div>
         <div class="tv-what">seguem emitindo notas de saída sem IBS e CBS depois do prazo</div>`}
-        <div class="tv-sub">Simples (NF-e e NFC-e): ${dSn>0?"obrigatório em":"obrigatório há "+Math.abs(dSn)+" dias, desde"} ${gtDt(sn.d)}. Regime normal: desde ${gtDt(TV_OBRIG[1].d)}. ${sn.ref}; datas são parâmetros do produto.</div>
+        <div class="tv-sub">Simples (NF-e e NFC-e): ${dSn>0?"obrigatório em":"obrigatório há "+Math.abs(dSn)+" dias, desde"} ${gtDt(sn.d)} (${sn.ref}). Regime normal: desde ${gtDt(rn.d)} (${rn.ref}). Datas são parâmetros do produto.</div>
         <div class="tv-stack" role="img" aria-label="${ok} já emitem no padrão novo, ${and} em adaptação, ${nao} ainda não começaram">${seg("ok",TV_ST.ok.c,ok)}${seg("and",TV_ST.and.c,and)}${seg("nao",TV_ST.nao.c,nao)}</div>
         <div class="tv-leg"><span><i style="background:${TV_ST.ok.c}"></i><b>${ok}</b> já emitem no padrão novo</span><span><i style="background:${TV_ST.and.c}"></i><b>${and}</b> em adaptação</span><span><i style="background:${TV_ST.nao.c}"></i><b>${nao}</b> ainda não começaram</span></div>
         <h4 class="tv-h4">Carteira que já emite no padrão novo, semana a semana</h4>
@@ -11934,7 +11947,7 @@ function tvOpen(id){
 function tvPrios(){
   return tvData().filter(r=>r.vencido && r.st==="nao").sort((a,b)=>b.fora-a.fora).slice(0,3).map(r=>({ sc:Math.min(45, 30+Math.round(r.fora/40)),
     id:"tv-"+r.c.id, gid:r.c.id, company:r.nome, tv:true,
-    desc:`Travessia: ${r.fora} notas de saída sem IBS/CBS desde o prazo de ${gtDt(r.ob.d).slice(0,5)} (${gtEsc(r.em)})`,
+    desc:`Travessia: ${r.fora} notas de saída sem IBS/CBS desde o prazo de ${gtDt(r.ob.d)} (${gtEsc(r.em)})`,
     enc:"Avisar o cliente para atualizar o sistema emissor", nivel:"Alta", cor:"#f58a0a", badge:"b-alta"}));
 }
 
